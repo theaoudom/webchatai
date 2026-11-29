@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSpeechFeedback } from "../../../../service/gemini"; // Adjust path if needed
+import { getSpeechFeedback } from "../../../../service/geminiServer";
 
 export async function POST(req) {
   try {

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getTutorChatResponse } from "../../../service/gemini"; // Adjust path if needed
+import { getTutorChatResponse } from "../../../service/geminiServer";
 
 export async function POST(req) {
   try {
