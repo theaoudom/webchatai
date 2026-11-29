@@ -12,12 +12,41 @@ export class GeminiError extends Error {
   }
 }
 
+// Models tried, in order, when the main one is overloaded (503), rate-limited (429)
+// or retired (404). Override with GEMINI_FALLBACK_MODELS="model-a,model-b".
+const DEFAULT_FALLBACKS = ['gemini-3.1-flash-lite'];
+const RETRYABLE = new Set([404, 429, 503]);
+
+function candidateUrls(url) {
+  const extra = (process.env.GEMINI_FALLBACK_MODELS || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const models = extra.length ? extra : DEFAULT_FALLBACKS;
+  const urls = [url];
+  for (const m of models) {
+    const u = url.replace(/models\/[^:]+:/, `models/${m}:`);
+    if (!urls.includes(u)) urls.push(u);
+  }
+  return urls.slice(0, 3);
+}
+
 /** Calls generateContent with the given contents. Returns the reply text. */
 export async function generate(contents, systemText = SYSTEM_PROMPT, signal) {
   const key = process.env.GEMINI_API_KEY;
   const url = process.env.GEMINI_API_URL;
   if (!key || !url) throw new GeminiError('Gemini is not configured (GEMINI_API_KEY / GEMINI_API_URL).', 500);
 
+  let lastError;
+  for (const candidate of candidateUrls(url)) {
+    try {
+      return await callModel(candidate, key, contents, systemText, signal);
+    } catch (error) {
+      lastError = error;
+      if (!(error instanceof GeminiError) || !RETRYABLE.has(error.status)) throw error;
+    }
+  }
+  throw lastError;
+}
+
+async function callModel(url, key, contents, systemText, signal) {
   const response = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-goog-api-key': key },
