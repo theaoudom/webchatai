@@ -20,7 +20,7 @@ const features = [
   {
     Icon: BookOpen,
     title: 'Gamified Learning Hub',
-    description: 'Turn education into play. Access interactive modules like Memory Card Flips, Typing Speed Tests, and Vocabulary Flashcards specifically designed to reinforce learning through gamification.'
+    description: 'Turn your breaks into play. Six quick browser games, including Memory Card Flip, Typing Rush, Word Weave, and classics like Connect Four against the AI, keep your mind sharp between tasks.'
   },
   {
     Icon: Code,
@@ -30,12 +30,12 @@ const features = [
   {
     Icon: Zap,
     title: 'Lightning Fast Responses',
-    description: 'Powered by an optimized backend architecture, DomAI delivers streaming responses in milliseconds, ensuring you never have to wait long for the answers you need.'
+    description: 'Choose the model that fits the moment, from the fast Dom Flash to the more thorough Dom Pro. If one model is busy, DomAI automatically switches to a backup so you still get an answer.'
   },
   {
     Icon: Lock,
     title: 'Privacy-First Architecture',
-    description: 'Your data belongs to you. We implement strict data minimization policies and secure encryption to ensure your chat histories and personal information are never compromised or sold.'
+    description: 'Your data belongs to you. There is no account to create, your chat history is saved only in your browser, and you can delete it at any time. We never sell your personal information.'
   }
 ];
 

@@ -24,7 +24,7 @@ const useCases = [
     description: 'Transform the learning experience with personalized, AI-driven educational tools.',
     benefits: [
       'Homework Help: Get step-by-step explanations for complex math problems, science concepts, and history essays.',
-      'Gamified Learning: Engage with interactive vocabulary flashcards, typing tests, and memory games to reinforce learning.',
+      'Brain Breaks: Recharge with quick word, typing and memory games between study sessions.',
       'Language Practice: Converse with the AI in different languages to improve grammar, vocabulary, and fluency.',
       'Lesson Planning: Educators can generate lesson outlines, quiz questions, and study guides in seconds.'
     ]

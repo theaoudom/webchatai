@@ -16,7 +16,7 @@ const faqs = [
   },
   {
     question: 'Is my data and privacy secure?',
-    answer: 'Yes, absolutely. We take user privacy very seriously. We do not sell your personal data to third parties, and conversation logs are only used to maintain context during your active session. For more details, please review our comprehensive Privacy Policy.'
+    answer: 'Yes. We take user privacy very seriously and do not sell your personal data to third parties. Your chat history is saved only in your own browser, and you can delete it at any time from the chat settings. Messages are sent to our AI provider only to generate replies. For more details, please review our Privacy Policy.'
   },
   {
     question: 'Can I use DomAI for programming and coding?',
@@ -24,7 +24,7 @@ const faqs = [
   },
   {
     question: 'Are the educational games free to play?',
-    answer: 'Yes, our suite of gamified learning tools, including Memory Cards, Typing Rush, and Vocabulary Flashcards, are completely free to use. We believe in making education accessible and engaging through AI.'
+    answer: 'Yes, all of our games, including Memory Card Flip, Typing Rush, Word Weave, Connect Four, Battleship and 2048 Race, are completely free to play in your browser.'
   },
   {
     question: 'How accurate is the information provided by the AI?',
@@ -32,7 +32,7 @@ const faqs = [
   },
   {
     question: 'Do I need to create an account to use DomAI?',
-    answer: 'Currently, you can explore many features of DomAI without creating an account. However, to save your chat history, track your learning progress, and access personalized features, we recommend signing up.'
+    answer: 'No. DomAI works without an account. Your chats and settings are saved in your browser on this device, so clearing your browser data removes them.'
   },
   {
     question: 'How can I provide feedback or report a bug?',
