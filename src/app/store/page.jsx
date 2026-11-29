@@ -5,6 +5,11 @@ import fs from 'fs';
 import AppInfoParser from 'app-info-parser';
 import { StorePageContent } from '@/components/StorePageContent';
 
+export const metadata = {
+  title: 'Get the app · DomAI',
+  description: 'Download the official DomAI app for Android: the same AI chat and games in a full-screen app.',
+};
+
 function formatBytes(bytes, decimals = 2) {
   if (bytes === 0) return '0 Bytes';
   const k = 1024;

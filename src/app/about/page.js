@@ -1,70 +1,31 @@
-import React from 'react';
-import Header from '../../components/Header';
-import Footer from '../../components/Footer';
+import Link from 'next/link';
+import { Target, Sparkles, Lock } from 'lucide-react';
+import AdSlot from '../../components/site/AdSlot';
 
 export const metadata = {
   title: 'About Us - DomAI',
-  description: 'Learn more about DomAI, our mission, and our team.',
+  description: 'DomAI is a free AI assistant for everyday questions, writing and ideas, with a few simple games for when you need a break.',
 };
 
-export default function AboutUs() {
+export default function AboutPage() {
   return (
-    <div className="bg-gray-900 text-white min-h-screen flex flex-col">
-      <Header isTransparent={false} />
-      <main className="flex-grow max-w-4xl mx-auto px-4 py-16 w-full">
-        <h1 className="text-4xl md:text-5xl font-bold mb-8 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600 text-center">
-          About DomAI
-        </h1>
-        
-        <div className="space-y-8 text-gray-300">
-          <section className="bg-gray-800/50 p-8 rounded-2xl border border-white/10">
-            <h2 className="text-3xl font-semibold mb-4 text-white">Our Mission</h2>
-            <p className="text-lg leading-relaxed">
-              At DomAI, we believe that the power of artificial intelligence should be accessible to everyone. 
-              Our mission is to build intuitive, educational, and engaging AI experiences that help people learn, 
-              play, and work more effectively. We are passionate about the intersection of technology and human creativity.
-            </p>
-          </section>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            <section className="bg-gray-800/50 p-8 rounded-2xl border border-white/10">
-              <h2 className="text-2xl font-semibold mb-4 text-white">What We Do</h2>
-              <p className="leading-relaxed mb-4">
-                We develop a suite of applications ranging from conversational AI agents to interactive learning games. 
-                Our platforms are designed to showcase the capabilities of modern machine learning models in a user-friendly environment.
-              </p>
-              <ul className="list-disc pl-5 space-y-2">
-                <li>Intelligent Conversation Assistants</li>
-                <li>Educational Gamification</li>
-                <li>Language Learning Tools</li>
-              </ul>
-            </section>
-
-            <section className="bg-gray-800/50 p-8 rounded-2xl border border-white/10">
-              <h2 className="text-2xl font-semibold mb-4 text-white">Why Choose Us?</h2>
-              <p className="leading-relaxed">
-                We focus on creating aesthetic, fast, and responsive web experiences. Our tools are built with the latest 
-                web technologies ensuring that whether you are practicing a new language or just having a chat with an AI, 
-                your experience is seamless and enjoyable.
-              </p>
-            </section>
-          </div>
-
-          <section className="text-center mt-12">
-             <h2 className="text-2xl font-semibold mb-4 text-white">Join Our Community</h2>
-             <p className="mb-6">
-                Explore our features, read our latest articles, or try out our games today!
-             </p>
-              <a
-                href="/chat"
-                className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white bg-purple-600 rounded-full shadow-lg hover:bg-purple-700 transition-colors"
-              >
-                Start Chatting Now
-              </a>
-          </section>
-        </div>
-      </main>
-      <Footer />
+    <div className="container page">
+      <div className="page-head">
+        <p className="eyebrow">About</p>
+        <h1 className="display" style={{ fontSize: 'clamp(40px,6vw,64px)' }}>Helpful AI, <em>without the noise.</em></h1>
+        <p className="lead" style={{ marginTop: 16 }}>DomAI is a free AI assistant for everyday questions, writing and ideas, with a few simple games for when you need a break.</p>
+      </div>
+      <div className="grid g3" style={{ gap: 32 }}>
+        <div className="feature"><Target className="icon" /><h3>Our mission</h3><p>Make a capable AI assistant free and easy for anyone with a browser or an Android phone.</p></div>
+        <div className="feature"><Sparkles className="icon" /><h3>What we do</h3><p>An AI chat powered by a large language model, browser games, and articles about using AI well.</p></div>
+        <div className="feature"><Lock className="icon" /><h3>How we work</h3><p>No account needed. Your chat history stays in your browser unless you delete it.</p></div>
+      </div>
+      <AdSlot />
+      <div className="panel-soft" style={{ textAlign: 'center', padding: '48px 24px' }}>
+        <h2>Have an idea or found a bug?</h2>
+        <p className="muted" style={{ margin: '10px auto 24px', maxWidth: '46ch' }}>We read every message.</p>
+        <Link className="btn btn-primary" href="/contact">Contact us</Link>
+      </div>
     </div>
   );
 }

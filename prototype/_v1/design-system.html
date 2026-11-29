@@ -1,0 +1,990 @@
+<!doctype html>
+<!-- prototype: design-system · status: draft · screens: sample Learn home, foundations, components, ad placement rules -->
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DomAI Design System</title>
+<style>[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+/* ════════════════════════════════════════════════════════════
+   DomAI DESIGN TOKENS  — copy this block unchanged into every prototype
+   ════════════════════════════════════════════════════════════ */
+:root{
+  /* neutrals (warm) */
+  --bg:#FBFAF8; --surface:#FFFFFF; --surface-2:#F4F2EE; --surface-3:#ECE9E3;
+  --border:#E6E2DB; --border-strong:#CFC9BF;
+  --text:#1B1A17; --text-2:#5C5852; --text-3:#8A857D;
+  /* brand: DomAI tangerine */
+  --brand:#FF5F2E;            /* decorative only: logo, illustrations, focus glow */
+  --primary:#C93C17;          /* buttons, links, active states (AA on white) */
+  --primary-hover:#A93112;
+  --primary-tint:#FFEDE5;
+  --on-primary:#FFFFFF;
+  /* semantic */
+  --success:#1E8A4C; --success-tint:#E3F4EA;
+  --warning:#9A5C00; --warning-tint:#FFF3D9;
+  --danger:#C42B3B;  --danger-tint:#FDE7EA;
+  --info:#2462C9;    --info-tint:#E5EEFC;
+  /* learning accents (used for subject tiles only) */
+  --kr:#2462C9; --kr-tint:#E5EEFC;
+  --en:#1E8A4C; --en-tint:#E3F4EA;
+  --play:#7A4BD0; --play-tint:#EFE8FB;
+  /* type */
+  --font-display:"Bricolage Grotesque", "Noto Sans KR", system-ui, sans-serif;
+  --font-body:"Figtree", "Noto Sans KR", system-ui, sans-serif;
+  --font-mono:"JetBrains Mono", ui-monospace, monospace;
+  --fs-xs:12px; --fs-sm:14px; --fs-md:16px; --fs-lg:18px; --fs-xl:22px;
+  --fs-2xl:28px; --fs-3xl:36px; --fs-4xl:48px; --fs-5xl:64px;
+  /* spacing (4px grid) */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  /* radius: deliberately varied */
+  --r-sm:6px;   /* inputs, badges, small controls */
+  --r-md:10px;  /* buttons, menus, list rows */
+  --r-lg:16px;  /* cards, modals */
+  --r-xl:24px;  /* hero / feature panels */
+  --r-pill:999px; /* chips, pills, progress */
+  /* elevation */
+  --sh-1:0 1px 2px rgba(27,26,23,.06), 0 1px 1px rgba(27,26,23,.04);
+  --sh-2:0 4px 12px rgba(27,26,23,.08), 0 1px 3px rgba(27,26,23,.06);
+  --sh-3:0 16px 40px rgba(27,26,23,.14), 0 4px 12px rgba(27,26,23,.08);
+  --focus:0 0 0 3px color-mix(in srgb, var(--brand) 40%, transparent);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --max:1200px;
+}
+:root[data-theme="dark"]{
+  --bg:#121110; --surface:#1B1A18; --surface-2:#242220; --surface-3:#2E2B28;
+  --border:#34312D; --border-strong:#4A4640;
+  --text:#F3F1EC; --text-2:#B4AEA5; --text-3:#847F77;
+  --brand:#FF6F42; --primary:#FF7A4D; --primary-hover:#FF946E; --primary-tint:#3A1E14; --on-primary:#1B0E08;
+  --success:#4CC37E; --success-tint:#15301F;
+  --warning:#F2B144; --warning-tint:#33270F;
+  --danger:#F26B7A;  --danger-tint:#3A171C;
+  --info:#6FA0F2;    --info-tint:#16243D;
+  --kr:#6FA0F2; --kr-tint:#16243D; --en:#4CC37E; --en-tint:#15301F; --play:#B193EE; --play-tint:#271D3B;
+  --sh-1:0 1px 2px rgba(0,0,0,.4);
+  --sh-2:0 4px 12px rgba(0,0,0,.45);
+  --sh-3:0 16px 40px rgba(0,0,0,.6);
+}
+
+/* ── base ── */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs-md)/1.55 var(--font-body);-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+h1,h2,h3,h4{font-family:var(--font-display);margin:0;line-height:1.15;letter-spacing:-.015em;font-weight:700}
+h1{font-size:clamp(36px,6vw,var(--fs-5xl));font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(28px,4vw,var(--fs-3xl))}
+h3{font-size:var(--fs-xl)}
+h4{font-size:var(--fs-lg)}
+p{margin:0}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:none;box-shadow:var(--focus);border-radius:var(--r-sm)}
+.muted{color:var(--text-2)} .faint{color:var(--text-3)}
+.eyebrow{font:600 var(--fs-xs)/1 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.lead{font-size:var(--fs-lg);color:var(--text-2);max-width:60ch}
+.mono{font-family:var(--font-mono);font-size:.9em}
+.ko{font-family:"Noto Sans KR", var(--font-body)}
+.container{max-width:var(--max);margin:0 auto;padding:0 var(--s4)}
+@media(min-width:720px){.container{padding:0 var(--s6)}}
+.icon{width:18px;height:18px;stroke-width:2;flex:none}
+.icon-lg{width:22px;height:22px}
+
+/* ── buttons ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);height:42px;padding:0 var(--s5);border-radius:var(--r-md);border:1px solid transparent;font:600 var(--fs-md)/1 var(--font-body);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,transform .1s,color .15s;text-decoration:none!important}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-secondary{background:var(--surface);color:var(--text);border-color:var(--border-strong)}
+.btn-secondary:hover{background:var(--surface-2)}
+.btn-ghost{background:transparent;color:var(--text)}
+.btn-ghost:hover{background:var(--surface-2)}
+.btn-danger{background:var(--danger);color:#fff}
+:root[data-theme="dark"] .btn-danger{color:#1B0E08}
+.btn-sm{height:34px;padding:0 var(--s3);font-size:var(--fs-sm);border-radius:var(--r-sm)}
+.btn-lg{height:52px;padding:0 var(--s6);font-size:var(--fs-lg)}
+.btn-icon{width:42px;padding:0}
+.btn-sm.btn-icon{width:34px}
+.btn[disabled],.btn.is-disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.is-loading{pointer-events:none;color:transparent!important;position:relative}
+.btn.is-loading::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;border:2px solid var(--on-primary);border-right-color:transparent;animation:spin .7s linear infinite}
+.btn-secondary.is-loading::after{border-color:var(--text);border-right-color:transparent}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── form controls ── */
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.label{font-weight:600;font-size:var(--fs-sm)}
+.help{font-size:var(--fs-xs);color:var(--text-3)}
+.field.has-error .help{color:var(--danger)}
+.input,.select,.textarea{width:100%;height:42px;padding:0 var(--s3);border:1px solid var(--border-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--text);font:400 var(--fs-md)/1.4 var(--font-body);transition:border-color .15s,box-shadow .15s}
+.textarea{height:auto;min-height:96px;padding:var(--s3);resize:vertical}
+.input::placeholder,.textarea::placeholder{color:var(--text-3)}
+.input:focus,.select:focus,.textarea:focus{outline:none;border-color:var(--primary);box-shadow:var(--focus)}
+.field.has-error .input{border-color:var(--danger)}
+.input[disabled]{background:var(--surface-2);color:var(--text-3);cursor:not-allowed}
+.select{appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238A857D' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.input-wrap{position:relative}
+.input-wrap .icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-3)}
+.input-wrap .input{padding-left:38px}
+/* switch */
+.switch{display:inline-flex;align-items:center;gap:var(--s3);cursor:pointer;font-size:var(--fs-md)}
+.switch input{position:absolute;opacity:0;pointer-events:none}
+.switch .track{width:42px;height:24px;border-radius:var(--r-pill);background:var(--border-strong);position:relative;transition:background .2s;flex:none}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:var(--sh-1);transition:transform .2s var(--ease)}
+.switch input:checked + .track{background:var(--primary)}
+.switch input:checked + .track::after{transform:translateX(18px)}
+.switch input:focus-visible + .track{box-shadow:var(--focus)}
+/* check / radio */
+.check{display:inline-flex;align-items:center;gap:var(--s2);cursor:pointer}
+.check input{accent-color:var(--primary);width:18px;height:18px;margin:0}
+/* segmented */
+.seg{display:inline-flex;padding:3px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-md);gap:2px;max-width:100%;overflow-x:auto}
+.seg button{border:0;background:transparent;color:var(--text-2);height:34px;padding:0 var(--s4);border-radius:7px;font:600 var(--fs-sm)/1 var(--font-body);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--sh-1)}
+/* tabs */
+.tabs{display:flex;gap:var(--s6);border-bottom:1px solid var(--border);overflow-x:auto}
+.tab{border:0;background:none;padding:var(--s3) 0;font:600 var(--fs-md)/1 var(--font-body);color:var(--text-2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--primary)}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 var(--s4);border-radius:var(--r-pill);border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font:500 var(--fs-sm)/1 var(--font-body);cursor:pointer}
+.chip:hover{background:var(--surface-2)}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chip .icon{width:15px;height:15px}
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:var(--r-sm);font:600 var(--fs-xs)/1 var(--font-body);background:var(--surface-2);color:var(--text-2);white-space:nowrap}
+.badge .icon{width:13px;height:13px}
+.badge-primary{background:var(--primary-tint);color:var(--primary)}
+.badge-success{background:var(--success-tint);color:var(--success)}
+.badge-warning{background:var(--warning-tint);color:var(--warning)}
+.badge-danger{background:var(--danger-tint);color:var(--danger)}
+.badge-info{background:var(--info-tint);color:var(--info)}
+.pill{border-radius:var(--r-pill);padding:0 10px}
+
+/* ── surfaces ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s6)}
+.card-hover{transition:border-color .15s,box-shadow .15s,transform .15s;cursor:pointer}
+.card-hover:hover{border-color:var(--border-strong);box-shadow:var(--sh-2);transform:translateY(-2px)}
+.panel-soft{background:var(--surface-2);border-radius:var(--r-lg);padding:var(--s6)}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s5);display:flex;gap:var(--s4);align-items:center;min-width:0}
+.stat-ico{width:44px;height:44px;border-radius:var(--r-md);display:grid;place-items:center;flex:none}
+.stat-val{font:700 var(--fs-2xl)/1 var(--font-display);letter-spacing:-.02em}
+.stat-lbl{font-size:var(--fs-sm);color:var(--text-2);margin-top:4px}
+/* table */
+.table-wrap{border:1px solid var(--border);border-radius:var(--r-lg);overflow-x:auto;background:var(--surface)}
+.table{width:100%;border-collapse:collapse;font-size:var(--fs-sm);min-width:520px}
+.table th{text-align:left;font-weight:600;color:var(--text-3);font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.06em;padding:var(--s3) var(--s4);border-bottom:1px solid var(--border);background:var(--surface-2)}
+.table td{padding:var(--s3) var(--s4);border-bottom:1px solid var(--border)}
+.table tr:last-child td{border-bottom:0}
+.table tbody tr:hover td{background:var(--surface-2)}
+/* list rows */
+.list{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+.row{display:flex;align-items:center;gap:var(--s4);padding:var(--s4);border-bottom:1px solid var(--border);min-width:0}
+.row:last-child{border-bottom:0}
+.row-link{cursor:pointer;transition:background .12s}
+.row-link:hover{background:var(--surface-2)}
+.row-main{flex:1;min-width:0}
+.row-title{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-sub{font-size:var(--fs-sm);color:var(--text-2)}
+.row-ico{width:38px;height:38px;border-radius:var(--r-md);display:grid;place-items:center;background:var(--surface-2);color:var(--text-2);flex:none}
+.row.is-done .row-ico{background:var(--success-tint);color:var(--success)}
+.row.is-current .row-ico{background:var(--primary-tint);color:var(--primary)}
+.row.is-locked{opacity:.6}
+/* notes / alerts */
+.note{display:flex;gap:var(--s3);padding:var(--s4);border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--border);font-size:var(--fs-sm)}
+.note .icon{margin-top:1px}
+.note b{display:block;margin-bottom:2px;font-size:var(--fs-md)}
+.note-info{background:var(--info-tint);border-color:transparent;color:var(--text)} .note-info .icon{color:var(--info)}
+.note-success{background:var(--success-tint);border-color:transparent} .note-success .icon{color:var(--success)}
+.note-warning{background:var(--warning-tint);border-color:transparent} .note-warning .icon{color:var(--warning)}
+.note-danger{background:var(--danger-tint);border-color:transparent} .note-danger .icon{color:var(--danger)}
+/* progress */
+.progress{height:8px;border-radius:var(--r-pill);background:var(--surface-3);overflow:hidden}
+.progress > span{display:block;height:100%;background:var(--primary);border-radius:inherit;transition:width .4s var(--ease)}
+.progress-success > span{background:var(--success)}
+.ring{--p:60;width:56px;height:56px;border-radius:50%;background:conic-gradient(var(--primary) calc(var(--p)*1%), var(--surface-3) 0);display:grid;place-items:center;flex:none}
+.ring::before{content:attr(data-label);width:44px;height:44px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font:700 var(--fs-sm)/1 var(--font-display)}
+/* skeleton */
+.skel{background:linear-gradient(90deg,var(--surface-2) 0%,var(--surface-3) 50%,var(--surface-2) 100%);background-size:200% 100%;animation:shimmer 1.3s infinite;border-radius:var(--r-sm)}
+@keyframes shimmer{to{background-position:-200% 0}}
+
+/* ── overlays ── */
+.backdrop{position:fixed;inset:0;background:rgba(18,17,16,.5);display:grid;place-items:center;padding:var(--s4);z-index:100;animation:fade .15s}
+.modal{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-3);width:100%;max-width:460px;padding:var(--s6);animation:pop .2s var(--ease)}
+.modal-head{display:flex;justify-content:space-between;align-items:start;gap:var(--s4);margin-bottom:var(--s3)}
+.modal-foot{display:flex;justify-content:flex-end;gap:var(--s2);margin-top:var(--s6);flex-wrap:wrap}
+@keyframes fade{from{opacity:0}} @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.toast-stack{position:fixed;bottom:var(--s6);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:var(--s2);z-index:120;width:calc(100% - 32px);max-width:420px}
+.toast{display:flex;align-items:center;gap:var(--s3);background:var(--text);color:var(--bg);padding:var(--s3) var(--s4);border-radius:var(--r-md);box-shadow:var(--sh-3);font-size:var(--fs-sm);font-weight:500;animation:pop .2s var(--ease)}
+.toast .icon{color:var(--brand)}
+.toast button{margin-left:auto;background:none;border:0;color:inherit;font:600 var(--fs-sm) var(--font-body);cursor:pointer;opacity:.8}
+.menu-wrap{position:relative;display:inline-block}
+.menu{position:absolute;top:calc(100% + 6px);right:0;min-width:220px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--sh-3);padding:var(--s1);z-index:50;animation:pop .15s var(--ease)}
+.menu button,.menu a{display:flex;align-items:center;gap:var(--s3);width:100%;padding:var(--s2) var(--s3);border:0;background:none;border-radius:var(--r-sm);color:var(--text);font:500 var(--fs-sm)/1.3 var(--font-body);cursor:pointer;text-align:left;text-decoration:none}
+.menu button:hover,.menu a:hover{background:var(--surface-2)}
+.menu .danger{color:var(--danger)}
+.menu hr{border:0;border-top:1px solid var(--border);margin:var(--s1) 0}
+/* empty state */
+.empty{text-align:center;padding:var(--s10) var(--s6);border:1px dashed var(--border-strong);border-radius:var(--r-lg);background:var(--surface)}
+.empty-ico{width:56px;height:56px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;margin:0 auto var(--s4);color:var(--text-3)}
+.empty h4{margin-bottom:var(--s2)}
+.empty p{color:var(--text-2);max-width:38ch;margin:0 auto var(--s5);font-size:var(--fs-sm)}
+
+/* ── domain components ── */
+/* subject tile */
+.tile{width:44px;height:44px;border-radius:var(--r-md);display:grid;place-items:center;font:700 var(--fs-lg)/1 var(--font-display);flex:none}
+.tile-kr{background:var(--kr-tint);color:var(--kr)} .tile-en{background:var(--en-tint);color:var(--en)} .tile-play{background:var(--play-tint);color:var(--play)} .tile-ai{background:var(--primary-tint);color:var(--primary)}
+/* continue-lesson hero */
+.continue{display:grid;grid-template-columns:1fr auto;gap:var(--s6);align-items:center;background:var(--text);color:var(--bg);border-radius:var(--r-xl);padding:var(--s8);position:relative;overflow:hidden}
+.continue::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--brand);opacity:.9}
+.continue > *{position:relative;z-index:1}
+.continue .eyebrow{color:color-mix(in srgb,var(--bg) 60%,transparent)}
+.continue .progress{background:color-mix(in srgb,var(--bg) 20%,transparent)}
+.continue .progress > span{background:var(--brand)}
+.continue .btn-primary{background:var(--bg);color:var(--text)}
+.continue .btn-primary:hover{background:var(--surface-2)}
+.continue-glyph{font:700 72px/1 "Noto Sans KR",sans-serif;color:#fff;z-index:1;margin-right:var(--s2)}
+@media(max-width:600px){.continue{grid-template-columns:1fr;padding:var(--s6)}.continue-glyph{display:none}}
+/* course card */
+.course{display:flex;flex-direction:column;gap:var(--s4)}
+.course-top{display:flex;gap:var(--s4);align-items:center}
+.course-meta{display:flex;gap:var(--s2);flex-wrap:wrap}
+/* game card */
+.game{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.game-art{aspect-ratio:16/9;display:grid;place-items:center;background:var(--play-tint);color:var(--play);position:relative}
+.game-art .icon{width:44px;height:44px;stroke-width:1.6}
+.game-art .badge{position:absolute;top:12px;left:12px;background:var(--surface)}
+.game-body{padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2);flex:1}
+.game-body p{font-size:var(--fs-sm);color:var(--text-2);flex:1}
+/* chat */
+.chat{display:flex;flex-direction:column;gap:var(--s4)}
+.msg{display:flex;gap:var(--s3);max-width:640px}
+.msg-user{align-self:flex-end;flex-direction:row-reverse}
+.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;font:700 var(--fs-sm)/1 var(--font-display)}
+.avatar-ai{background:var(--primary);color:var(--on-primary)}
+.avatar-user{background:var(--surface-3);color:var(--text-2)}
+.bubble{padding:var(--s3) var(--s4);border-radius:var(--r-lg);font-size:var(--fs-md);line-height:1.55}
+.msg-ai .bubble{background:var(--surface);border:1px solid var(--border);border-top-left-radius:var(--r-sm)}
+.msg-user .bubble{background:var(--primary-tint);color:var(--text);border-top-right-radius:var(--r-sm)}
+.bubble code{font-family:var(--font-mono);font-size:.88em;background:var(--surface-2);padding:1px 5px;border-radius:4px}
+.msg-actions{display:flex;gap:2px;margin-top:6px}
+.typing{display:inline-flex;gap:4px;padding:var(--s3) var(--s4)}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--text-3);animation:bounce 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.composer{display:flex;align-items:flex-end;gap:var(--s2);background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-lg);padding:var(--s2);box-shadow:var(--sh-1)}
+.composer:focus-within{border-color:var(--primary);box-shadow:var(--focus)}
+.composer textarea{flex:1;border:0;background:none;resize:none;font:400 var(--fs-md)/1.5 var(--font-body);color:var(--text);padding:9px var(--s2);min-height:42px;max-height:160px;outline:none}
+.composer textarea::placeholder{color:var(--text-3)}
+.suggest{display:flex;gap:var(--s2);flex-wrap:wrap}
+/* flashcard */
+.flash{perspective:1000px;width:100%;max-width:320px;aspect-ratio:4/3;cursor:pointer}
+.flash-inner{position:relative;width:100%;height:100%;transition:transform .5s var(--ease);transform-style:preserve-3d}
+.flash.is-flipped .flash-inner{transform:rotateY(180deg)}
+.flash-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r-lg);border:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s2);box-shadow:var(--sh-2)}
+.flash-back{transform:rotateY(180deg);background:var(--kr-tint);border-color:transparent}
+.flash-word{font:700 64px/1 "Noto Sans KR",sans-serif}
+/* quiz option */
+.quiz{display:grid;gap:var(--s2)}
+.opt{display:flex;align-items:center;gap:var(--s3);padding:var(--s4);border:1.5px solid var(--border-strong);border-radius:var(--r-md);background:var(--surface);cursor:pointer;font:500 var(--fs-md)/1.3 var(--font-body);color:var(--text);text-align:left;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--text-3)}
+.opt .key{width:26px;height:26px;border-radius:var(--r-sm);border:1px solid var(--border-strong);display:grid;place-items:center;font:600 var(--fs-xs)/1 var(--font-mono);color:var(--text-3);flex:none}
+.opt.is-selected{border-color:var(--primary);background:var(--primary-tint)}
+.opt.is-correct{border-color:var(--success);background:var(--success-tint)}
+.opt.is-wrong{border-color:var(--danger);background:var(--danger-tint)}
+.opt.is-correct .key{background:var(--success);border-color:var(--success);color:#fff}
+.opt.is-wrong .key{background:var(--danger);border-color:var(--danger);color:#fff}
+.opt[disabled]{cursor:default}
+
+/* ── AD SLOT (Google AdSense) ── */
+.ad-slot{margin:var(--s8) 0;padding-top:var(--s2);border-top:1px solid var(--border)}
+.ad-label{display:block;font:500 11px/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin-bottom:var(--s2)}
+.ad-box{min-height:120px;display:grid;place-items:center;background:repeating-linear-gradient(45deg,var(--surface-2),var(--surface-2) 10px,var(--surface) 10px,var(--surface) 20px);border-radius:var(--r-sm);color:var(--text-3);font:500 var(--fs-xs)/1.4 var(--font-mono);text-align:center;padding:var(--s3)}
+.ad-slot.ad-rect .ad-box{min-height:250px;max-width:300px}
+.ad-slot.ad-leader .ad-box{min-height:90px}
+
+/* ── APP SHELL ── */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border)}
+.topbar-in{display:flex;align-items:center;gap:var(--s6);height:64px}
+.logo{display:inline-flex;align-items:center;gap:10px;color:var(--text);font:800 var(--fs-xl)/1 var(--font-display);letter-spacing:-.03em;text-decoration:none!important}
+.logo svg{width:32px;height:32px;flex:none}
+.nav{display:flex;gap:var(--s1)}
+.nav a{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 var(--s3);border-radius:var(--r-md);color:var(--text-2);font-weight:600;font-size:var(--fs-md);text-decoration:none}
+.nav a:hover{background:var(--surface-2);color:var(--text)}
+.nav a[aria-current="page"]{color:var(--text);background:var(--surface-2)}
+.top-actions{margin-left:auto;display:flex;gap:var(--s2);align-items:center}
+.streak-pill{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:var(--r-pill);background:var(--warning-tint);color:var(--warning);font:700 var(--fs-sm)/1 var(--font-body)}
+.streak-pill .icon{width:16px;height:16px}
+@media(max-width:860px){.topbar .nav,.topbar .hide-sm{display:none}}
+/* mobile bottom tab bar */
+.tabbar{display:none;position:sticky;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--border);padding:6px var(--s2) calc(6px + env(safe-area-inset-bottom))}
+.tabbar-in{display:grid;grid-template-columns:repeat(4,1fr)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;color:var(--text-3);font:600 11px/1 var(--font-body);text-decoration:none;border-radius:var(--r-md)}
+.tabbar a[aria-current="page"]{color:var(--primary)}
+@media(max-width:860px){.tabbar{display:block}}
+/* footer */
+.footer{border-top:1px solid var(--border);padding:var(--s10) 0 var(--s8);margin-top:var(--s16);font-size:var(--fs-sm);color:var(--text-2)}
+.footer-grid{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:var(--s8)}
+.footer h5{font:700 var(--fs-sm)/1 var(--font-body);color:var(--text);margin:0 0 var(--s3)}
+.footer ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.footer a{color:var(--text-2)} .footer a:hover{color:var(--text)}
+.footer-bottom{display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s8);padding-top:var(--s5);border-top:1px solid var(--border);color:var(--text-3)}
+@media(max-width:720px){.footer-grid{grid-template-columns:1fr 1fr}.footer-grid > :first-child{grid-column:1/-1}}
+
+/* ── layout helpers ── */
+.grid{display:grid;gap:var(--s4)}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:960px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.stack{display:flex;flex-direction:column} .gap2{gap:var(--s2)} .gap3{gap:var(--s3)} .gap4{gap:var(--s4)} .gap6{gap:var(--s6)}
+.hstack{display:flex;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:var(--s4);margin-bottom:var(--s5);flex-wrap:wrap}
+
+/* ════════════════════════════════════════════════════════════
+   DOC-PAGE ONLY (not part of the app)
+   ════════════════════════════════════════════════════════════ */
+.ds-hero{padding:var(--s12) 0 var(--s8)}
+.ds-hero h1{margin:var(--s3) 0 var(--s4)}
+.ds-layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--s10);align-items:start}
+.ds-toc{position:sticky;top:88px;display:flex;flex-direction:column;gap:2px;font-size:var(--fs-sm)}
+.ds-toc a{color:var(--text-2);padding:6px 10px;border-radius:var(--r-sm)}
+.ds-toc a:hover{background:var(--surface-2);color:var(--text);text-decoration:none}
+@media(max-width:960px){.ds-layout{grid-template-columns:1fr}.ds-toc{display:none}}
+.ds-sec{padding:var(--s10) 0;border-top:1px solid var(--border);scroll-margin-top:72px}
+.ds-sec > h2{margin-bottom:var(--s2)}
+.ds-sec > .lead{margin-bottom:var(--s6)}
+.ds-demo{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s6);margin-bottom:var(--s4)}
+.ds-demo-bg{background:var(--bg)}
+.ds-cap{font-size:var(--fs-xs);color:var(--text-3);margin-bottom:var(--s3);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.swatch{border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;background:var(--surface)}
+.swatch-c{height:64px}
+.swatch-t{padding:var(--s2) var(--s3);font-size:var(--fs-xs)}
+.swatch-t b{display:block;font-size:var(--fs-sm)}
+.typerow{display:grid;grid-template-columns:120px 1fr;gap:var(--s4);align-items:baseline;padding:var(--s3) 0;border-bottom:1px solid var(--border)}
+.typerow:last-child{border:0}
+@media(max-width:600px){.typerow{grid-template-columns:1fr;gap:var(--s1)}}
+.frame{border:1px solid var(--border-strong);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--sh-3);background:var(--bg)}
+.frame-bar{height:34px;background:var(--surface-2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;padding:0 var(--s3)}
+.frame-bar i{width:10px;height:10px;border-radius:50%;background:var(--border-strong)}
+.frame-bar span{margin-left:var(--s3);font:500 11px/1 var(--font-mono);color:var(--text-3);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.frame .topbar{position:relative}
+.frame .tabbar{position:relative}
+.rules{display:grid;gap:var(--s2);margin:0;padding:0;list-style:none}
+.rules li{display:flex;gap:var(--s3);font-size:var(--fs-sm)}
+.rules li .icon{margin-top:2px}
+.do .icon{color:var(--success)} .dont .icon{color:var(--danger)}
+</style>
+</head>
+<body>
+
+<!-- ═══ REAL APP TOP BAR ═══ -->
+<header class="topbar">
+  <div class="container topbar-in">
+    <a class="logo" href="#" aria-label="DomAI home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h14a8 8 0 0 1 8 8v8a8 8 0 0 1-8 8H12l-6 4v-4.6A7 7 0 0 1 3 20V7a4 4 0 0 1 4-4Z" fill="var(--brand)"/><path d="M11 10h4.5a5.5 5.5 0 0 1 0 11H11Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg>
+      DomAI
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#sample" aria-current="page"><i data-lucide="graduation-cap" class="icon"></i>Learn</a>
+      <a href="#c-chat"><i data-lucide="message-circle" class="icon"></i>AI Tutor</a>
+      <a href="#c-domain"><i data-lucide="gamepad-2" class="icon"></i>Play</a>
+      <a href="#c-ads"><i data-lucide="newspaper" class="icon"></i>Blog</a>
+    </nav>
+    <div class="top-actions">
+      <span class="streak-pill hide-sm" title="Day streak"><i data-lucide="flame" class="icon"></i>4</span>
+      <button class="btn btn-ghost btn-icon" id="themeBtn" aria-label="Toggle dark mode"><i data-lucide="moon" class="icon"></i></button>
+      <a class="btn btn-secondary btn-sm hide-sm" href="#"><i data-lucide="smartphone" class="icon"></i>Get the app</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="ds-hero">
+    <span class="badge badge-primary pill">Design system · draft</span>
+    <h1>DomAI, learn by playing.</h1>
+    <p class="lead">One clean, light-first system for the whole site: lessons, AI tutor chat, games, blog and legal pages. Warm neutrals, a single tangerine accent, Bricolage Grotesque for headlines and Figtree for reading. Built to sit cleanly next to Google AdSense units.</p>
+  </section>
+
+  <div class="ds-layout">
+    <nav class="ds-toc" aria-label="Sections">
+      <a href="#sample">Sample screen</a>
+      <a href="#f-color">Colour</a>
+      <a href="#f-type">Typography</a>
+      <a href="#f-space">Spacing, radius, shadow</a>
+      <a href="#c-buttons">Buttons</a>
+      <a href="#c-forms">Form controls</a>
+      <a href="#c-nav">Tabs, segmented, chips</a>
+      <a href="#c-badges">Badges & progress</a>
+      <a href="#c-surfaces">Cards & stat tiles</a>
+      <a href="#c-lists">Lists & table</a>
+      <a href="#c-feedback">Alerts, modal, toast, menu</a>
+      <a href="#c-states">Empty, loading, error</a>
+      <a href="#c-domain">Learning & games</a>
+      <a href="#c-chat">AI tutor chat</a>
+      <a href="#c-ads">Ad placement</a>
+      <a href="#c-shell">Shell & footer</a>
+    </nav>
+
+    <div>
+<!-- ═══════════ SAMPLE SCREEN ═══════════ -->
+<section class="ds-sec" id="sample" style="border-top:0;padding-top:0">
+  <h2>Sample: Learn home</h2>
+  <p class="lead">How the parts fit together on the new home page for a returning visitor. Sample data. Progress is stored on the device, as it is today, so there are no accounts.</p>
+  <div class="frame">
+    <div class="frame-bar"><i></i><i></i><i></i><span>domai.app/</span></div>
+    <header class="topbar">
+      <div class="container topbar-in">
+        <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h14a8 8 0 0 1 8 8v8a8 8 0 0 1-8 8H12l-6 4v-4.6A7 7 0 0 1 3 20V7a4 4 0 0 1 4-4Z" fill="var(--brand)"/><path d="M11 10h4.5a5.5 5.5 0 0 1 0 11H11Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg>DomAI</a>
+        <nav class="nav"><a href="#" aria-current="page">Learn</a><a href="#">AI Tutor</a><a href="#">Play</a><a href="#">Blog</a></nav>
+        <div class="top-actions"><span class="streak-pill"><i data-lucide="flame" class="icon"></i>4</span></div>
+      </div>
+    </header>
+    <div class="container" style="padding-top:32px;padding-bottom:8px">
+      <p class="eyebrow">Sunday, 29 November</p>
+      <h2 style="margin:8px 0 24px">Welcome back. Keep your streak going.</h2>
+
+      <div class="continue">
+        <div class="stack gap3">
+          <span class="eyebrow">Continue · Korean beginner</span>
+          <h3 style="font-size:26px">Module 2: Particles <span class="ko">이/가 & 은/는</span></h3>
+          <div class="hstack gap3" style="max-width:360px"><div class="progress" style="flex:1"><span style="width:60%"></span></div><span style="font-size:14px;font-weight:600">60%</span></div>
+          <div class="hstack gap2" style="margin-top:8px"><button class="btn btn-primary" data-toast="Opening lesson…">Resume lesson <i data-lucide="arrow-right" class="icon"></i></button></div>
+        </div>
+        <span class="continue-glyph ko" aria-hidden="true">가</span>
+      </div>
+
+      <div class="grid g3" style="margin-top:16px">
+        <div class="stat"><div class="stat-ico" style="background:var(--warning-tint);color:var(--warning)"><i data-lucide="flame" class="icon icon-lg"></i></div><div><div class="stat-val">4 days</div><div class="stat-lbl">Current streak</div></div></div>
+        <div class="stat"><div class="stat-ico" style="background:var(--primary-tint);color:var(--primary)"><i data-lucide="star" class="icon icon-lg"></i></div><div><div class="stat-val">40</div><div class="stat-lbl">Points earned</div></div></div>
+        <div class="stat"><div class="stat-ico" style="background:var(--success-tint);color:var(--success)"><i data-lucide="check-circle-2" class="icon icon-lg"></i></div><div><div class="stat-val">5 / 24</div><div class="stat-lbl">Lessons completed</div></div></div>
+      </div>
+
+      <div class="section-head" style="margin-top:40px"><h3>Choose a course</h3><a href="#">All courses</a></div>
+      <div class="grid g2">
+        <div class="card card-hover course"><div class="course-top"><div class="tile tile-kr ko">한</div><div><h4>Korean</h4><p class="muted" style="font-size:14px">Hangul, particles, everyday phrases</p></div></div><div class="course-meta"><span class="badge badge-info">Beginner → Advanced</span><span class="badge">Audio</span><span class="badge">Quizzes</span></div><div class="progress"><span style="width:21%"></span></div></div>
+        <div class="card card-hover course"><div class="course-top"><div class="tile tile-en">En</div><div><h4>English</h4><p class="muted" style="font-size:14px">Conversation, vocabulary, listening</p></div></div><div class="course-meta"><span class="badge badge-success">Beginner → Advanced</span><span class="badge">Speaking</span></div><div class="progress progress-success"><span style="width:0%"></span></div></div>
+      </div>
+
+      <div class="ad-slot ad-leader"><span class="ad-label">Advertisement</span><div class="ad-box">AdSense responsive unit<br>(reserved height, no layout shift)</div></div>
+
+      <div class="section-head"><h3>Practice with games</h3><a href="#">All games</a></div>
+      <div class="grid g3">
+        <div class="card card-hover game"><div class="game-art"><span class="badge">Words</span><i data-lucide="grid-3x3" class="icon"></i></div><div class="game-body"><h4>Word Weave</h4><p>Find and connect letters to form words in the grid.</p></div></div>
+        <div class="card card-hover game"><div class="game-art" style="background:var(--info-tint);color:var(--info)"><span class="badge">Speed</span><i data-lucide="keyboard" class="icon"></i></div><div class="game-body"><h4>Typing Rush</h4><p>Type the falling words before they hit the bottom.</p></div></div>
+        <div class="card card-hover game"><div class="game-art" style="background:var(--success-tint);color:var(--success)"><span class="badge">vs AI</span><i data-lucide="circle-dot" class="icon"></i></div><div class="game-body"><h4>Connect Four vs AI</h4><p>Drop your discs and outsmart the AI.</p></div></div>
+      </div>
+
+      <div class="panel-soft" style="margin-top:40px;display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+        <div class="tile tile-ai"><i data-lucide="sparkles" class="icon icon-lg"></i></div>
+        <div style="flex:1;min-width:220px"><h4>Stuck on a grammar point?</h4><p class="muted" style="font-size:14px">Ask the AI tutor to explain it with examples, in plain English.</p></div>
+        <button class="btn btn-secondary">Ask the AI tutor <i data-lucide="arrow-right" class="icon"></i></button>
+      </div>
+      <div style="height:32px"></div>
+    </div>
+    <nav class="tabbar" aria-label="Mobile"><div class="tabbar-in">
+      <a href="#" aria-current="page"><i data-lucide="graduation-cap" class="icon"></i>Learn</a>
+      <a href="#"><i data-lucide="message-circle" class="icon"></i>Tutor</a>
+      <a href="#"><i data-lucide="gamepad-2" class="icon"></i>Play</a>
+      <a href="#"><i data-lucide="menu" class="icon"></i>More</a>
+    </div></nav>
+  </div>
+</section>
+
+<!-- ═══════════ COLOUR ═══════════ -->
+<section class="ds-sec" id="f-color">
+  <h2>Colour</h2>
+  <p class="lead">Warm off-white base and near-black ink. One brand colour, tangerine: <b>Primary</b> for anything you click, <b>Brand</b> for the logo and decoration only. Subject colours (blue Korean, green English, violet games) are used for tiles only, never for buttons.</p>
+  <div class="ds-cap">Neutrals</div>
+  <div class="grid g4" id="swNeutral" style="margin-bottom:24px"></div>
+  <div class="ds-cap">Brand & semantic</div>
+  <div class="grid g4" id="swBrand"></div>
+</section>
+
+<!-- ═══════════ TYPE ═══════════ -->
+<section class="ds-sec" id="f-type">
+  <h2>Typography</h2>
+  <p class="lead">Bricolage Grotesque for headlines (friendly, a bit of character). Figtree for body text and UI (very readable). Noto Sans KR for Hangul. JetBrains Mono for code in chat.</p>
+  <div class="ds-demo">
+    <div class="typerow"><span class="faint mono">Display 64/800</span><span style="font:800 clamp(36px,6vw,64px)/1 var(--font-display);letter-spacing:-.03em">Learn by playing</span></div>
+    <div class="typerow"><span class="faint mono">H2 36/700</span><h2>Practice with games</h2></div>
+    <div class="typerow"><span class="faint mono">H3 22/700</span><h3>Module 3: Places & Things</h3></div>
+    <div class="typerow"><span class="faint mono">H4 18/700</span><h4>Memory Card Flip</h4></div>
+    <div class="typerow"><span class="faint mono">Lead 18/400</span><p class="lead">Go beyond simple answers with a tutor that explains, quizzes and corrects you.</p></div>
+    <div class="typerow"><span class="faint mono">Body 16/400</span><p>Korean sentences follow subject–object–verb order. The verb always comes last, so <span class="ko">저는 사과를 먹어요</span> means "I eat an apple".</p></div>
+    <div class="typerow"><span class="faint mono">Small 14/400</span><p style="font-size:14px" class="muted">Last updated 22 July 2024 · 6 min read</p></div>
+    <div class="typerow"><span class="faint mono">Eyebrow 12/600</span><span class="eyebrow">Korean · Beginner</span></div>
+    <div class="typerow"><span class="faint mono">Hangul</span><span class="ko" style="font-size:32px;font-weight:700">안녕하세요 · 감사합니다</span></div>
+    <div class="typerow"><span class="faint mono">Mono 14</span><span class="mono">const greeting = "안녕";</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ SPACE ═══════════ -->
+<section class="ds-sec" id="f-space">
+  <h2>Spacing, radius, shadow</h2>
+  <p class="lead">A 4px grid. Corners vary on purpose: small controls are tighter, cards softer, hero panels softest. Most surfaces have a border and no shadow; shadows are for hover and overlays.</p>
+  <div class="ds-demo">
+    <div class="ds-cap">Spacing</div>
+    <div class="hstack gap4" style="align-items:end" id="spaceRow"></div>
+  </div>
+  <div class="grid g4">
+    <div class="ds-demo" style="text-align:center"><div style="height:56px;background:var(--surface-3);border-radius:var(--r-sm)"></div><p class="mono faint" style="margin-top:8px">r-sm 6 · inputs</p></div>
+    <div class="ds-demo" style="text-align:center"><div style="height:56px;background:var(--surface-3);border-radius:var(--r-md)"></div><p class="mono faint" style="margin-top:8px">r-md 10 · buttons</p></div>
+    <div class="ds-demo" style="text-align:center"><div style="height:56px;background:var(--surface-3);border-radius:var(--r-lg)"></div><p class="mono faint" style="margin-top:8px">r-lg 16 · cards</p></div>
+    <div class="ds-demo" style="text-align:center"><div style="height:56px;background:var(--surface-3);border-radius:var(--r-xl)"></div><p class="mono faint" style="margin-top:8px">r-xl 24 · hero</p></div>
+  </div>
+  <div class="grid g3">
+    <div class="card" style="box-shadow:var(--sh-1)"><b>sh-1</b><p class="muted" style="font-size:14px">Resting raised controls</p></div>
+    <div class="card" style="box-shadow:var(--sh-2)"><b>sh-2</b><p class="muted" style="font-size:14px">Card hover, flashcards</p></div>
+    <div class="card" style="box-shadow:var(--sh-3)"><b>sh-3</b><p class="muted" style="font-size:14px">Menus, modals, toasts</p></div>
+  </div>
+</section>
+
+<!-- ═══════════ BUTTONS ═══════════ -->
+<section class="ds-sec" id="c-buttons">
+  <h2>Buttons</h2>
+  <p class="lead">One primary action per area. Secondary for alternatives, ghost for toolbars, danger only behind a confirmation.</p>
+  <div class="ds-demo">
+    <div class="ds-cap">Variants</div>
+    <div class="hstack gap2">
+      <button class="btn btn-primary">Start lesson</button>
+      <button class="btn btn-secondary">Review words</button>
+      <button class="btn btn-ghost">Skip</button>
+      <button class="btn btn-danger" data-open="resetModal">Reset progress</button>
+    </div>
+    <div class="ds-cap" style="margin-top:24px">Sizes, icons, states</div>
+    <div class="hstack gap2">
+      <button class="btn btn-primary btn-lg">Play now <i data-lucide="play" class="icon"></i></button>
+      <button class="btn btn-secondary btn-sm"><i data-lucide="volume-2" class="icon"></i>Listen</button>
+      <button class="btn btn-secondary btn-icon" aria-label="Copy"><i data-lucide="copy" class="icon"></i></button>
+      <button class="btn btn-ghost btn-sm btn-icon" aria-label="Regenerate"><i data-lucide="refresh-cw" class="icon"></i></button>
+      <button class="btn btn-primary" id="loadBtn">Check answer</button>
+      <button class="btn btn-primary" disabled title="Choose an answer first">Disabled</button>
+    </div>
+    <p class="help" style="margin-top:12px">Click "Check answer" to see the loading state.</p>
+  </div>
+</section>
+
+<!-- ═══════════ FORMS ═══════════ -->
+<section class="ds-sec" id="c-forms">
+  <h2>Form controls</h2>
+  <p class="lead">Used on the Contact page, chat settings and lesson settings.</p>
+  <div class="ds-demo">
+    <div class="grid g2" style="gap:20px">
+      <div class="field"><label class="label" for="f1">Your name</label><input class="input" id="f1" placeholder="e.g. Sokha"></div>
+      <div class="field has-error"><label class="label" for="f2">Email</label><input class="input" id="f2" value="sokha@" aria-invalid="true"><span class="help">Enter a full email address, like name@example.com.</span></div>
+      <div class="field"><label class="label" for="f3">Search lessons</label><div class="input-wrap"><i data-lucide="search" class="icon"></i><input class="input" id="f3" placeholder="Particles, verbs, food…"></div></div>
+      <div class="field"><label class="label" for="f4">Level</label><select class="select" id="f4"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+      <div class="field"><label class="label" for="f5">Disabled</label><input class="input" id="f5" value="Android app v1.0" disabled><span class="help">Set by the download page.</span></div>
+      <div class="field"><label class="label" for="f6">Message</label><textarea class="textarea" id="f6" placeholder="How can we help?"></textarea></div>
+    </div>
+    <div class="hstack gap6" style="margin-top:24px">
+      <label class="switch"><input type="checkbox" checked><span class="track"></span>Read replies aloud</label>
+      <label class="switch"><input type="checkbox"><span class="track"></span>Show romanization</label>
+      <label class="check"><input type="checkbox" checked>Daily reminder</label>
+      <label class="check"><input type="radio" name="r" checked>Korean</label>
+      <label class="check"><input type="radio" name="r">English</label>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ NAV CONTROLS ═══════════ -->
+<section class="ds-sec" id="c-nav">
+  <h2>Tabs, segmented control, chips</h2>
+  <p class="lead">Tabs switch between views of one thing, segmented controls pick one option, and chips filter lists.</p>
+  <div class="ds-demo">
+    <div class="ds-cap">Tabs</div>
+    <div class="tabs" role="tablist" data-tabs="t">
+      <button class="tab" role="tab" aria-selected="true" data-tab="t1">Vocabulary</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="t2">Grammar</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="t3">Listening</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="t4">Quiz</button>
+    </div>
+    <div style="padding:16px 0 0" class="muted">
+      <p data-panel="t1">12 words in this module, each with audio and romanization.</p>
+      <p data-panel="t2" hidden>Subject particle <span class="ko">이/가</span> versus topic particle <span class="ko">은/는</span>.</p>
+      <p data-panel="t3" hidden>Café conversation · 1:12 · native speaker audio.</p>
+      <p data-panel="t4" hidden>8 questions. Pass with 6 correct to unlock Module 3.</p>
+    </div>
+    <div class="ds-cap" style="margin-top:28px">Segmented</div>
+    <div class="seg" data-seg><button aria-pressed="true">Beginner</button><button aria-pressed="false">Intermediate</button><button aria-pressed="false">Advanced</button></div>
+    <div class="ds-cap" style="margin-top:28px">Filter chips (multi-select)</div>
+    <div class="chips" data-chips>
+      <button class="chip" aria-pressed="true">All games</button>
+      <button class="chip" aria-pressed="false"><i data-lucide="type" class="icon"></i>Words</button>
+      <button class="chip" aria-pressed="false"><i data-lucide="brain" class="icon"></i>Memory</button>
+      <button class="chip" aria-pressed="false"><i data-lucide="bot" class="icon"></i>vs AI</button>
+      <button class="chip" aria-pressed="false"><i data-lucide="timer" class="icon"></i>Speed</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ BADGES ═══════════ -->
+<section class="ds-sec" id="c-badges">
+  <h2>Badges & progress</h2>
+  <div class="ds-demo">
+    <div class="hstack gap2">
+      <span class="badge">Vocabulary</span>
+      <span class="badge badge-primary">New</span>
+      <span class="badge badge-success"><i data-lucide="check" class="icon"></i>Completed</span>
+      <span class="badge badge-warning"><i data-lucide="flame" class="icon"></i>4-day streak</span>
+      <span class="badge badge-danger">Try again</span>
+      <span class="badge badge-info">Korean</span>
+      <span class="badge badge-primary pill">+10 points</span>
+    </div>
+    <div class="grid g2" style="margin-top:24px;align-items:center">
+      <div class="stack gap3">
+        <div class="hstack between"><span style="font-weight:600;font-size:14px">Module 2 progress</span><span class="faint" style="font-size:14px">3 of 5</span></div>
+        <div class="progress"><span style="width:60%"></span></div>
+        <div class="progress progress-success"><span style="width:100%"></span></div>
+      </div>
+      <div class="hstack gap4"><div class="ring" style="--p:60" data-label="60%"></div><div class="ring" style="--p:21" data-label="21%"></div><span class="muted" style="font-size:14px">Course rings for compact cards</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SURFACES ═══════════ -->
+<section class="ds-sec" id="c-surfaces">
+  <h2>Cards & stat tiles</h2>
+  <p class="lead">Cards are white with a 1px border. Clickable cards lift on hover. Soft panels (no border) group secondary content.</p>
+  <div class="grid g3">
+    <div class="card"><h4>Card</h4><p class="muted" style="font-size:14px;margin-top:6px">Static content, such as a blog excerpt or settings group.</p></div>
+    <div class="card card-hover"><h4>Clickable card</h4><p class="muted" style="font-size:14px;margin-top:6px">Lifts on hover. Use for courses, games and posts.</p></div>
+    <div class="panel-soft"><h4>Soft panel</h4><p class="muted" style="font-size:14px;margin-top:6px">Callouts, "Ask the tutor" prompts, tips.</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="stat"><div class="stat-ico" style="background:var(--warning-tint);color:var(--warning)"><i data-lucide="flame" class="icon icon-lg"></i></div><div><div class="stat-val">4 days</div><div class="stat-lbl">Current streak</div></div></div>
+    <div class="stat"><div class="stat-ico" style="background:var(--primary-tint);color:var(--primary)"><i data-lucide="star" class="icon icon-lg"></i></div><div><div class="stat-val">40</div><div class="stat-lbl">Points earned</div></div></div>
+    <div class="stat"><div class="stat-ico" style="background:var(--info-tint);color:var(--info)"><i data-lucide="book-open" class="icon icon-lg"></i></div><div><div class="stat-val">86</div><div class="stat-lbl">Words practised</div></div></div>
+  </div>
+</section>
+
+<!-- ═══════════ LISTS ═══════════ -->
+<section class="ds-sec" id="c-lists">
+  <h2>Lists & table</h2>
+  <p class="lead">Lesson lists show status with the icon: done, current or locked. Locked rows always say why.</p>
+  <div class="list">
+    <div class="row row-link is-done"><div class="row-ico"><i data-lucide="check" class="icon"></i></div><div class="row-main"><div class="row-title">Module 1: The Korean Alphabet (Hangul)</div><div class="row-sub">Vocabulary · 24 letters</div></div><span class="badge badge-success">Done</span></div>
+    <div class="row row-link is-done"><div class="row-ico"><i data-lucide="check" class="icon"></i></div><div class="row-main"><div class="row-title">Module 1: Basic Sentence Structure (SOV)</div><div class="row-sub">Grammar</div></div><span class="badge badge-success">Done</span></div>
+    <div class="row row-link is-current"><div class="row-ico"><i data-lucide="play" class="icon"></i></div><div class="row-main"><div class="row-title">Module 2: Particles <span class="ko">이/가 & 은/는</span></div><div class="row-sub">Grammar · 60% complete</div></div><button class="btn btn-primary btn-sm">Resume</button></div>
+    <div class="row is-locked"><div class="row-ico"><i data-lucide="lock" class="icon"></i></div><div class="row-main"><div class="row-title">Module 2: Review Quiz</div><div class="row-sub">Finish the particles lesson to unlock</div></div><i data-lucide="chevron-right" class="icon faint"></i></div>
+  </div>
+  <div class="table-wrap" style="margin-top:24px">
+    <table class="table">
+      <thead><tr><th>Module</th><th>Lessons</th><th>Best quiz score</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Hangul & SOV</td><td>3 / 3</td><td>8 / 8</td><td><span class="badge badge-success">Completed</span></td></tr>
+        <tr><td>2 · People & Family</td><td>2 / 3</td><td>—</td><td><span class="badge badge-primary">In progress</span></td></tr>
+        <tr><td>3 · Places & Things</td><td>0 / 3</td><td>—</td><td><span class="badge">Not started</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════ FEEDBACK ═══════════ -->
+<section class="ds-sec" id="c-feedback">
+  <h2>Alerts, modal, toast, menu</h2>
+  <div class="grid g2">
+    <div class="note note-info"><i data-lucide="info" class="icon"></i><div><b>Your progress stays on this device</b>Clearing your browser data will reset streaks and points.</div></div>
+    <div class="note note-success"><i data-lucide="party-popper" class="icon"></i><div><b>Module complete!</b>You earned 120 points. Module 3 is unlocked.</div></div>
+    <div class="note note-warning"><i data-lucide="mic-off" class="icon"></i><div><b>Microphone blocked</b>Allow microphone access to practise speaking.</div></div>
+    <div class="note note-danger"><i data-lucide="wifi-off" class="icon"></i><div><b>The AI tutor couldn't reply</b>Check your connection and try again.</div></div>
+  </div>
+  <div class="ds-demo" style="margin-top:16px">
+    <div class="hstack gap2">
+      <button class="btn btn-secondary" data-open="resetModal">Open modal</button>
+      <button class="btn btn-secondary" data-toast="Saved to your device">Show toast</button>
+      <div class="menu-wrap">
+        <button class="btn btn-secondary" id="menuBtn" aria-haspopup="menu" aria-expanded="false">Chat options <i data-lucide="chevron-down" class="icon"></i></button>
+        <div class="menu" id="menu" role="menu" hidden>
+          <button role="menuitem" data-toast="Chat renamed"><i data-lucide="pencil" class="icon"></i>Rename chat</button>
+          <button role="menuitem" data-toast="Copied to clipboard"><i data-lucide="copy" class="icon"></i>Copy conversation</button>
+          <button role="menuitem" data-toast="Settings opened"><i data-lucide="settings" class="icon"></i>Settings</button>
+          <hr>
+          <button role="menuitem" class="danger" data-open="deleteModal"><i data-lucide="trash-2" class="icon"></i>Delete chat</button>
+        </div>
+      </div>
+    </div>
+    <p class="help" style="margin-top:12px">Modals close with Escape or a click outside. Destructive actions always ask first.</p>
+  </div>
+</section>
+
+<!-- ═══════════ STATES ═══════════ -->
+<section class="ds-sec" id="c-states">
+  <h2>Empty, loading, error</h2>
+  <div class="grid g3">
+    <div class="empty"><div class="empty-ico"><i data-lucide="message-square-dashed" class="icon icon-lg"></i></div><h4>No chats yet</h4><p>Ask the AI tutor anything, from grammar to homework.</p><button class="btn btn-primary btn-sm">New chat</button></div>
+    <div class="card stack gap3" aria-busy="true"><div class="skel" style="height:120px;border-radius:var(--r-md)"></div><div class="skel" style="height:18px;width:60%"></div><div class="skel" style="height:14px;width:90%"></div><div class="skel" style="height:14px;width:75%"></div></div>
+    <div class="empty" style="border-style:solid"><div class="empty-ico" style="background:var(--danger-tint);color:var(--danger)"><i data-lucide="triangle-alert" class="icon icon-lg"></i></div><h4>Lesson didn't load</h4><p>Something went wrong fetching this lesson.</p><button class="btn btn-secondary btn-sm"><i data-lucide="refresh-cw" class="icon"></i>Try again</button></div>
+  </div>
+</section>
+
+<!-- ═══════════ DOMAIN ═══════════ -->
+<section class="ds-sec" id="c-domain">
+  <h2>Learning & games</h2>
+  <p class="lead">Components for lessons and games. Flashcards flip on click, and quiz answers show correct or wrong.</p>
+  <div class="grid g2" style="align-items:start">
+    <div class="ds-demo stack gap4" style="align-items:center">
+      <div class="ds-cap" style="align-self:start">Flashcard: click to flip</div>
+      <div class="flash" id="flash" tabindex="0" role="button" aria-label="Flip card">
+        <div class="flash-inner">
+          <div class="flash-face"><span class="flash-word">ㄱ</span><span class="faint" style="font-size:14px">Tap to reveal</span></div>
+          <div class="flash-face flash-back"><span style="font:700 32px/1 var(--font-display)">g / k</span><span class="muted">giyeok</span><button class="btn btn-secondary btn-sm" onclick="event.stopPropagation();toast('Playing audio')"><i data-lucide="volume-2" class="icon"></i>Listen</button></div>
+        </div>
+      </div>
+      <div class="hstack gap2"><button class="btn btn-ghost btn-sm"><i data-lucide="chevron-left" class="icon"></i>Prev</button><span class="faint" style="font-size:14px">1 / 24</span><button class="btn btn-ghost btn-sm">Next<i data-lucide="chevron-right" class="icon"></i></button></div>
+    </div>
+    <div class="ds-demo">
+      <div class="ds-cap">Quiz question</div>
+      <h4 style="margin-bottom:4px">Which particle marks the topic?</h4>
+      <p class="muted" style="font-size:14px;margin-bottom:16px"><span class="ko">저___ 학생이에요.</span> "As for me, I'm a student."</p>
+      <div class="quiz" id="quiz">
+        <button class="opt" data-ok="0"><span class="key">A</span><span class="ko">이</span></button>
+        <button class="opt" data-ok="1"><span class="key">B</span><span class="ko">는</span></button>
+        <button class="opt" data-ok="0"><span class="key">C</span><span class="ko">를</span></button>
+        <button class="opt" data-ok="0"><span class="key">D</span><span class="ko">에서</span></button>
+      </div>
+      <div class="hstack between" style="margin-top:16px"><button class="btn btn-ghost btn-sm" id="quizReset">Reset</button><span class="faint" style="font-size:14px">Question 3 of 8</span></div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card card-hover game"><div class="game-art"><span class="badge">Memory</span><i data-lucide="layers" class="icon"></i></div><div class="game-body"><h4>Memory Card Flip</h4><p>Test your memory with this classic card-matching game.</p><div class="hstack between"><span class="faint" style="font-size:13px">Best: 42 moves</span><button class="btn btn-primary btn-sm">Play</button></div></div></div>
+    <div class="card card-hover game"><div class="game-art" style="background:var(--info-tint);color:var(--info)"><span class="badge">vs AI</span><i data-lucide="ship" class="icon"></i></div><div class="game-body"><h4>Battleship Command</h4><p>Command your fleet and sink the enemy ships first.</p><div class="hstack between"><span class="faint" style="font-size:13px">Not played yet</span><button class="btn btn-primary btn-sm">Play</button></div></div></div>
+    <div class="card card-hover game"><div class="game-art" style="background:var(--warning-tint);color:var(--warning)"><span class="badge">vs AI</span><i data-lucide="grid-2x2" class="icon"></i></div><div class="game-body"><h4>2048 Race</h4><p>Race against an AI to reach the 2048 tile first.</p><div class="hstack between"><span class="faint" style="font-size:13px">Best: 1,024</span><button class="btn btn-primary btn-sm">Play</button></div></div></div>
+  </div>
+</section>
+
+<!-- ═══════════ CHAT ═══════════ -->
+<section class="ds-sec" id="c-chat">
+  <h2>AI tutor chat</h2>
+  <p class="lead">Calm and readable. AI replies sit on white cards and your messages on a tangerine tint. No ads in or next to the chat thread or the message box.</p>
+  <div class="ds-demo ds-demo-bg">
+    <div class="chat" id="chat">
+      <div class="msg msg-user"><div class="avatar avatar-user">S</div><div class="bubble">What's the difference between <span class="ko">은</span> and <span class="ko">는</span>?</div></div>
+      <div class="msg msg-ai"><div class="avatar avatar-ai">D</div><div><div class="bubble">They're the same topic particle. Use <b><span class="ko">은</span></b> after a consonant and <b><span class="ko">는</span></b> after a vowel:<br><span class="ko">책<b>은</b></span> (the book) · <span class="ko">저<b>는</b></span> (me)</div>
+        <div class="msg-actions"><button class="btn btn-ghost btn-sm btn-icon" aria-label="Read aloud" data-toast="Reading aloud"><i data-lucide="volume-2" class="icon"></i></button><button class="btn btn-ghost btn-sm btn-icon" aria-label="Copy" data-toast="Copied"><i data-lucide="copy" class="icon"></i></button><button class="btn btn-ghost btn-sm btn-icon" aria-label="Regenerate"><i data-lucide="refresh-cw" class="icon"></i></button></div></div></div>
+    </div>
+    <div class="suggest" style="margin:20px 0 12px">
+      <button class="chip" data-suggest>Quiz me on particles</button>
+      <button class="chip" data-suggest>Give 3 more examples</button>
+    </div>
+    <form class="composer" id="composer">
+      <button type="button" class="btn btn-ghost btn-icon" aria-label="Speak"><i data-lucide="mic" class="icon"></i></button>
+      <textarea rows="1" id="composerInput" placeholder="Ask the AI tutor…"></textarea>
+      <button class="btn btn-primary btn-icon" aria-label="Send"><i data-lucide="arrow-up" class="icon"></i></button>
+    </form>
+    <p class="help" style="margin-top:8px;text-align:center">AI can make mistakes. Check important information.</p>
+  </div>
+</section>
+
+<!-- ═══════════ ADS ═══════════ -->
+<section class="ds-sec" id="c-ads">
+  <h2>Ad placement (Google AdSense)</h2>
+  <p class="lead">Ad slots are part of the system so they look intentional and stay within AdSense program policies. Following these rules lowers the risk of policy problems, but approval is always Google's decision.</p>
+  <div class="grid g2">
+    <div class="card"><h4 style="margin-bottom:12px">Do</h4><ul class="rules do">
+      <li><i data-lucide="check" class="icon"></i>Label every unit "Advertisement" and keep it visually separate (top rule, striped placeholder while loading).</li>
+      <li><i data-lucide="check" class="icon"></i>Reserve the unit's height to avoid layout shift.</li>
+      <li><i data-lucide="check" class="icon"></i>Place ads between content blocks on content-rich pages: blog posts, course overviews, game list, about page.</li>
+      <li><i data-lucide="check" class="icon"></i>Keep at least 24px between an ad and any button, link or game control.</li>
+      <li><i data-lucide="check" class="icon"></i>Keep content first: original text has to outweigh ads on every page.</li>
+      <li><i data-lucide="check" class="icon"></i>Keep Privacy, Terms, About and Contact linked in the footer of every page.</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-bottom:12px">Don't</h4><ul class="rules dont">
+      <li><i data-lucide="x" class="icon"></i>No ads inside games, quizzes, flashcards, the chat thread or the message box, where accidental clicks happen.</li>
+      <li><i data-lucide="x" class="icon"></i>No ads in modals, pop-ups, the mobile tab bar or sticky headers.</li>
+      <li><i data-lucide="x" class="icon"></i>No ads on 404, error, empty or download-only pages.</li>
+      <li><i data-lucide="x" class="icon"></i>Never style ads like lesson or game cards, or put "Play" or "Download" text next to them.</li>
+      <li><i data-lucide="x" class="icon"></i>Never ask users to click ads or reward them for it (no points for ad views).</li>
+      <li><i data-lucide="x" class="icon"></i>No more ad units than content blocks. Start with 1 per screen on mobile.</li>
+    </ul></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px;align-items:start">
+    <div class="ds-demo"><div class="ds-cap">In-article / leaderboard (responsive)</div><div class="ad-slot ad-leader" style="margin:0"><span class="ad-label">Advertisement</span><div class="ad-box">Responsive display unit · min-height 90px</div></div></div>
+    <div class="ds-demo"><div class="ds-cap">Sidebar rectangle (desktop blog only)</div><div class="ad-slot ad-rect" style="margin:0"><span class="ad-label">Advertisement</span><div class="ad-box">300 × 250</div></div></div>
+  </div>
+</section>
+
+<!-- ═══════════ SHELL ═══════════ -->
+<section class="ds-sec" id="c-shell">
+  <h2>Shell & footer</h2>
+  <p class="lead">The top bar on this page is the real one: Learn, AI Tutor, Play and Blog, with streak, theme toggle and "Get the app". Below 860px the nav moves to a bottom tab bar (see the sample screen at phone width).</p>
+  <footer class="footer" style="margin-top:0;border-top:0;padding-top:0">
+    <div class="footer-grid">
+      <div class="stack gap3"><a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h14a8 8 0 0 1 8 8v8a8 8 0 0 1-8 8H12l-6 4v-4.6A7 7 0 0 1 3 20V7a4 4 0 0 1 4-4Z" fill="var(--brand)"/><path d="M11 10h4.5a5.5 5.5 0 0 1 0 11H11Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg>DomAI</a><p style="max-width:32ch">Learn Korean and English with an AI tutor, short lessons and games.</p></div>
+      <div><h5>Learn</h5><ul><li><a href="#">Korean</a></li><li><a href="#">English</a></li><li><a href="#">AI Tutor</a></li></ul></div>
+      <div><h5>Play</h5><ul><li><a href="#">All games</a></li><li><a href="#">Word Weave</a></li><li><a href="#">Typing Rush</a></li></ul></div>
+      <div><h5>DomAI</h5><ul><li><a href="#">About</a></li><li><a href="#">Blog</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 DomAI. All rights reserved.</span><span>Android app available</span></div>
+  </footer>
+</section>
+    </div>
+  </div>
+</main>
+
+<!-- modals -->
+<div class="backdrop" id="resetModal" hidden role="dialog" aria-modal="true" aria-labelledby="rmT">
+  <div class="modal">
+    <div class="modal-head"><h3 id="rmT">Reset all progress?</h3><button class="btn btn-ghost btn-sm btn-icon" data-close aria-label="Close"><i data-lucide="x" class="icon"></i></button></div>
+    <p class="muted">This clears your 4-day streak, 40 points and completed lessons on this device. It can't be undone.</p>
+    <div class="modal-foot"><button class="btn btn-secondary" data-close>Cancel</button><button class="btn btn-danger" data-close data-toast="Progress reset">Reset progress</button></div>
+  </div>
+</div>
+<div class="backdrop" id="deleteModal" hidden role="dialog" aria-modal="true" aria-labelledby="dmT">
+  <div class="modal">
+    <div class="modal-head"><h3 id="dmT">Delete this chat?</h3><button class="btn btn-ghost btn-sm btn-icon" data-close aria-label="Close"><i data-lucide="x" class="icon"></i></button></div>
+    <p class="muted">"Particles 은 vs 는" will be removed from your chat history.</p>
+    <div class="modal-foot"><button class="btn btn-secondary" data-close>Cancel</button><button class="btn btn-danger" data-close data-toast="Chat deleted">Delete chat</button></div>
+  </div>
+</div>
+<div class="toast-stack" id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  function icons(){ if (window.lucide) lucide.createIcons(); }
+
+  // theme
+  try { var t = localStorage.getItem('domai-theme'); if (t) root.setAttribute('data-theme', t); } catch(e){}
+  var themeBtn = document.getElementById('themeBtn');
+  function syncThemeIcon(){
+    var dark = root.getAttribute('data-theme') === 'dark';
+    themeBtn.innerHTML = '<i data-lucide="' + (dark ? 'sun' : 'moon') + '" class="icon"></i>';
+    icons(); buildSwatches();
+  }
+  themeBtn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('domai-theme', next); } catch(e){}
+    syncThemeIcon();
+  });
+
+  // swatches
+  var neutral = [['--bg','Background'],['--surface','Surface'],['--surface-2','Surface 2'],['--surface-3','Surface 3'],['--border','Border'],['--border-strong','Border strong'],['--text-2','Text secondary'],['--text','Text']];
+  var brand = [['--brand','Brand (decor)'],['--primary','Primary'],['--primary-tint','Primary tint'],['--success','Success'],['--warning','Warning'],['--danger','Danger'],['--info','Info'],['--play','Games accent']];
+  function fill(id, list){
+    var el = document.getElementById(id); if (!el) return;
+    var cs = getComputedStyle(root);
+    el.innerHTML = list.map(function(s){
+      var v = cs.getPropertyValue(s[0]).trim();
+      return '<div class="swatch"><div class="swatch-c" style="background:var(' + s[0] + ')"></div><div class="swatch-t"><b>' + s[1] + '</b><span class="mono faint">' + s[0] + ' · ' + v + '</span></div></div>';
+    }).join('');
+  }
+  function buildSwatches(){ fill('swNeutral', neutral); fill('swBrand', brand); }
+
+  // spacing row
+  var sr = document.getElementById('spaceRow');
+  [4,8,12,16,20,24,32,40,48,64].forEach(function(n){
+    sr.insertAdjacentHTML('beforeend','<div style="text-align:center"><div style="width:' + n + 'px;height:' + n + 'px;background:var(--primary-tint);border:1px solid var(--primary);border-radius:3px;margin:0 auto"></div><div class="mono faint" style="font-size:11px;margin-top:6px">' + n + '</div></div>');
+  });
+
+  // toast
+  window.toast = function(msg){
+    var stack = document.getElementById('toasts');
+    var el = document.createElement('div');
+    el.className = 'toast';
+    el.innerHTML = '<i data-lucide="check-circle-2" class="icon"></i><span></span><button type="button">Dismiss</button>';
+    el.querySelector('span').textContent = msg;
+    el.querySelector('button').onclick = function(){ el.remove(); };
+    stack.appendChild(el); icons();
+    setTimeout(function(){ el.remove(); }, 3200);
+  };
+
+  // modals
+  var lastFocus = null;
+  function openModal(id){ var m = document.getElementById(id); if (!m) return; lastFocus = document.activeElement; closeMenu(); m.hidden = false; var b = m.querySelector('[data-close]'); if (b) b.focus(); }
+  function closeModals(){ document.querySelectorAll('.backdrop').forEach(function(m){ m.hidden = true; }); if (lastFocus) lastFocus.focus(); }
+  document.addEventListener('click', function(e){
+    var o = e.target.closest('[data-open]'); if (o) { openModal(o.getAttribute('data-open')); return; }
+    var t = e.target.closest('[data-toast]'); if (t) { toast(t.getAttribute('data-toast')); if (t.closest('.menu')) closeMenu(); }
+    if (e.target.closest('[data-close]')) { closeModals(); return; }
+    if (e.target.classList.contains('backdrop')) closeModals();
+  });
+
+  // menu
+  var menuBtn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
+  function closeMenu(){ menu.hidden = true; menuBtn.setAttribute('aria-expanded','false'); }
+  menuBtn.addEventListener('click', function(e){ e.stopPropagation(); var open = menu.hidden; menu.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); });
+  document.addEventListener('click', function(e){ if (!e.target.closest('.menu-wrap')) closeMenu(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeMenu(); closeModals(); } });
+
+  // tabs
+  document.querySelectorAll('[data-tabs]').forEach(function(list){
+    list.addEventListener('click', function(e){
+      var tab = e.target.closest('.tab'); if (!tab) return;
+      list.querySelectorAll('.tab').forEach(function(t){ t.setAttribute('aria-selected', String(t === tab)); });
+      var sec = list.parentElement;
+      sec.querySelectorAll('[data-panel]').forEach(function(p){ p.hidden = p.getAttribute('data-panel') !== tab.getAttribute('data-tab'); });
+    });
+  });
+  // segmented
+  document.querySelectorAll('[data-seg]').forEach(function(s){
+    s.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; s.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); });
+  });
+  // chips
+  document.querySelectorAll('[data-chips]').forEach(function(c){
+    c.addEventListener('click', function(e){
+      var b = e.target.closest('.chip'); if (!b) return;
+      var all = c.querySelector('.chip');
+      if (b === all) { c.querySelectorAll('.chip').forEach(function(x){ x.setAttribute('aria-pressed', String(x === all)); }); return; }
+      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+      var any = Array.prototype.some.call(c.querySelectorAll('.chip:not(:first-child)'), function(x){ return x.getAttribute('aria-pressed') === 'true'; });
+      all.setAttribute('aria-pressed', String(!any));
+    });
+  });
+
+  // loading button
+  var lb = document.getElementById('loadBtn');
+  lb.addEventListener('click', function(){ lb.classList.add('is-loading'); setTimeout(function(){ lb.classList.remove('is-loading'); toast('Correct! +10 points'); }, 1200); });
+
+  // flashcard
+  var fl = document.getElementById('flash');
+  function flip(){ fl.classList.toggle('is-flipped'); }
+  fl.addEventListener('click', flip);
+  fl.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+
+  // quiz
+  var quiz = document.getElementById('quiz');
+  quiz.addEventListener('click', function(e){
+    var o = e.target.closest('.opt'); if (!o || o.disabled) return;
+    quiz.querySelectorAll('.opt').forEach(function(x){
+      x.disabled = true;
+      if (x.getAttribute('data-ok') === '1') x.classList.add('is-correct');
+    });
+    if (o.getAttribute('data-ok') !== '1') { o.classList.add('is-wrong'); toast('Not quite. 는 marks the topic after a vowel.'); }
+    else toast('Correct! +10 points');
+  });
+  document.getElementById('quizReset').addEventListener('click', function(){
+    quiz.querySelectorAll('.opt').forEach(function(x){ x.disabled = false; x.classList.remove('is-correct','is-wrong'); });
+  });
+
+  // chat composer
+  var form = document.getElementById('composer'), input = document.getElementById('composerInput'), chat = document.getElementById('chat');
+  input.addEventListener('input', function(){ input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 160) + 'px'; });
+  input.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+  function send(text){
+    if (!text.trim()) return;
+    var u = document.createElement('div'); u.className = 'msg msg-user';
+    u.innerHTML = '<div class="avatar avatar-user">S</div><div class="bubble"></div>';
+    u.querySelector('.bubble').textContent = text; chat.appendChild(u);
+    var a = document.createElement('div'); a.className = 'msg msg-ai';
+    a.innerHTML = '<div class="avatar avatar-ai">D</div><div class="bubble typing" aria-label="AI is typing"><i></i><i></i><i></i></div>';
+    chat.appendChild(a);
+    setTimeout(function(){ a.querySelector('.bubble').className = 'bubble'; a.querySelector('.bubble').textContent = 'Sample reply: in the real app the AI tutor answers here.'; }, 1400);
+  }
+  form.addEventListener('submit', function(e){ e.preventDefault(); send(input.value); input.value = ''; input.style.height = 'auto'; });
+  document.querySelectorAll('[data-suggest]').forEach(function(b){ b.addEventListener('click', function(){ send(b.textContent); }); });
+
+  syncThemeIcon();
+})();
+</script>
+</body>
+</html>

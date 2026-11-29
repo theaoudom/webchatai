@@ -1,23 +1,27 @@
-'use client';
-import React from 'react';
-import GamesHeader from '@/components/GamesHeader';
-import Footer from '@/components/Footer';
-import GameCategory from '@/components/GameCategory';
-import { games } from '@/data/games';
+import Link from 'next/link';
+import GamesGrid from '../../components/site/GamesGrid';
+import AdSlot from '../../components/site/AdSlot';
+import { games } from '../../data/games';
 
-const GamesPage = () => {
-  return (
-    <div className="flex flex-col min-h-screen bg-gray-50 dark:bg-gray-900 aurora-background">
-      <GamesHeader />
-      <main className="flex-grow container mx-auto p-4">
-        <h1 className="text-5xl font-extrabold mb-8 text-center text-white" style={{ textShadow: '2px 2px 8px rgba(0,0,0,0.7)' }}>
-          Game Center
-        </h1>
-        <GameCategory games={games} />
-      </main>
-      <Footer />
-    </div>
-  );
+export const metadata = {
+  title: 'Games · DomAI',
+  description: 'Quick games you can play in the browser: Memory Card Flip, Word Weave, Typing Rush, and classics against the AI.',
 };
 
-export default GamesPage;
+export default function GamesPage() {
+  return (
+    <div className="container page">
+      <div className="page-head">
+        <p className="eyebrow">Games</p>
+        <h1>Take a break</h1>
+        <p className="lead">Quick games you can play in the browser. Some test your memory and speed, others pit you against the AI.</p>
+      </div>
+      <GamesGrid games={games} />
+      <AdSlot />
+      <div className="grid g2" style={{ gap: 40 }}>
+        <div><h3 style={{ marginBottom: 8 }}>Why short games help</h3><p className="muted">A five-minute game is a real break: it gives your brain something different to focus on, so you come back to work refreshed.</p></div>
+        <div><h3 style={{ marginBottom: 8 }}>Playing on a phone?</h3><p className="muted">Every game works in a mobile browser. The Android app gives you a full-screen version.</p><Link href="/store" style={{ display: 'inline-block', marginTop: 8 }}>Get the app →</Link></div>
+      </div>
+    </div>
+  );
+}

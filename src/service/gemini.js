@@ -9,17 +9,37 @@ export const startNewChat = () => {
   conversationHistory = [];
 };
 
-export const sendMessage = async (newMessage, signal) => {
+// Restore the model's context when a saved chat is reopened.
+export const loadConversation = (messages) => {
+  conversationHistory = messages
+    .filter((m) => !m.isError)
+    .map((m) => ({ role: m.sender === 'model' ? 'model' : 'user', parts: [{ text: m.text }] }));
+};
+
+// Remove the last user turn (and the model reply after it, if any) so it can be re-sent.
+export const rewindLastExchange = () => {
+  if (conversationHistory.length && conversationHistory[conversationHistory.length - 1].role === 'model') {
+    conversationHistory.pop();
+  }
+  if (conversationHistory.length && conversationHistory[conversationHistory.length - 1].role === 'user') {
+    conversationHistory.pop();
+  }
+};
+
+export const sendMessage = async (newMessage, signal, options = {}) => {
   try {
     conversationHistory.push({
       role: 'user',
       parts: [{ text: newMessage }],
     });
 
+    const languageRule = options.language && options.language !== 'English'
+      ? ` Always reply in ${options.language}.`
+      : '';
     const systemInstruction = {
       parts: [
         {
-          text: 'You are DomAi, a helpful and and friendly AI assistant. Only when asked about your identity or the model you are based on, please state that you are Dom 1.0 pro that train by DomAI Technologies.',
+          text: 'You are DomAi, a helpful and and friendly AI assistant. Only when asked about your identity or the model you are based on, please state that you are Dom 1.0 pro that train by DomAI Technologies.' + languageRule,
         },
       ],
     };

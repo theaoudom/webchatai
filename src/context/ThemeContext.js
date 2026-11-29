@@ -1,35 +1,34 @@
 'use client';
 
-import React, { createContext, useState, useEffect, useContext } from 'react';
+import React, { createContext, useState, useEffect, useContext, useCallback } from 'react';
 
-const ThemeContext = createContext();
+// Light is the default. The choice is stored per browser.
+export const THEME_KEY = 'domai-theme';
+
+const ThemeContext = createContext({ theme: 'light', changeTheme: () => {}, toggleTheme: () => {} });
 
 export const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState('light');
 
+  // The inline script in layout.js already set data-theme before paint; read it back.
   useEffect(() => {
-    const storedTheme = localStorage.getItem('theme') || 'dark';
-    setTheme(storedTheme);
+    setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
   }, []);
 
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.remove('dark', 'light', 'pink', 'blue', 'purple');
-    root.classList.add(theme);
-    localStorage.setItem('theme', theme);
-  }, [theme]);
+  const changeTheme = useCallback((next) => {
+    const t = next === 'dark' ? 'dark' : 'light';
+    setTheme(t);
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* storage blocked */ }
+  }, []);
 
-  const changeTheme = (newTheme) => {
-    setTheme(newTheme);
-  };
+  const toggleTheme = useCallback(() => changeTheme(theme === 'dark' ? 'light' : 'dark'), [theme, changeTheme]);
 
   return (
-    <ThemeContext.Provider value={{ theme, changeTheme }}>
+    <ThemeContext.Provider value={{ theme, changeTheme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );
 };
 
-export const useTheme = () => {
-  return useContext(ThemeContext);
-};
+export const useTheme = () => useContext(ThemeContext);
