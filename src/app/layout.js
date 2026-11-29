@@ -14,9 +14,6 @@ const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '600'], variab
 export const metadata = {
   title: 'DomAI',
   description: 'A free AI assistant for questions, writing and ideas, plus games for when you need a break.',
-  icons: {
-    icon: '/image/logo/Icon_chat.svg',
-  },
   verification: {
     google: '3U5spYtXAu0uOIhUX8xWToGizggVXFaImdwVFnV_7Jw',
   },
