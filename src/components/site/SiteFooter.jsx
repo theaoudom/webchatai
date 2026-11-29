@@ -19,7 +19,7 @@ export default function SiteFooter() {
             <p style={{ maxWidth: '30ch' }}>An AI assistant for questions, writing and ideas, plus games for when you need a break.</p>
           </div>
           <div><h5>Product</h5><ul><li><Link href="/chat">Chat</Link></li><li><Link href="/games">Games</Link></li><li><Link href="/store">Android app</Link></li></ul></div>
-          <div><h5>Resources</h5><ul><li><Link href="/blog">Blog</Link></li><li><Link href="/blog/understanding-ai-prompts">Prompt guide</Link></li></ul></div>
+          <div><h5>Resources</h5><ul><li><Link href="/blog">Blog</Link></li><li><Link href="/blog/prompt-engineering-guide">Prompt guide</Link></li><li><Link href="/features">Features</Link></li><li><Link href="/use-cases">Use cases</Link></li><li><Link href="/faq">FAQ</Link></li></ul></div>
           <div><h5>Company</h5><ul><li><Link href="/about">About</Link></li><li><Link href="/contact">Contact</Link></li><li><Link href="/privacy">Privacy Policy</Link></li><li><Link href="/terms">Terms of Service</Link></li></ul></div>
         </div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} DomAI. All rights reserved.</span><span>Made with care</span></div>

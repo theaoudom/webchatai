@@ -11,14 +11,19 @@ import Menu from '../../components/site/Menu';
 import { AiMark } from '../../components/site/Logo';
 import { useToast } from '../../components/site/Toast';
 import { STARTERS, PENDING_KEY } from '../../components/site/starters';
+import { MODELS, DEFAULT_MODEL_ID, MODEL_STORAGE_KEY, getModelById, isAllowedModel } from '../../data/models';
 
 const SETTINGS_KEY = 'domai-chat-settings';
 const LANGUAGES = ['English', 'Khmer', 'Korean', 'Thai', 'Vietnamese'];
 const newId = () => Date.now() + Math.random();
 
+// The model choice keeps its own key (shared with the earlier model selector).
+function readModel() {
+  try { const m = localStorage.getItem(MODEL_STORAGE_KEY); return isAllowedModel(m) ? m : DEFAULT_MODEL_ID; } catch (e) { return DEFAULT_MODEL_ID; }
+}
 function readSettings() {
-  try { return { speak: false, lang: 'English', ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; }
-  catch (e) { return { speak: false, lang: 'English' }; }
+  try { return { speak: false, lang: 'English', ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'), model: readModel() }; }
+  catch (e) { return { speak: false, lang: 'English', model: DEFAULT_MODEL_ID }; }
 }
 function speak(text) {
   try { const u = new SpeechSynthesisUtterance(text.replace(/[*`#>_-]/g, '')); speechSynthesis.cancel(); speechSynthesis.speak(u); return true; }
@@ -63,7 +68,7 @@ export default function ChatPage() {
   const [loading, setLoading] = useState(false);
   const [history, setHistory] = useState([]);
   const [activeId, setActiveId] = useState(null);
-  const [settings, setSettings] = useState({ speak: false, lang: 'English' });
+  const [settings, setSettings] = useState({ speak: false, lang: 'English', model: DEFAULT_MODEL_ID });
   const [drawer, setDrawer] = useState(false);
   const [dialog, setDialog] = useState(null); // {type:'rename'|'delete'|'settings'|'clear', chat?}
   const abortRef = useRef(null);
@@ -93,7 +98,7 @@ export default function ChatPage() {
     setMessages(withUser);
     setLoading(true);
     const prefs = readSettings();
-    const reply = await sendMessage(text, controller.signal, { language: prefs.lang });
+    const reply = await sendMessage(text, controller.signal, { language: prefs.lang, model: prefs.model });
     if (abortRef.current !== controller) return; // superseded or cancelled
     abortRef.current = null;
     setLoading(false);
@@ -253,8 +258,12 @@ export default function ChatPage() {
       </Modal>
 
       <Modal open={dialog?.type === 'settings'} title="Settings" onClose={close} okLabel="Save"
-        onOk={() => { setSettings(draft); try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(draft)); } catch (e) { /* blocked */ } close(); toast('Settings saved'); }}>
+        onOk={() => { setSettings(draft); try { const { model, ...rest } = draft; localStorage.setItem(SETTINGS_KEY, JSON.stringify(rest)); localStorage.setItem(MODEL_STORAGE_KEY, model); } catch (e) { /* blocked */ } close(); toast('Settings saved'); }}>
         <div className="stack gap6">
+          <div className="field"><label className="label" htmlFor="sModel">Model</label>
+            <select className="select" id="sModel" value={draft.model} onChange={(e) => setDraft({ ...draft, model: e.target.value })}>{MODELS.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}</select>
+            <span className="help">{getModelById(draft.model).description}</span>
+          </div>
           <label className="switch"><input type="checkbox" checked={draft.speak} onChange={(e) => setDraft({ ...draft, speak: e.target.checked })} /><span className="track" />Read replies aloud</label>
           <div className="field"><label className="label" htmlFor="sLang">Reply language</label>
             <select className="select" id="sLang" value={draft.lang} onChange={(e) => setDraft({ ...draft, lang: e.target.value })}>{LANGUAGES.map((l) => <option key={l}>{l}</option>)}</select>

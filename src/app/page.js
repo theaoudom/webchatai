@@ -38,6 +38,16 @@ export default function Home() {
           <div className="feature"><ShieldCheck className="icon" /><h3>Private by default</h3><p>No sign-up. Your chat history is saved in your browser, and you can delete it any time.</p></div>
         </div>
       </section>
+
+      <section style={{ marginTop: 80, maxWidth: 760 }}>
+        <p className="eyebrow">Why DomAI</p>
+        <h2 style={{ margin: '12px 0 20px', fontSize: 'clamp(26px,4vw,36px)' }}>Why DomAI Stands Out</h2>
+        <div className="prose" style={{ fontSize: 'var(--fs-md)' }}>
+          <p>DomAI combines state‑of‑the‑art large language models with a meticulously crafted prompt‑engineering pipeline, enabling it to produce responses that are not only contextually accurate but also stylistically consistent.</p>
+          <p>Whether you are a developer looking for real-time code generation, a student exploring new educational concepts, or a creator brainstorming your next big idea, DomAI adapts to your workflow. We&apos;ve prioritized a deeply integrated, conversational experience that feels less like using a search engine and more like collaborating with an expert peer.</p>
+          <p>Moreover, the platform respects user privacy by processing interactions securely, never storing personal data without explicit consent. This delivers a seamless, high‑performance experience across devices while maintaining the highest standards of security and compliance.</p>
+        </div>
+      </section>
     </div>
   );
 }

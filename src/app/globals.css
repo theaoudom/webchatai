@@ -418,3 +418,9 @@ body.immersive .footer{display:none}
 .prose blockquote{margin:0 0 var(--s5);padding:var(--s2) 0 var(--s2) var(--s5);border-left:3px solid var(--primary);color:var(--text-2);font-style:italic}
 /* ── NEW in build: Tailwind's reset makes SVGs block-level; the prototype's icons are inline ── */
 svg.icon{display:inline;vertical-align:baseline}
+/* ── NEW in build: author card under articles (replaces the old AuthorBio look) ── */
+.author-card{display:flex;gap:var(--s4);align-items:flex-start;margin-top:var(--s10);padding:var(--s6);border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface)}
+.author-card .ai-mark{width:44px;height:44px}
+.author-card .ai-mark svg{width:24px;height:24px}
+.author-card h4{margin:var(--s1) 0 var(--s2)}
+.author-card p.muted{font-size:var(--fs-sm)}

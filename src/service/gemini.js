@@ -39,7 +39,7 @@ export const sendMessage = async (newMessage, signal, options = {}) => {
     const response = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: conversationHistory, language: options.language }),
+      body: JSON.stringify({ contents: conversationHistory, language: options.language, model: options.model }),
       signal,
     });
 

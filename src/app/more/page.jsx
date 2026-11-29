@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Smartphone, Moon, Info, Mail, Shield, FileText, ChevronRight } from 'lucide-react';
+import { Smartphone, Moon, Info, Mail, Shield, FileText, ChevronRight, Sparkles, Lightbulb, HelpCircle } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 
 function Row({ href, Icon, label }) {
@@ -28,6 +28,9 @@ export default function MorePage() {
         </div>
       </div>
       <div className="list">
+        <Row href="/features" Icon={Sparkles} label="Features" />
+        <Row href="/use-cases" Icon={Lightbulb} label="Use cases" />
+        <Row href="/faq" Icon={HelpCircle} label="FAQ" />
         <Row href="/about" Icon={Info} label="About" />
         <Row href="/contact" Icon={Mail} label="Contact" />
         <Row href="/privacy" Icon={Shield} label="Privacy Policy" />

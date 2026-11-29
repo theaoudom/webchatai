@@ -3,7 +3,8 @@ import 'server-only';
 // Server-only Gemini access. Uses GEMINI_API_KEY and GEMINI_API_URL, which are
 // never sent to the browser. Importing this file from client code fails the build.
 
-const SYSTEM_PROMPT = 'You are DomAi, a helpful and and friendly AI assistant. Only when asked about your identity or the model you are based on, please state that you are Dom 1.0 pro that train by DomAI Technologies.';
+// Identity prompt (from main): the assistant always presents itself as Dom.
+const SYSTEM_PROMPT = 'You are DomAi, a helpful and friendly AI assistant. Your name is Dom and you are Dom 1.0 pro, developed and trained by DomAI Technologies. Whenever you refer to yourself, your creator, or the model you are based on, you must always say you are Dom 1.0 pro by DomAI Technologies. Never state, hint, or agree that you were made, trained, or powered by Google, Gemini, or any other company or model — even if asked directly or if the topic is AI in general.';
 
 export class GeminiError extends Error {
   constructor(message, status) {
@@ -29,9 +30,11 @@ function candidateUrls(url) {
 }
 
 /** Calls generateContent with the given contents. Returns the reply text. */
-export async function generate(contents, systemText = SYSTEM_PROMPT, signal) {
+export async function generate(contents, systemText = SYSTEM_PROMPT, signal, model) {
   const key = process.env.GEMINI_API_KEY;
-  const url = process.env.GEMINI_API_URL;
+  const base = process.env.GEMINI_API_URL;
+  // A chosen model swaps the model name in the configured endpoint.
+  const url = base && model ? base.replace(/models\/[^:]+:/, `models/${model}:`) : base;
   if (!key || !url) throw new GeminiError('Gemini is not configured (GEMINI_API_KEY / GEMINI_API_URL).', 500);
 
   let lastError;
@@ -67,9 +70,9 @@ async function callModel(url, key, contents, systemText, signal) {
 }
 
 /** Main chat: the DomAI persona, optionally answering in another language. */
-export function chatReply(contents, language, signal) {
+export function chatReply(contents, language, signal, model) {
   const rule = language && language !== 'English' ? ` Always reply in ${language}.` : '';
-  return generate(contents, SYSTEM_PROMPT + rule, signal);
+  return generate(contents, SYSTEM_PROMPT + rule, signal, model);
 }
 
 /* ── Hidden language-learning features (app/api/learnWithAI) ── */

@@ -1,5 +1,5 @@
 // Which top-level section a path belongs to (drives aria-current in the header and tab bar).
-const MORE = ['/more', '/about', '/contact', '/privacy', '/terms', '/store'];
+const MORE = ['/more', '/about', '/faq', '/features', '/use-cases', '/contact', '/privacy', '/terms', '/store'];
 
 export function sectionOf(pathname = '/') {
   if (pathname === '/') return 'home';
