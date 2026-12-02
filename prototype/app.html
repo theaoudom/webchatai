@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- prototype: app · status: built 2026-11-29 (v3 violet + lime) · screens: home, chat (thread, new chat, history, error), games, game (Memory Card Flip playable), blog, article, about, contact, privacy, terms, get the app, more, 404 -->
+<!-- prototype: app · status: confirmed 2026-11-29 (v3 violet + lime) · screens: home, chat (thread, new chat, history, error), games, game (Memory Card Flip playable), blog, article, about, contact, privacy, terms, get the app, more, 404 -->
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
@@ -8,7 +8,7 @@
 <style>[hidden]{display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 <style>
 /* ════════════════════════════════════════════════════════════
@@ -31,8 +31,8 @@
   --danger:#DC2626;  --danger-tint:#FDECEC;
   --info:#2563EB;    --info-tint:#EAF1FE;
   /* type */
-  --font-sans:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display:"Instrument Serif", Georgia, serif;
+  --font-sans:"Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display:"Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono:"JetBrains Mono", ui-monospace, monospace;
   --fs-xs:12px; --fs-sm:14px; --fs-md:16px; --fs-lg:18px; --fs-xl:22px; --fs-2xl:28px; --fs-3xl:36px; --fs-4xl:48px; --fs-5xl:64px;
   /* spacing */
@@ -69,8 +69,8 @@ h1{font-size:clamp(32px,5vw,var(--fs-4xl))}
 h2{font-size:clamp(24px,3.4vw,var(--fs-2xl))}
 h3{font-size:var(--fs-xl)}
 h4{font-size:var(--fs-lg)}
-.display{font-family:var(--font-display);font-weight:400;letter-spacing:-.01em;line-height:1.05;font-size:clamp(40px,7vw,var(--fs-5xl))}
-.display em{font-style:italic;color:var(--primary)}
+.display{font-family:var(--font-display);font-weight:700;letter-spacing:-.045em;line-height:1.02;font-size:clamp(40px,7vw,var(--fs-5xl))}
+.display em{font-style:normal;color:var(--primary)}
 p{margin:0}
 a{color:var(--accent-text);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:3px}

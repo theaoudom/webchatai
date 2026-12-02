@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* Generated from prototype/design-system.html + prototype/app.html (confirmed v3).
+/* Generated from prototype/design-system.html + prototype/app.html + prototype/landing.html.
    Tailwind and the legacy layer are only used by the game boards and the hidden
    language-learning pages. The design system below is unlayered, so it wins. */
 @layer legacy;
@@ -28,7 +28,7 @@
   --info:#2563EB;    --info-tint:#EAF1FE;
   /* type */
   --font-sans:var(--nf-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display:var(--nf-display), Georgia, serif;
+  --font-display:var(--nf-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono:var(--nf-mono), ui-monospace, monospace;
   --fs-xs:12px; --fs-sm:14px; --fs-md:16px; --fs-lg:18px; --fs-xl:22px; --fs-2xl:28px; --fs-3xl:36px; --fs-4xl:48px; --fs-5xl:64px;
   /* spacing */
@@ -65,8 +65,8 @@ h1{font-size:clamp(32px,5vw,var(--fs-4xl))}
 h2{font-size:clamp(24px,3.4vw,var(--fs-2xl))}
 h3{font-size:var(--fs-xl)}
 h4{font-size:var(--fs-lg)}
-.display{font-family:var(--font-display);font-weight:400;letter-spacing:-.01em;line-height:1.05;font-size:clamp(40px,7vw,var(--fs-5xl))}
-.display em{font-style:italic;color:var(--primary)}
+.display{font-family:var(--font-display);font-weight:700;letter-spacing:-.045em;line-height:1.02;font-size:clamp(40px,7vw,var(--fs-5xl))}
+.display em{font-style:normal;color:var(--primary)}
 p{margin:0}
 a{color:var(--accent-text);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -368,6 +368,142 @@ body.immersive .footer{display:none}
 .legal h2{font-size:var(--fs-lg);margin:var(--s8) 0 var(--s2)}
 .legal p{color:var(--text-2)}
 
+/* ── NEW in landing: night band (dark tokens scoped to a section, in both themes) ── */
+.night{
+  --bg:#0F0C1F; --surface:#17132B; --surface-2:#1F1A3A; --surface-3:#2A2450;
+  --border:#2A2448; --border-strong:#3D3566;
+  --text:#F3F1FF; --text-2:#ADA7D1; --text-3:#7C76A0;
+  --primary:#8B74FF; --primary-hover:#A08DFF; --on-primary:#0F0C1F;
+  --accent-text:#B3A4FF; --accent-tint:#2A3312; --accent-ink:#DDF98A;
+  --sh-2:0 8px 30px rgba(0,0,0,.45); --sh-3:0 30px 80px rgba(0,0,0,.6);
+  background:var(--bg);color:var(--text);position:relative;isolation:isolate;overflow:hidden
+}
+.night::before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(to right,rgba(139,116,255,.08) 1px,transparent 1px),linear-gradient(to bottom,rgba(139,116,255,.08) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 40%,transparent 100%)}
+.night::before{animation:gridDrift 24s linear infinite}
+@keyframes gridDrift{to{background-position:56px 56px,56px 56px}}
+
+/* ── NEW in landing (v5 motion): drifting aurora orbs ── */
+.orbs{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.orbs span{position:absolute;border-radius:50%;opacity:.75;will-change:transform;transform:translateZ(0)}
+.orbs .o1{width:620px;height:620px;left:8%;top:-220px;background:radial-gradient(circle,rgba(91,61,245,.85) 0%,rgba(91,61,245,.35) 35%,transparent 70%);animation:orb1 18s ease-in-out infinite alternate}
+.orbs .o2{width:520px;height:520px;right:4%;top:-120px;background:radial-gradient(circle,rgba(198,244,50,.6) 0%,rgba(198,244,50,.2) 35%,transparent 68%);animation:orb2 22s ease-in-out infinite alternate}
+.orbs .o3{width:460px;height:460px;left:38%;top:180px;background:radial-gradient(circle,rgba(214,51,132,.8) 0%,rgba(214,51,132,.25) 35%,transparent 68%);opacity:.45;animation:orb3 26s ease-in-out infinite alternate}
+.orbs .o4{width:700px;height:700px;left:-12%;top:380px;background:radial-gradient(circle,rgba(37,99,235,.8) 0%,rgba(37,99,235,.25) 35%,transparent 68%);opacity:.35;animation:orb2 30s ease-in-out infinite alternate-reverse}
+@keyframes orb1{0%{transform:translate(0,0) scale(1)}50%{transform:translate(180px,120px) scale(1.15)}100%{transform:translate(60px,260px) scale(.9)}}
+@keyframes orb2{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-220px,160px) scale(.85)}100%{transform:translate(-80px,-40px) scale(1.2)}}
+@keyframes orb3{0%{transform:translate(0,0) scale(.9)}50%{transform:translate(-160px,-80px) scale(1.2)}100%{transform:translate(200px,40px) scale(1)}}
+.field{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+
+/* ── NEW in landing (v5 motion): headline reveal + shimmer ── */
+.hx h1 .w{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(12px);animation:wordIn .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes wordIn{to{opacity:1;transform:none;filter:blur(0)}}
+.hx h1 em{background:linear-gradient(90deg,#B3A4FF,#C6F432,#8B74FF,#C6F432,#B3A4FF);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:wordIn .9s cubic-bezier(.2,.7,.2,1) forwards,shimmer 6s linear 1s infinite}
+@keyframes shimmer{to{background-position:300% 0}}
+.fade-up{opacity:0;transform:translateY(16px);animation:wordIn .8s cubic-bezier(.2,.7,.2,1) forwards}
+
+/* ── NEW in landing (v5 motion): demo window float + tilt ── */
+.demo-wrap{perspective:1600px;margin-top:var(--s16)}
+.demo-wrap .demo{margin-top:0;transform:rotateX(14deg) translateY(60px);opacity:0;transition:transform .25s ease-out;animation:demoIn 1.4s cubic-bezier(.2,.7,.2,1) .9s forwards;transform-style:preserve-3d;box-shadow:0 -20px 120px rgba(91,61,245,.35),var(--sh-3)}
+@keyframes demoIn{to{opacity:1;transform:rotateX(0) translateY(0)}}
+
+/* ── NEW in landing (v5 motion): prompt marquee ── */
+.marquee{overflow:hidden;padding:var(--s6) 0;border-bottom:1px solid var(--border);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee-track{display:flex;gap:var(--s3);width:max-content;animation:marquee 40s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 var(--s4);border-radius:var(--r-pill);border:1px solid var(--border);background:var(--surface);font-size:var(--fs-sm);color:var(--text-2);white-space:nowrap}
+.marquee-track span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--primary)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ── NEW in landing (v5 motion): scroll reveal ── */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal-d1{transition-delay:.12s}.reveal-d2{transition-delay:.24s}.reveal-d3{transition-delay:.36s}
+.mini{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.show:hover .mini{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 24px 60px rgba(91,61,245,.18)}
+
+/* ── NEW in landing (v5 motion): glowing CTA button ── */
+.btn-glow{position:relative;isolation:isolate}
+.btn-glow::before{content:"";position:absolute;inset:-2px;border-radius:inherit;z-index:-1;background:conic-gradient(from var(--ang),#8B74FF,#C6F432,#D63384,#8B74FF);animation:spin360 3s linear infinite;filter:blur(6px);opacity:.9}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes spin360{to{--ang:360deg}}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .field{display:none}
+}
+
+/* ── NEW in landing: hero ── */
+.hx{padding-top:var(--s20);text-align:center}
+.hx-pill{display:inline-flex;align-items:center;gap:var(--s2);height:32px;padding:0 var(--s4) 0 var(--s2);border-radius:var(--r-pill);border:1px solid var(--border-strong);background:color-mix(in srgb,var(--surface) 70%,transparent);font-size:var(--fs-sm);color:var(--text-2)}
+.hx-pill b{background:var(--accent);color:#2F3A00;border-radius:var(--r-pill);padding:2px 8px;font-size:var(--fs-xs);font-weight:600}
+.hx h1{font-family:var(--font-display);font-weight:400;font-size:clamp(48px,9vw,104px);line-height:.98;letter-spacing:-.02em;margin:var(--s6) auto var(--s5);max-width:12ch}
+.hx h1 em{font-style:italic;color:transparent;padding-right:.06em}
+.hx .lead{margin:0 auto;color:var(--text-2);max-width:52ch}
+.hx-prompt{max-width:720px;margin:var(--s10) auto 0;text-align:left}
+.hx-prompt .chips{justify-content:center;margin-top:var(--s4)}
+.hx-fine{margin-top:var(--s4);font-size:var(--fs-xs);color:var(--text-3)}
+
+/* ── NEW in landing: live demo window ── */
+.demo{max-width:980px;margin:var(--s16) auto 0;border:1px solid var(--border-strong);border-bottom:0;border-radius:var(--r-lg) var(--r-lg) 0 0;background:var(--surface);box-shadow:var(--sh-3);overflow:hidden;text-align:left}
+.demo-bar{display:flex;align-items:center;gap:var(--s2);height:44px;padding:0 var(--s4);border-bottom:1px solid var(--border);background:var(--surface-2)}
+.demo-bar i{width:11px;height:11px;border-radius:50%;background:var(--border-strong)}
+.demo-tabs{display:flex;gap:var(--s1);margin-left:var(--s4)}
+.demo-tabs button{border:0;background:transparent;color:var(--text-3);font:500 var(--fs-sm)/1 var(--font-sans);height:30px;padding:0 var(--s3);border-radius:var(--r-pill);cursor:pointer}
+.demo-tabs button[aria-pressed="true"]{background:var(--surface-3);color:var(--text)}
+.demo-body{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:400px}
+.demo-side{border-right:1px solid var(--border);padding:var(--s4) var(--s3);display:flex;flex-direction:column;gap:2px;font-size:var(--fs-sm);color:var(--text-3)}
+.demo-side span{padding:7px var(--s3);border-radius:var(--r-sm);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.demo-side span.on{background:var(--surface-3);color:var(--text)}
+.demo-main{padding:var(--s8) var(--s8) var(--s6);display:flex;flex-direction:column;gap:var(--s5)}
+.demo-main .msg-user{white-space:normal}
+.demo-main .ai-body{min-height:200px}
+.caret{display:inline-block;width:8px;height:1.1em;background:var(--accent);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:760px){.demo-body{grid-template-columns:1fr}.demo-side{display:none}.demo-main{padding:var(--s5)}.demo-tabs{margin-left:var(--s2)}}
+
+/* ── NEW in landing: proof strip ── */
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);padding:var(--s10) 0;border-bottom:1px solid var(--border)}
+.proof div{text-align:center}
+.proof b{display:block;font:400 var(--fs-3xl)/1 var(--font-display)}
+.proof span{font-size:var(--fs-sm);color:var(--text-2)}
+@media(max-width:760px){.proof{grid-template-columns:1fr 1fr;row-gap:var(--s8)}}
+
+/* ── NEW in landing: showcase rows ── */
+.show{display:grid;grid-template-columns:1fr 1.1fr;gap:var(--s16);align-items:center;padding:var(--s16) 0}
+.show + .show{border-top:1px solid var(--border)}
+.show.flip > :first-child{order:2}
+.show h2{font-size:clamp(28px,4vw,44px);margin:var(--s3) 0 var(--s4);letter-spacing:-.025em}
+.show .lead{font-size:var(--fs-md)}
+.ticks{list-style:none;padding:0;margin:var(--s6) 0 0;display:grid;gap:var(--s3)}
+.ticks li{display:flex;gap:var(--s3);align-items:flex-start;font-size:var(--fs-sm);color:var(--text-2)}
+.ticks .icon{color:var(--primary);margin-top:1px}
+.mini{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--sh-2);overflow:hidden}
+.mini-head{display:flex;align-items:center;gap:6px;height:36px;padding:0 var(--s3);border-bottom:1px solid var(--border);background:var(--surface-2);font:500 var(--fs-xs)/1 var(--font-mono);color:var(--text-3)}
+.mini-head i{width:9px;height:9px;border-radius:50%;background:var(--border-strong)}
+.mini-head span{margin-left:var(--s2)}
+.mini-body{padding:var(--s5)}
+.mini-body pre{margin:0;font:400 13px/1.7 var(--font-mono);white-space:pre-wrap}
+.tok-k{color:#7C3AED}.tok-s{color:#0E9468}.tok-c{color:var(--text-3)}.tok-f{color:#D63384}
+:root[data-theme="dark"] .tok-k{color:#B193EE} :root[data-theme="dark"] .tok-s{color:#5BE0AE} :root[data-theme="dark"] .tok-f{color:#FF8CC0}
+.plan-row{display:flex;gap:var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--border);font-size:var(--fs-sm)}
+.plan-row:last-child{border-bottom:0}
+.plan-row b{flex:none;width:64px;color:var(--primary)}
+@media(max-width:860px){.show{grid-template-columns:1fr;gap:var(--s8);padding:var(--s12) 0}.show.flip > :first-child{order:0}}
+
+/* ── NEW in landing: final CTA ── */
+.cta{padding:var(--s20) 0;text-align:center}
+.cta h2{font:400 clamp(40px,7vw,80px)/1 var(--font-display);letter-spacing:-.02em;margin-bottom:var(--s5)}
+.cta h2 em{font-style:italic;color:var(--accent)}
+.cta .lead{margin:0 auto var(--s8)}
+.faq-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
+@media(max-width:860px){.faq-mini{grid-template-columns:1fr}}
+.section{padding:var(--s16) 0}
+/* ── NEW in landing (v5, Geist): headlines are bold sans, tightly tracked ── */
+.hx h1{font-weight:700;letter-spacing:-.05em;line-height:1;font-size:clamp(44px,8vw,96px);max-width:14ch}
+.hx h1 em,.cta h2 em{font-style:normal}
+.cta h2,.proof b{font-weight:700;letter-spacing:-.04em}
+.show h2{letter-spacing:-.035em}
+
 /* ════════════════════════════════════════════════════════════
    LEGACY — game boards (.legacy stage) and hidden learning pages.
    Old variables and rules, unchanged, scoped to .legacy.
@@ -424,3 +560,11 @@ svg.icon{display:inline;vertical-align:baseline}
 .author-card .ai-mark svg{width:24px;height:24px}
 .author-card h4{margin:var(--s1) 0 var(--s2)}
 .author-card p.muted{font-size:var(--fs-sm)}
+/* ── NEW in build: home header sits on the night hero (same dark tokens, stays sticky) ── */
+.topbar.topbar-night{
+  --bg:#0F0C1F; --surface:#17132B; --surface-2:#1F1A3A; --surface-3:#2A2450;
+  --border:#2A2448; --border-strong:#3D3566;
+  --text:#F3F1FF; --text-2:#ADA7D1; --text-3:#7C76A0;
+  --primary:#8B74FF; --primary-hover:#A08DFF; --on-primary:#0F0C1F;
+  color:var(--text);background:color-mix(in srgb,#0F0C1F 72%,transparent);border-bottom:1px solid rgba(139,116,255,.14)
+}

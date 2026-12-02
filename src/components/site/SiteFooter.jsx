@@ -11,7 +11,7 @@ export default function SiteFooter() {
   if (isLegacyPath(pathname) || sectionOf(pathname) === 'chat') return null;
 
   return (
-    <footer className="footer">
+    <footer className="footer" style={sectionOf(pathname) === 'home' ? { marginTop: 0 } : undefined}>
       <div className="container">
         <div className="footer-grid">
           <div className="stack gap3">

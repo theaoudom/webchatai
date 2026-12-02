@@ -1,4 +1,4 @@
-import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
+import { Geist, JetBrains_Mono } from 'next/font/google';
 import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/next';
 import { ThemeProvider } from '../context/ThemeContext';
@@ -12,9 +12,8 @@ import './globals.css';
 // Google AdSense publisher id (also exposed via the metadata `other` tag below).
 const ADSENSE_CLIENT = 'ca-pub-5602570319866246';
 
-// Exposed as CSS variables; the design tokens (--font-sans etc.) point at them.
-const sans = Instrument_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--nf-sans', display: 'swap' });
-const display = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--nf-display', display: 'swap' });
+// Exposed as CSS variables; the design tokens (--font-sans, --font-display, --font-mono) point at them.
+const sans = Geist({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--nf-sans', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '600'], variable: '--nf-mono', display: 'swap' });
 
 export const metadata = {
@@ -36,7 +35,7 @@ const websiteJsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', na
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="light" className={`${sans.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />

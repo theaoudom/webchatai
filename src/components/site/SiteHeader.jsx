@@ -11,6 +11,7 @@ const NAV = [
   { href: '/chat', sec: 'chat', label: 'Chat' },
   { href: '/games', sec: 'games', label: 'Games' },
   { href: '/blog', sec: 'blog', label: 'Blog' },
+  { href: '/faq', sec: 'faq', label: 'FAQ' },
 ];
 
 export default function SiteHeader() {
@@ -20,12 +21,12 @@ export default function SiteHeader() {
   const sec = sectionOf(pathname);
 
   return (
-    <header className="topbar has-border">
+    <header className={`topbar ${sec === 'home' ? 'topbar-night' : 'has-border'}`}>
       <div className="container topbar-in" style={{ maxWidth: 'none' }}>
         <Logo aria-label="DomAI home" />
         <nav className="nav" aria-label="Main">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={sec === n.sec ? 'page' : undefined}>{n.label}</Link>
+            <Link key={n.href} href={n.href} aria-current={sec === n.sec || (n.sec === 'faq' && pathname.startsWith('/faq')) ? 'page' : undefined}>{n.label}</Link>
           ))}
         </nav>
         <div className="top-actions">
