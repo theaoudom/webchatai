@@ -1,4 +1,5 @@
-import { Geist, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
+import { JetBrains_Mono } from 'next/font/google';
 import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/next';
 import { ThemeProvider } from '../context/ThemeContext';
@@ -13,7 +14,8 @@ import './globals.css';
 const ADSENSE_CLIENT = 'ca-pub-5602570319866246';
 
 // Exposed as CSS variables; the design tokens (--font-sans, --font-display, --font-mono) point at them.
-const sans = Geist({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--nf-sans', display: 'swap' });
+// Geist is self-hosted: Next 15.5's Google loader can't parse the font URLs Google now serves for it.
+const sans = localFont({ src: './fonts/Geist-Variable.woff2', weight: '100 900', variable: '--nf-sans', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '600'], variable: '--nf-mono', display: 'swap' });
 
 export const metadata = {
