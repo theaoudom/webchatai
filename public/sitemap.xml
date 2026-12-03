@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://dom-ai.xyz/blog</loc>
-    <lastmod>2026-03-16</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -79,5 +79,45 @@
     <loc>https://dom-ai.xyz/games</loc>
     <lastmod>2026-12-03</lastmod>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dom-ai.xyz/blog/check-ai-answers</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dom-ai.xyz/blog/plan-trip-with-ai</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dom-ai.xyz/blog/khmer-english-ai-tips</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dom-ai.xyz/blog/cv-cover-letter-ai</loc>
+    <lastmod>2026-11-26</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dom-ai.xyz/blog/study-with-ai</loc>
+    <lastmod>2026-11-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dom-ai.xyz/blog/ai-for-small-business</loc>
+    <lastmod>2026-11-21</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dom-ai.xyz/blog/ai-email-writing</loc>
+    <lastmod>2026-11-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dom-ai.xyz/blog/learn-coding-with-ai</loc>
+    <lastmod>2026-11-17</lastmod>
+    <priority>0.7</priority>
   </url>
 </urlset>

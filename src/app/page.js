@@ -110,14 +110,14 @@ export default function Home() {
           </div>
         </Reveal>
 
-        {/* Kept from the previous home page: original text helps the AdSense review. */}
         <Reveal as="section" className="section" style={{ paddingTop: 0, maxWidth: 760 }}>
-          <p className="eyebrow">Why DomAI</p>
-          <h2 style={{ margin: '12px 0 20px', fontSize: 'clamp(26px,4vw,36px)' }}>Why DomAI Stands Out</h2>
+          <p className="eyebrow">How it works</p>
+          <h2 style={{ margin: '12px 0 20px', fontSize: 'clamp(26px,4vw,36px)' }}>What to expect from DomAI</h2>
           <div className="prose" style={{ fontSize: 'var(--fs-md)' }}>
-            <p>DomAI combines state‑of‑the‑art large language models with a meticulously crafted prompt‑engineering pipeline, enabling it to produce responses that are not only contextually accurate but also stylistically consistent.</p>
-            <p>Whether you are a developer looking for real-time code generation, a student exploring new educational concepts, or a creator brainstorming your next big idea, DomAI adapts to your workflow. We&apos;ve prioritized a deeply integrated, conversational experience that feels less like using a search engine and more like collaborating with an expert peer.</p>
-            <p>Moreover, the platform respects user privacy by processing interactions securely, never storing personal data without explicit consent. This delivers a seamless, high‑performance experience across devices while maintaining the highest standards of security and compliance.</p>
+            <p><strong>It is a chat, not a search engine.</strong> You describe what you need in normal words, and DomAI answers in full sentences. You can then ask follow-up questions (“shorter”, “explain step 2”, “now in Khmer”) and it keeps the earlier messages in mind, so you refine an answer instead of starting over.</p>
+            <p><strong>Your chats stay on your device.</strong> There is no account. Your conversation history is saved in your own browser, so it is only on the device you used, and you can delete one chat or all of them from chat settings. Each message is sent to the AI model to get a reply, so avoid pasting passwords, ID numbers or other private details.</p>
+            <p><strong>Pick how it answers.</strong> In Settings you can choose between three Dom models (faster or more thorough), set replies to English, Khmer, Korean, Thai or Vietnamese, and have answers read aloud. In supported browsers you can also speak your question with the microphone.</p>
+            <p><strong>It can be wrong.</strong> Like every AI assistant, DomAI sometimes states things confidently that are not true. Use it to draft, explain and brainstorm, and check facts, numbers and anything about health, money or the law with a reliable source. Our guide <Link href="/blog/check-ai-answers">How to tell if an AI answer is right</Link> shows how.</p>
           </div>
         </Reveal>
       </div>
