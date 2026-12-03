@@ -1,6 +1,5 @@
 import localFont from 'next/font/local';
 import { JetBrains_Mono } from 'next/font/google';
-import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/next';
 import { ThemeProvider } from '../context/ThemeContext';
 import { ToastProvider } from '../components/site/Toast';
@@ -40,6 +39,8 @@ export default function RootLayout({ children }) {
     <html lang="en" data-theme="light" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Google AdSense loader as a plain tag, so the AdSense site check finds it in the HTML. */}
+        <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`} crossOrigin="anonymous" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
       </head>
       <body>
@@ -51,15 +52,6 @@ export default function RootLayout({ children }) {
             <TabBar />
           </ToastProvider>
         </ThemeProvider>
-        {/* Google AdSense loader: required by the "connect your site" step and
-            for serving ads once the account is approved. */}
-        <Script
-          id="adsbygoogle-init"
-          async
-          strategy="afterInteractive"
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-          crossOrigin="anonymous"
-        />
         <Analytics />
       </body>
     </html>
