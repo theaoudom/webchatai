@@ -1,4 +1,5 @@
 export const metadata = {
+  alternates: { canonical: '/privacy' },
   title: 'Privacy Policy - DomAI',
   description: 'Privacy Policy for DomAI applications and services.',
 };

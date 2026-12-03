@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Check, Code2, GraduationCap, PenLine, TrendingUp } from 'lucide-react';
 
 export const metadata = {
+  alternates: { canonical: '/use-cases' },
   title: 'Use Cases - How to Use DomAI',
   description: 'Discover the diverse ways you can use DomAI for work, education, coding, and creative projects.',
 };

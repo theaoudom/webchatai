@@ -8,6 +8,7 @@ import { games } from '../data/games';
 import { posts } from '../data/posts';
 
 export const metadata = {
+  alternates: { canonical: '/' },
   title: 'DomAI: free AI chat assistant and browser games',
   description: 'Ask DomAI anything: questions, explanations, writing help, code and plans. Free, no account needed. Plus quick browser games for your breaks.',
 };

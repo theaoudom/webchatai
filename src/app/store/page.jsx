@@ -6,6 +6,7 @@ import AppInfoParser from 'app-info-parser';
 import { StorePageContent } from '@/components/StorePageContent';
 
 export const metadata = {
+  alternates: { canonical: '/store' },
   title: 'Get the app · DomAI',
   description: 'Download the official DomAI app for Android: the same AI chat and games in a full-screen app.',
 };

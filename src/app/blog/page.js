@@ -4,6 +4,7 @@ import AdSlot from '../../components/site/AdSlot';
 import { posts } from '../../data/posts';
 
 export const metadata = {
+  alternates: { canonical: '/blog' },
   title: 'Blog - DomAI',
   description: 'Read the latest articles and news from DomAI about Artificial Intelligence, chatbots, and technology.',
 };

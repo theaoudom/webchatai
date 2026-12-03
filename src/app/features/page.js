@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { MessageSquare, Mic, BookOpen, Code, Zap, Lock } from 'lucide-react';
 
 export const metadata = {
+  alternates: { canonical: '/features' },
   title: 'Features - Explore DomAI Capabilities',
   description: 'A deep dive into the powerful features that make DomAI the ultimate AI assistant and learning platform.',
 };

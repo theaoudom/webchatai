@@ -4,6 +4,7 @@ import AdSlot from '../../components/site/AdSlot';
 import { games } from '../../data/games';
 
 export const metadata = {
+  alternates: { canonical: '/games' },
   title: 'Games · DomAI',
   description: 'Quick games you can play in the browser: Memory Card Flip, Word Weave, Typing Rush, and classics against the AI.',
 };

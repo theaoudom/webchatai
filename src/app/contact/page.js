@@ -1,6 +1,7 @@
 import ContactForm from '../../components/site/ContactForm';
 
 export const metadata = {
+  alternates: { canonical: '/contact' },
   title: 'Contact Us - DomAI',
   description: 'Questions, feedback or partnership ideas? Get in touch with the DomAI team.',
 };

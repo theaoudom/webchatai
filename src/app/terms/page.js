@@ -1,4 +1,5 @@
 export const metadata = {
+  alternates: { canonical: '/terms' },
   title: 'Terms of Service - DomAI',
   description: 'Terms of Service for DomAI applications and services.',
 };

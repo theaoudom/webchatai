@@ -3,6 +3,7 @@ import { Target, Sparkles, Lock } from 'lucide-react';
 import AdSlot from '../../components/site/AdSlot';
 
 export const metadata = {
+  alternates: { canonical: '/about' },
   title: 'About Us - DomAI',
   description: 'DomAI is a free AI assistant for everyday questions, writing and ideas, with a few simple games for when you need a break.',
 };

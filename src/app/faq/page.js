@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 export const metadata = {
+  alternates: { canonical: '/faq' },
   title: 'Frequently Asked Questions - DomAI',
   description: 'Find answers to common questions about DomAI, including how it works, privacy, and features.',
 };

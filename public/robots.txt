@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /chat
-Disallow: /games
+Allow: /games$
+Disallow: /games/
 
 Sitemap: https://dom-ai.xyz/sitemap.xml
