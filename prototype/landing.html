@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- prototype: landing · status: built 2026-12-02 (v5 animated home, Geist) · screens: home landing (hero with live demo, showcase rows, games, blog, FAQ teaser, final CTA), light + dark -->
+<!-- prototype: landing · status: built 2026-12-05 (v5 animated home, Geist) · v6 draft 2026-12-05: Slides + Speak in hero, showcase rows, Telegram panel, FAQ · screens: home landing (hero with live demo and tool buttons, showcase rows, games, blog, FAQ teaser, final CTA), light + dark -->
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
@@ -328,7 +328,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 @keyframes orb1{0%{transform:translate(0,0) scale(1)}50%{transform:translate(180px,120px) scale(1.15)}100%{transform:translate(60px,260px) scale(.9)}}
 @keyframes orb2{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-220px,160px) scale(.85)}100%{transform:translate(-80px,-40px) scale(1.2)}}
 @keyframes orb3{0%{transform:translate(0,0) scale(.9)}50%{transform:translate(-160px,-80px) scale(1.2)}100%{transform:translate(200px,40px) scale(1)}}
-.field{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+canvas.field{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
 
 /* ── NEW in landing (v5 motion): headline reveal + shimmer ── */
 .hx h1 .w{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(12px);animation:wordIn .9s cubic-bezier(.2,.7,.2,1) forwards}
@@ -440,6 +440,55 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .cta h2,.proof b{font-weight:700;letter-spacing:-.04em}
 .show h2{letter-spacing:-.035em}
 
+/* ── NEW in landing v6: tool buttons under the hero prompt ── */
+.hx-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s6)}
+.hx-tools .btn{height:44px;padding:0 var(--s5);background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.hx-tools .btn b{background:var(--accent);color:#2F3A00;border-radius:var(--r-pill);padding:2px 7px;font-size:11px;font-weight:600;margin-left:2px}
+.show .cta-row{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s6)}
+
+/* ── NEW in landing v6: mini slide deck (same as slides prototype thumbnails) ── */
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--s4)}
+.thumb{position:relative;container-type:inline-size;min-width:0}
+.slide{position:relative;aspect-ratio:16/9;border-radius:var(--r-sm);border:1px solid var(--border);overflow:hidden;background:#fff;color:#17123A;padding:7cqw 7cqw 5cqw;display:flex;flex-direction:column}
+.slide h5{margin:0;font:700 6.4cqw/1.15 var(--font-sans);letter-spacing:-.01em;padding-bottom:2.4cqw;border-bottom:1.2cqw solid #5B3DF5;margin-bottom:3.6cqw}
+.slide ul{margin:0;padding-left:5cqw;font-size:4.2cqw;line-height:1.45;color:#3a345e}
+.slide.cover{background:#5B3DF5;color:#fff;justify-content:center}
+.slide.cover h5{border:0;font-size:9cqw;margin:0;padding:0}
+.slide.cover p{font-size:4.6cqw;opacity:.85;margin-top:2cqw}
+.slide.cover::after{content:"";position:absolute;right:6cqw;bottom:6cqw;width:5cqw;height:5cqw;border-radius:50%;background:#C6F432}
+.slide.s-dark{background:#17123A;color:#F3F1FF} .slide.s-dark ul{color:#ADA7D1} .slide.s-dark h5{border-color:#C6F432}
+.slide.s-light h5{border-color:#17123A}
+.slide.cover.s-light{background:#FBFAFF;color:#17123A} .slide.cover.s-dark{background:#0F0C1F}
+.thumb-n{position:absolute;left:8px;bottom:8px;font:600 11px/1 var(--font-mono);background:rgba(23,18,58,.7);color:#fff;padding:4px 6px;border-radius:5px}
+.deck-mini{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--s3);padding:var(--s5)}
+.deck-mini .thumb:first-child{grid-row:span 2}
+.deck-mini .thumb:first-child .slide{height:100%;aspect-ratio:auto}
+
+/* ── NEW in landing v6: correction card (same as speak prototype) ── */
+.fix{width:100%;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s4);animation:pop .25s var(--ease)}
+.fix-head{display:flex;align-items:center;gap:var(--s2);font-size:var(--fs-sm);font-weight:600;margin-bottom:var(--s2)}
+.fix-head .icon{width:16px;height:16px}
+.fix.ok .fix-head{color:var(--success)}
+.fix.better .fix-head{color:var(--warning)}
+.fix-line{font-size:var(--fs-lg);line-height:1.5}
+.fix-line del{color:var(--danger);text-decoration-thickness:1.5px;background:var(--danger-tint);border-radius:4px;padding:0 3px}
+.fix-line ins{text-decoration:none;background:var(--accent-tint);color:var(--accent-ink);border-radius:4px;padding:0 3px;font-weight:500}
+.fix-why{font-size:var(--fs-sm);color:var(--text-2);margin-top:var(--s2)}
+.fix-acts{display:flex;gap:var(--s1);margin-top:var(--s3);margin-left:-8px;flex-wrap:wrap}
+.fix-acts .btn{color:var(--text-2)}
+.talk-mini{padding:var(--s5);display:flex;flex-direction:column;gap:var(--s4)}
+.talk-mini .ai-line{font-size:var(--fs-lg);font-weight:500;line-height:1.45}
+.talk-mini .user-turn{align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:var(--s2);max-width:92%}
+.talk-mini .heard{font-size:var(--fs-xs);color:var(--text-3)}
+.talk-mini .fix{animation:none}
+
+/* ── NEW in landing v6: telegram panel ── */
+.tg{display:grid;grid-template-columns:1fr auto;gap:var(--s6);align-items:center}
+.tg-cmds{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.tg-cmds span{font:500 13px/1 var(--font-mono);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-pill);padding:8px 12px;color:var(--text-2)}
+.tg-cmds span b{color:var(--primary);font-weight:600}
+@media(max-width:760px){.tg{grid-template-columns:1fr}}
+.tabbar-in.five{grid-template-columns:repeat(5,1fr)}
 </style>
 </head>
 <body>
@@ -450,7 +499,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   <header class="topbar" style="background:transparent;backdrop-filter:none">
     <div class="container topbar-in" style="max-width:none">
       <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--primary)"/><path d="M10 9h5.5a7 7 0 0 1 0 14H10Z" fill="none" stroke="var(--on-primary)" stroke-width="2.8" stroke-linejoin="round"/><circle cx="24.5" cy="24.5" r="3.5" fill="var(--accent)"/></svg>DomAI</a>
-      <nav class="nav"><a href="#">Chat</a><a href="#games">Games</a><a href="#blog">Blog</a><a href="#faq">FAQ</a></nav>
+      <nav class="nav"><a href="app.html">Chat</a><a href="slides.html">Slides</a><a href="speak.html">Speak</a><a href="#games">Games</a><a href="#blog">Blog</a></nav>
       <div class="top-actions">
         <button class="btn btn-ghost btn-icon" id="themeBtn" aria-label="Toggle dark mode"></button>
         <a class="btn btn-secondary btn-sm hide-sm" href="#">Get the app</a>
@@ -460,9 +509,9 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   </header>
 
   <section class="hx container">
-    <span class="hx-pill fade-up" style="animation-delay:.1s"><b>Free</b>No sign-up · Chats stay on your device</span>
+    <a class="hx-pill fade-up" style="animation-delay:.1s;text-decoration:none" href="#tools"><b>New</b>AI Slides and speaking practice are here →</a>
     <h1 aria-label="Think it. Ask it. Done."><span class="w" style="animation-delay:.25s">Think</span> <span class="w" style="animation-delay:.38s">it.</span> <span class="w" style="animation-delay:.51s">Ask</span> <span class="w" style="animation-delay:.64s">it.</span> <em class="w" style="animation-delay:.85s">Done.</em></h1>
-    <p class="lead fade-up" style="animation-delay:1s">DomAI writes, explains, codes and plans with you, right in your browser. Pick a model, ask anything, and get a clear answer in seconds.</p>
+    <p class="lead fade-up" style="animation-delay:1s">Ask anything, turn any topic into a PowerPoint, or practise English and Korean out loud with instant corrections. Free, right in your browser.</p>
     <div class="hx-prompt fade-up" style="animation-delay:1.15s">
       <form class="prompt-box" id="heroPrompt"><textarea rows="2" placeholder="Ask DomAI anything…" aria-label="Message"></textarea>
         <div class="prompt-tools"><button type="button" class="btn btn-ghost btn-sm btn-icon" aria-label="Speak"><i data-lucide="mic" class="icon"></i></button><span class="spacer"></span><button class="btn btn-primary btn-icon" aria-label="Send"><i data-lucide="arrow-up" class="icon"></i></button></div></form>
@@ -473,6 +522,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
         <button class="chip" data-fill="Plan a 3-day trip to Siem Reap on a small budget"><i data-lucide="list-checks" class="icon"></i>Plan</button>
       </div>
       <p class="hx-fine">Press Enter to start a chat. DomAI can make mistakes, so check important information.</p>
+      <div class="hx-tools"><a class="btn btn-secondary" href="slides.html"><i data-lucide="presentation" class="icon"></i>Make slides <b>New</b></a><a class="btn btn-secondary" href="speak.html"><i data-lucide="mic" class="icon"></i>Practise speaking <b>New</b></a></div>
     </div>
 
     <div class="demo-wrap"><div class="demo" id="demo" aria-label="DomAI demo">
@@ -491,18 +541,50 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 </div>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee">
-  <span>Explain black holes simply</span><span>Fix this Python error</span><span>Write a birthday message for my mom</span><span>Plan a week of healthy meals</span><span>Summarize this article</span><span>Translate this into Khmer</span><span>Draft a cover letter for a barista job</span><span>What is compound interest?</span><span>Give me 5 startup ideas</span><span>Make my email sound more polite</span>
+  <span>Make 10 slides about climate change</span><span>Practise ordering coffee in Korean</span><span>Explain black holes simply</span><span>Fix this Python error</span><span>Write a birthday message for my mom</span><span>Plan a week of healthy meals</span><span>Summarize this article</span><span>Translate this into Khmer</span><span>Draft a cover letter for a barista job</span><span>What is compound interest?</span><span>Give me 5 startup ideas</span><span>Make my email sound more polite</span>
 </div></div>
 
 <main class="container">
   <div class="proof reveal">
     <div><b>Free</b><span>No account, no card</span></div>
-    <div><b data-count="3">3</b><span>Dom models to choose from</span></div>
-    <div><b data-count="5">5</b><span>reply languages</span></div>
+    <div><b data-count="30">30</b><span>slides per deck, in 7 languages</span></div>
+    <div><b data-count="6">6</b><span>languages to practise speaking</span></div>
     <div><b data-count="6">6</b><span>browser games</span></div>
   </div>
 
-  <section class="show">
+  <section class="show" id="tools">
+    <div class="reveal">
+      <p class="eyebrow">AI Slides · New</p>
+      <h2>A finished PowerPoint in 20 seconds.</h2>
+      <p class="lead">Type a topic, choose how many slides, and download a .pptx you can edit. Great for class, work meetings and pitches.</p>
+      <ul class="ticks"><li><i data-lucide="check" class="icon"></i>3 to 30 slides, with a cover, agenda and summary</li><li><i data-lucide="check" class="icon"></i>In English, Khmer, Korean and 4 more languages</li><li><i data-lucide="check" class="icon"></i>Opens in PowerPoint, Google Slides and Keynote</li></ul>
+      <div class="cta-row"><a class="btn btn-primary btn-lg" href="slides.html"><i data-lucide="sparkles" class="icon"></i>Make slides</a></div>
+    </div>
+    <div class="mini reveal reveal-d2"><div class="mini-head"><i></i><i></i><i></i><span>the-water-cycle.pptx</span></div>
+      <div class="deck-mini">
+        <div class="thumb"><div class="slide cover"><h5>The Water Cycle</h5><p>How water moves around our planet</p></div></div>
+        <div class="thumb"><div class="slide"><h5>Evaporation</h5><ul><li>The sun heats oceans and lakes</li><li>Water turns into vapour</li></ul></div></div>
+        <div class="thumb"><div class="slide"><h5>Condensation</h5><ul><li>Vapour rises and cools</li><li>Droplets form clouds</li></ul></div></div>
+      </div></div>
+  </section>
+
+  <section class="show flip">
+    <div class="reveal">
+      <p class="eyebrow">Speak with Dom · New</p>
+      <h2>Practise speaking. Get fixed instantly.</h2>
+      <p class="lead">Have a real conversation out loud, one turn at a time. After each sentence, Dom shows a better way to say it and explains why, in English or Khmer.</p>
+      <ul class="ticks"><li><i data-lucide="check" class="icon"></i>English, Korean, Japanese, Chinese, French, Spanish</li><li><i data-lucide="check" class="icon"></i>Real situations: café, job interview, airport and more</li><li><i data-lucide="check" class="icon"></i>Dom speaks back, and you can slow it down</li></ul>
+      <div class="cta-row"><a class="btn btn-primary btn-lg" href="speak.html"><i data-lucide="mic" class="icon"></i>Start talking</a></div>
+    </div>
+    <div class="mini reveal reveal-d2"><div class="mini-head"><i></i><i></i><i></i><span>English · Ordering at a café</span></div>
+      <div class="talk-mini">
+        <div class="msg-ai"><div class="ai-mark"><svg viewBox="0 0 32 32"><path d="M10 9h5.5a7 7 0 0 1 0 14H10Z" fill="none" stroke="var(--on-primary)" stroke-width="3" stroke-linejoin="round"/><circle cx="25" cy="25" r="4" fill="var(--accent)"/></svg></div><div class="ai-body"><div class="ai-line">How would you like to pay?</div></div></div>
+        <div class="user-turn"><span class="heard">Dom heard</span><div class="msg-user">Can I pay by card? I don't have many cash.</div></div>
+        <div class="fix better"><div class="fix-head"><i data-lucide="sparkles" class="icon"></i>Better way to say it</div><div class="fix-line">Can I pay by card? I don't have <del>many</del> <ins>much</ins> cash.</div><p class="fix-why">"Cash" is uncountable, so use "much", not "many".</p></div>
+      </div></div>
+  </section>
+
+  <section class="show" style="border-top:1px solid var(--border)">
     <div class="reveal">
       <p class="eyebrow">Code</p>
       <h2>A pair programmer that explains itself.</h2>
@@ -541,6 +623,12 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
       <div class="plan-row"><b>Tip</b><span>Buy the 3-day temple pass and rent a tuk-tuk per day</span></div></div></div>
   </section>
 
+  <section class="panel-soft tg reveal" style="margin:var(--s4) 0 var(--s16)">
+    <div><p class="eyebrow">Telegram</p><h3 style="margin-top:8px">Add Dom to your Telegram group</h3><p class="muted" style="font-size:14px;margin-top:6px;max-width:56ch">Reply to any message with a command, and Dom answers right in the chat. Slides come back as a file.</p>
+      <div class="tg-cmds"><span><b>/fix</b> grammar</span><span><b>/translate</b> any language</span><span><b>/slides</b> a deck</span><span><b>/ask</b> anything</span><span><b>/alarm</b> a reminder</span></div></div>
+    <a class="btn btn-primary" href="#"><i data-lucide="send" class="icon"></i>Open in Telegram</a>
+  </section>
+
   <section class="section reveal" id="games" style="border-top:1px solid var(--border)">
     <div class="section-head"><h2>Take a break</h2><a href="#">All games →</a></div>
     <div class="grid g4">
@@ -561,7 +649,9 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   <section class="section reveal" id="faq" style="padding-top:0">
     <div class="section-head"><h2>Questions</h2><a href="#">All FAQ →</a></div>
     <div class="faq-mini">
-      <div class="card"><h4 style="margin-bottom:8px">Is DomAI free?</h4><p class="muted" style="font-size:14px">Yes. Chat and games are free to use, with no account and no card.</p></div>
+      <div class="card"><h4 style="margin-bottom:8px">Is DomAI free?</h4><p class="muted" style="font-size:14px">Yes. Chat, slides, speaking practice and games are free, with no account and no card.</p></div>
+      <div class="card"><h4 style="margin-bottom:8px">Can Dom make PowerPoint slides?</h4><p class="muted" style="font-size:14px">Yes. Open Slides, type a topic and download an editable .pptx with 3 to 30 slides.</p></div>
+      <div class="card"><h4 style="margin-bottom:8px">How does speaking practice work?</h4><p class="muted" style="font-size:14px">Pick a language and a situation, then talk. After each sentence Dom shows a corrected version and explains it.</p></div>
       <div class="card"><h4 style="margin-bottom:8px">Where are my chats saved?</h4><p class="muted" style="font-size:14px">Only in your browser on this device. You can delete them any time in chat settings.</p></div>
       <div class="card"><h4 style="margin-bottom:8px">Is there a phone app?</h4><p class="muted" style="font-size:14px">Yes, an Android app with the same chat and games is available on the Get the app page.</p></div>
     </div>
@@ -573,21 +663,21 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   <div class="container reveal">
     <h2>Your next answer is <em>one question</em> away.</h2>
     <p class="lead">Free, private, and ready when you are.</p>
-    <div class="hstack gap3" style="justify-content:center"><a class="btn btn-primary btn-lg btn-glow" href="#">Start chatting <i data-lucide="arrow-right" class="icon"></i></a><a class="btn btn-secondary btn-lg" href="#">Get the Android app</a></div>
+    <div class="hstack gap3" style="justify-content:center"><a class="btn btn-primary btn-lg btn-glow" href="#">Start chatting <i data-lucide="arrow-right" class="icon"></i></a><a class="btn btn-secondary btn-lg" href="slides.html">Make slides</a><a class="btn btn-secondary btn-lg" href="speak.html">Practise speaking</a></div>
   </div>
 </section>
 
 <footer class="footer" style="margin-top:0"><div class="container">
   <div class="footer-grid">
     <div class="stack gap3"><a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--primary)"/><path d="M10 9h5.5a7 7 0 0 1 0 14H10Z" fill="none" stroke="var(--on-primary)" stroke-width="2.8" stroke-linejoin="round"/><circle cx="24.5" cy="24.5" r="3.5" fill="var(--accent)"/></svg>DomAI</a><p style="max-width:30ch">An AI assistant for questions, writing and ideas, plus games for when you need a break.</p></div>
-    <div><h5>Product</h5><ul><li><a href="#">Chat</a></li><li><a href="#">Games</a></li><li><a href="#">Android app</a></li></ul></div>
+    <div><h5>Product</h5><ul><li><a href="#">Chat</a></li><li><a href="slides.html">AI Slides</a></li><li><a href="speak.html">Speak with Dom</a></li><li><a href="#">Games</a></li><li><a href="#">Android app</a></li></ul></div>
     <div><h5>Resources</h5><ul><li><a href="#">Blog</a></li><li><a href="#">Prompt guide</a></li><li><a href="#">Features</a></li><li><a href="#">Use cases</a></li><li><a href="#">FAQ</a></li></ul></div>
     <div><h5>Company</h5><ul><li><a href="#">About</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
   </div>
   <div class="footer-bottom"><span>© 2026 DomAI. All rights reserved.</span><span>Made with care</span></div>
 </div></footer>
 
-<nav class="tabbar"><div class="tabbar-in"><a href="#" aria-current="page"><i data-lucide="message-circle" class="icon"></i>Chat</a><a href="#games"><i data-lucide="gamepad-2" class="icon"></i>Games</a><a href="#blog"><i data-lucide="newspaper" class="icon"></i>Blog</a><a href="#faq"><i data-lucide="menu" class="icon"></i>More</a></div></nav>
+<nav class="tabbar"><div class="tabbar-in five"><a href="#"><i data-lucide="message-circle" class="icon"></i>Chat</a><a href="slides.html"><i data-lucide="presentation" class="icon"></i>Slides</a><a href="speak.html"><i data-lucide="mic" class="icon"></i>Speak</a><a href="#games"><i data-lucide="gamepad-2" class="icon"></i>Games</a><a href="#faq"><i data-lucide="menu" class="icon"></i>More</a></div></nav>
 <div class="toast-stack" id="toasts" aria-live="polite"></div>
 
 <script>

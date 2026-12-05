@@ -696,3 +696,28 @@ svg.icon{display:inline;vertical-align:baseline}
 
 /* ── NEW in build: the hero .glow blur is wider than a phone screen; clip it sideways (clip keeps position:sticky working) ── */
 #view{overflow-x:clip}
+
+/* ── NEW in landing v6: tool buttons under the hero prompt ── */
+.hx-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s6)}
+.hx-tools .btn{height:44px;padding:0 var(--s5);background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.hx-tools .btn b{background:var(--accent);color:#2F3A00;border-radius:var(--r-pill);padding:2px 7px;font-size:11px;font-weight:600;margin-left:2px}
+.show .cta-row{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s6)}
+
+/* ── NEW in landing v6: mini slide deck (reuses the slides .thumb/.slide rules) ── */
+.deck-mini{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--s3);padding:var(--s5)}
+.deck-mini .thumb:first-child{grid-row:span 2}
+.deck-mini .thumb:first-child .slide{height:100%;aspect-ratio:auto}
+
+/* ── NEW in landing v6: mini conversation (reuses the speak .fix rules) ── */
+.talk-mini{padding:var(--s5);display:flex;flex-direction:column;gap:var(--s4)}
+.talk-mini .ai-line{font-size:var(--fs-lg);font-weight:500;line-height:1.45}
+.talk-mini .user-turn{align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:var(--s2);max-width:92%}
+.talk-mini .heard{font-size:var(--fs-xs);color:var(--text-3)}
+.talk-mini .fix{animation:none}
+
+/* ── NEW in landing v6: telegram panel ── */
+.tg{display:grid;grid-template-columns:1fr auto;gap:var(--s6);align-items:center}
+.tg-cmds{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.tg-cmds span{font:500 13px/1 var(--font-mono);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-pill);padding:8px 12px;color:var(--text-2)}
+.tg-cmds span b{color:var(--primary);font-weight:600}
+@media(max-width:760px){.tg{grid-template-columns:1fr}}

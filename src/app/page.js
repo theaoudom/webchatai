@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, Sparkles, Mic, Send } from 'lucide-react';
 import LandingHero from '../components/landing/LandingHero';
 import Reveal from '../components/landing/Reveal';
 import AdSlot from '../components/site/AdSlot';
@@ -9,12 +9,15 @@ import { posts } from '../data/posts';
 
 export const metadata = {
   alternates: { canonical: '/' },
-  title: 'DomAI: free AI chat assistant and browser games',
-  description: 'Ask DomAI anything: questions, explanations, writing help, code and plans. Free, no account needed. Plus quick browser games for your breaks.',
+  title: 'DomAI: free AI chat, AI slides maker and speaking practice',
+  description: 'Ask DomAI anything, turn any topic into an editable PowerPoint, or practise English and Korean out loud with instant corrections. Free, no account needed.',
 };
 
+// Optional link to the Telegram bot, e.g. https://t.me/YourBot
+const TELEGRAM_URL = process.env.NEXT_PUBLIC_TELEGRAM_BOT_URL;
+
 const MARQUEE = [
-  'Explain black holes simply', 'Fix this Python error', 'Write a birthday message for my mom', 'Plan a week of healthy meals',
+  'Make 10 slides about climate change', 'Practise ordering coffee in Korean', 'Explain black holes simply', 'Fix this Python error', 'Write a birthday message for my mom', 'Plan a week of healthy meals',
   'Summarize this article', 'Translate this into Khmer', 'Draft a cover letter for a barista job', 'What is compound interest?',
   'Give me 5 startup ideas', 'Make my email sound more polite',
 ];
@@ -38,12 +41,48 @@ export default function Home() {
       <div className="container">
         <Reveal className="proof">
           <div><b>Free</b><span>No account, no card</span></div>
-          <div><b data-count="3">3</b><span>Dom models to choose from</span></div>
-          <div><b data-count="5">5</b><span>reply languages</span></div>
+          <div><b data-count="30">30</b><span>slides per deck, in 7 languages</span></div>
+          <div><b data-count="6">6</b><span>languages to practise speaking</span></div>
           <div><b data-count="6">6</b><span>browser games</span></div>
         </Reveal>
 
-        <section className="show">
+        <section className="show" id="tools">
+          <Reveal>
+            <p className="eyebrow">AI Slides · New</p>
+            <h2>A finished PowerPoint in 20 seconds.</h2>
+            <p className="lead">Type a topic, choose how many slides, and download a .pptx you can edit. Great for class, work meetings and pitches.</p>
+            <Ticks items={['3 to 30 slides, with a cover, agenda and summary', 'In English, Khmer, Korean and 4 more languages', 'Opens in PowerPoint, Google Slides and Keynote']} />
+            <div className="cta-row"><Link className="btn btn-primary btn-lg" href="/slides"><Sparkles className="icon" />Make slides</Link></div>
+          </Reveal>
+          <Reveal className="mini reveal-d2">
+            <div className="mini-head"><i /><i /><i /><span>the-water-cycle.pptx</span></div>
+            <div className="deck-mini">
+              <div className="thumb"><div className="slide cover"><h5>The Water Cycle</h5><p>How water moves around our planet</p></div></div>
+              <div className="thumb"><div className="slide"><h5>Evaporation</h5><ul><li>The sun heats oceans and lakes</li><li>Water turns into vapour</li></ul></div></div>
+              <div className="thumb"><div className="slide"><h5>Condensation</h5><ul><li>Vapour rises and cools</li><li>Droplets form clouds</li></ul></div></div>
+            </div>
+          </Reveal>
+        </section>
+
+        <section className="show flip">
+          <Reveal>
+            <p className="eyebrow">Speak with Dom · New</p>
+            <h2>Practise speaking. Get fixed instantly.</h2>
+            <p className="lead">Have a real conversation out loud, one turn at a time. After each sentence, Dom shows a better way to say it and explains why, in English or Khmer.</p>
+            <Ticks items={['English, Korean, Japanese, Chinese, French, Spanish', 'Real situations: café, job interview, airport and more', 'Dom speaks back, and you can slow it down']} />
+            <div className="cta-row"><Link className="btn btn-primary btn-lg" href="/speak"><Mic className="icon" />Start talking</Link></div>
+          </Reveal>
+          <Reveal className="mini reveal-d2">
+            <div className="mini-head"><i /><i /><i /><span>English · Ordering at a café</span></div>
+            <div className="talk-mini">
+              <div className="msg-ai"><div className="ai-mark"><svg viewBox="0 0 32 32"><path d="M10 9h5.5a7 7 0 0 1 0 14H10Z" fill="none" stroke="var(--on-primary)" strokeWidth="3" strokeLinejoin="round" /><circle cx="25" cy="25" r="4" fill="var(--accent)" /></svg></div><div className="ai-body"><div className="ai-line">How would you like to pay?</div></div></div>
+              <div className="user-turn"><span className="heard">Dom heard</span><div className="msg-user">Can I pay by card? I don&apos;t have many cash.</div></div>
+              <div className="fix better"><div className="fix-head"><Sparkles className="icon" />Better way to say it</div><div className="fix-line">Can I pay by card? I don&apos;t have <del>many</del> <ins>much</ins> cash.</div><p className="fix-why">&quot;Cash&quot; is uncountable, so use &quot;much&quot;, not &quot;many&quot;.</p></div>
+            </div>
+          </Reveal>
+        </section>
+
+        <section className="show" style={{ borderTop: '1px solid var(--border)' }}>
           <Reveal>
             <p className="eyebrow">Code</p>
             <h2>A pair programmer that explains itself.</h2>
@@ -89,6 +128,12 @@ export default function Home() {
           </Reveal>
         </section>
 
+        <Reveal as="section" className="panel-soft tg" style={{ margin: 'var(--s4) 0 var(--s16)' }}>
+          <div><p className="eyebrow">Telegram</p><h3 style={{ marginTop: 8 }}>Add Dom to your Telegram group</h3><p className="muted" style={{ fontSize: 14, marginTop: 6, maxWidth: '56ch' }}>Reply to any message with a command, and Dom answers right in the chat. Slides come back as a file.</p>
+            <div className="tg-cmds"><span><b>/fix</b> grammar</span><span><b>/translate</b> any language</span><span><b>/slides</b> a deck</span><span><b>/ask</b> anything</span><span><b>/alarm</b> a reminder</span></div></div>
+          {TELEGRAM_URL && <a className="btn btn-primary" href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer"><Send className="icon" />Open in Telegram</a>}
+        </Reveal>
+
         <Reveal as="section" className="section" id="games" style={{ borderTop: '1px solid var(--border)' }}>
           <div className="section-head"><h2>Take a break</h2><Link href="/games">All games →</Link></div>
           <div className="grid g4">{featured.map((g) => <GameCard key={g.id} game={g} />)}</div>
@@ -104,7 +149,9 @@ export default function Home() {
         <Reveal as="section" className="section" id="faq" style={{ paddingTop: 0 }}>
           <div className="section-head"><h2>Questions</h2><Link href="/faq">All FAQ →</Link></div>
           <div className="faq-mini">
-            <div className="card"><h4 style={{ marginBottom: 8 }}>Is DomAI free?</h4><p className="muted" style={{ fontSize: 14 }}>Yes. Chat and games are free to use, with no account and no card.</p></div>
+            <div className="card"><h4 style={{ marginBottom: 8 }}>Is DomAI free?</h4><p className="muted" style={{ fontSize: 14 }}>Yes. Chat, slides, speaking practice and games are free, with no account and no card.</p></div>
+            <div className="card"><h4 style={{ marginBottom: 8 }}>Can Dom make PowerPoint slides?</h4><p className="muted" style={{ fontSize: 14 }}>Yes. Open <Link href="/slides">Slides</Link>, type a topic and download an editable .pptx with 3 to 30 slides.</p></div>
+            <div className="card"><h4 style={{ marginBottom: 8 }}>How does speaking practice work?</h4><p className="muted" style={{ fontSize: 14 }}>Pick a language and a situation in <Link href="/speak">Speak</Link>, then talk. After each sentence Dom shows a corrected version and explains it.</p></div>
             <div className="card"><h4 style={{ marginBottom: 8 }}>Where are my chats saved?</h4><p className="muted" style={{ fontSize: 14 }}>Only in your browser on this device. You can delete them any time in chat settings.</p></div>
             <div className="card"><h4 style={{ marginBottom: 8 }}>Is there a phone app?</h4><p className="muted" style={{ fontSize: 14 }}>Yes, an Android app with the same chat and games is available on the Get the app page.</p></div>
           </div>
@@ -129,7 +176,8 @@ export default function Home() {
           <p className="lead">Free, private, and ready when you are.</p>
           <div className="hstack gap3" style={{ justifyContent: 'center' }}>
             <Link className="btn btn-primary btn-lg btn-glow" href="/chat">Start chatting <ArrowRight className="icon" /></Link>
-            <Link className="btn btn-secondary btn-lg" href="/store">Get the Android app</Link>
+            <Link className="btn btn-secondary btn-lg" href="/slides">Make slides</Link>
+            <Link className="btn btn-secondary btn-lg" href="/speak">Practise speaking</Link>
           </div>
         </Reveal>
       </section>
