@@ -30,7 +30,7 @@ function candidateUrls(url) {
 }
 
 /** Calls generateContent with the given contents. Returns the reply text. */
-export async function generate(contents, systemText = SYSTEM_PROMPT, signal, model) {
+export async function generate(contents, systemText = SYSTEM_PROMPT, signal, model, generationConfig) {
   const key = process.env.GEMINI_API_KEY;
   const base = process.env.GEMINI_API_URL;
   // A chosen model swaps the model name in the configured endpoint.
@@ -40,7 +40,7 @@ export async function generate(contents, systemText = SYSTEM_PROMPT, signal, mod
   let lastError;
   for (const candidate of candidateUrls(url)) {
     try {
-      return await callModel(candidate, key, contents, systemText, signal);
+      return await callModel(candidate, key, contents, systemText, signal, generationConfig);
     } catch (error) {
       lastError = error;
       if (!(error instanceof GeminiError) || !RETRYABLE.has(error.status)) throw error;
@@ -49,11 +49,11 @@ export async function generate(contents, systemText = SYSTEM_PROMPT, signal, mod
   throw lastError;
 }
 
-async function callModel(url, key, contents, systemText, signal) {
+async function callModel(url, key, contents, systemText, signal, generationConfig) {
   const response = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-goog-api-key': key },
-    body: JSON.stringify({ contents, systemInstruction: { parts: [{ text: systemText }] } }),
+    body: JSON.stringify({ contents, systemInstruction: { parts: [{ text: systemText }] }, ...(generationConfig ? { generationConfig } : {}) }),
     signal,
   });
 
@@ -67,6 +67,16 @@ async function callModel(url, key, contents, systemText, signal) {
   const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
   if (!text) throw new GeminiError('Gemini returned an empty reply.', 502);
   return text;
+}
+
+/** Structured output: forces JSON matching `schema` (Gemini responseSchema) and parses it. */
+export async function generateJSON(contents, systemText, schema, signal, model) {
+  const raw = await generate(contents, systemText, signal, model, { responseMimeType: 'application/json', responseSchema: schema });
+  try {
+    return JSON.parse(raw);
+  } catch (e) {
+    throw new GeminiError('Gemini returned invalid JSON.', 502);
+  }
 }
 
 /** Main chat: the DomAI persona, optionally answering in another language. */

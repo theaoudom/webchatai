@@ -392,7 +392,7 @@ body.immersive .footer{display:none}
 @keyframes orb1{0%{transform:translate(0,0) scale(1)}50%{transform:translate(180px,120px) scale(1.15)}100%{transform:translate(60px,260px) scale(.9)}}
 @keyframes orb2{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-220px,160px) scale(.85)}100%{transform:translate(-80px,-40px) scale(1.2)}}
 @keyframes orb3{0%{transform:translate(0,0) scale(.9)}50%{transform:translate(-160px,-80px) scale(1.2)}100%{transform:translate(200px,40px) scale(1)}}
-.field{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+canvas.field{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
 
 /* ── NEW in landing (v5 motion): headline reveal + shimmer ── */
 .hx h1 .w{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(12px);animation:wordIn .9s cubic-bezier(.2,.7,.2,1) forwards}
@@ -568,3 +568,131 @@ svg.icon{display:inline;vertical-align:baseline}
   --primary:#8B74FF; --primary-hover:#A08DFF; --on-primary:#0F0C1F;
   color:var(--text);background:color-mix(in srgb,#0F0C1F 72%,transparent);border-bottom:1px solid rgba(139,116,255,.14)
 }
+
+/* ── NEW in slides + speak: 5-item nav and tab bar (Chat · Slides · Speak · Games · More) ── */
+.tabbar-in.five{grid-template-columns:repeat(5,1fr)}
+
+/* ── NEW in slides: tool form ── */
+.tool-card{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-xl);padding:var(--s5);box-shadow:var(--sh-2)}
+.tool-card textarea{display:block;width:100%;border:0;background:none;resize:none;font:400 var(--fs-lg)/1.5 var(--font-sans);color:var(--text);min-height:84px;outline:none;padding:0}
+.tool-card textarea::placeholder{color:var(--text-3)}
+.tool-card textarea:focus-visible{box-shadow:none}
+.tool-card:focus-within{border-color:var(--primary);box-shadow:var(--sh-2),var(--focus)}
+.tool-card.has-error{border-color:var(--danger)}
+.tool-opts{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--s4);padding-top:var(--s4);margin-top:var(--s3);border-top:1px solid var(--border)}
+.tool-opts .field{flex:0 0 auto}
+.tool-opts .go{margin-left:auto}
+@media(max-width:560px){.tool-opts .go{margin-left:0;width:100%}.tool-opts .go .btn{width:100%}}
+.stepper{display:inline-flex;align-items:center;height:42px;border:1px solid var(--border-strong);border-radius:var(--r-pill);background:var(--surface)}
+.stepper button{width:40px;height:40px;border:0;background:none;color:var(--text-2);cursor:pointer;display:grid;place-items:center;border-radius:var(--r-pill)}
+.stepper button:hover{color:var(--text);background:var(--surface-2)}
+.stepper button[disabled]{opacity:.35;cursor:not-allowed;background:none}
+.stepper output{min-width:34px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.style-pick{display:flex;gap:var(--s2)}
+.style-pick button{width:42px;height:42px;border-radius:var(--r-sm);border:2px solid transparent;padding:3px;cursor:pointer;background:none}
+.style-pick button span{display:block;width:100%;height:100%;border-radius:5px;border:1px solid var(--border)}
+.style-pick button[aria-pressed="true"]{border-color:var(--primary)}
+
+/* ── NEW in slides: progress steps ── */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
+.steps li{display:flex;align-items:center;gap:var(--s3);font-size:var(--fs-sm);color:var(--text-3)}
+.steps li .st{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--border-strong);flex:none}
+.steps li .st .icon{width:13px;height:13px}
+.steps li.done{color:var(--text-2)} .steps li.done .st{background:var(--success);border-color:var(--success);color:#fff}
+.steps li.now{color:var(--text);font-weight:500} .steps li.now .st{border-color:var(--primary);border-right-color:transparent;animation:spin .8s linear infinite}
+
+/* ── NEW in slides: slide thumbnails (mirror the real .pptx look) ── */
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--s4)}
+.thumb{position:relative;container-type:inline-size;min-width:0}
+.slide{position:relative;aspect-ratio:16/9;border-radius:var(--r-sm);border:1px solid var(--border);overflow:hidden;background:#fff;color:#17123A;padding:7cqw 7cqw 5cqw;display:flex;flex-direction:column}
+.slide h5{margin:0;font:700 6.4cqw/1.15 var(--font-sans);letter-spacing:-.01em;padding-bottom:2.4cqw;border-bottom:1.2cqw solid #5B3DF5;margin-bottom:3.6cqw}
+.slide ul{margin:0;padding-left:5cqw;font-size:4.2cqw;line-height:1.45;color:#3a345e}
+.slide.cover{background:#5B3DF5;color:#fff;justify-content:center}
+.slide.cover h5{border:0;font-size:9cqw;margin:0;padding:0}
+.slide.cover p{font-size:4.6cqw;opacity:.85;margin-top:2cqw}
+.slide.cover::after{content:"";position:absolute;right:6cqw;bottom:6cqw;width:5cqw;height:5cqw;border-radius:50%;background:#C6F432}
+.slide.s-dark{background:#17123A;color:#F3F1FF} .slide.s-dark ul{color:#ADA7D1} .slide.s-dark h5{border-color:#C6F432}
+.slide.s-light h5{border-color:#17123A}
+.slide.cover.s-light{background:#FBFAFF;color:#17123A} .slide.cover.s-dark{background:#0F0C1F}
+.thumb-n{position:absolute;left:8px;bottom:8px;font:600 11px/1 var(--font-mono);background:rgba(23,18,58,.7);color:#fff;padding:4px 6px;border-radius:5px}
+.result-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;margin-bottom:var(--s5)}
+.file-chip{display:flex;align-items:center;gap:var(--s3)}
+.file-chip .row-ico{background:color-mix(in srgb,#D24726 14%,var(--surface));color:#D24726}
+/* page-local (slides) */
+.hero-slides{padding:var(--s16) 0 var(--s8);text-align:center}
+.hero-slides .lead{margin:var(--s4) auto 0}
+.howto{counter-reset:h}
+.howto .card h4{font-size:var(--fs-md);margin:var(--s3) 0 var(--s1)}
+.howto .num{width:32px;height:32px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-weight:600;font-size:var(--fs-sm);color:var(--primary)}
+.faq-item{padding:var(--s4) 0;border-top:1px solid var(--border)}
+.faq-item summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:var(--s4)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item p{color:var(--text-2);font-size:var(--fs-sm);margin-top:var(--s2);max-width:70ch}
+/* ── NEW in speak: language cards ── */
+.lang-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+@media(max-width:560px){.lang-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lang{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);cursor:pointer;text-align:left;font:inherit;color:var(--text);transition:border-color .15s,box-shadow .15s}
+.lang:hover{border-color:var(--border-strong)}
+.lang[aria-pressed="true"]{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.lang-glyph{width:40px;height:40px;border-radius:var(--r-sm);display:grid;place-items:center;font-weight:700;font-size:var(--fs-md);flex:none}
+.lang b{display:block;font-weight:600;font-size:var(--fs-md)}
+.lang small{color:var(--text-3);font-size:var(--fs-xs)}
+
+/* ── NEW in speak: session bar ── */
+.sess{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.sess .spacer{flex:1}
+
+/* ── NEW in speak: tutor turns ── */
+.talk{display:flex;flex-direction:column;gap:var(--s6);padding:var(--s8) 0 var(--s6)}
+.ai-line{font-size:var(--fs-xl);line-height:1.45;font-weight:500;letter-spacing:-.01em}
+.ai-rom{font-size:var(--fs-sm);color:var(--text-3);margin-top:2px}
+.ai-tr{font-size:var(--fs-sm);color:var(--text-2);margin-top:6px}
+.user-turn{align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:var(--s2);max-width:min(88%,560px);width:100%}
+.user-turn .msg-user{max-width:100%}
+.heard{font-size:var(--fs-xs);color:var(--text-3);display:flex;align-items:center;gap:4px}
+.fix{width:100%;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s4);animation:pop .25s var(--ease)}
+.fix-head{display:flex;align-items:center;gap:var(--s2);font-size:var(--fs-sm);font-weight:600;margin-bottom:var(--s2)}
+.fix-head .icon{width:16px;height:16px}
+.fix.ok .fix-head{color:var(--success)}
+.fix.better .fix-head{color:var(--warning)}
+.fix-line{font-size:var(--fs-lg);line-height:1.5}
+.fix-line del{color:var(--danger);text-decoration-thickness:1.5px;background:var(--danger-tint);border-radius:4px;padding:0 3px}
+.fix-line ins{text-decoration:none;background:var(--accent-tint);color:var(--accent-ink);border-radius:4px;padding:0 3px;font-weight:500}
+.fix-why{font-size:var(--fs-sm);color:var(--text-2);margin-top:var(--s2)}
+.fix-acts{display:flex;gap:var(--s1);margin-top:var(--s3);margin-left:-8px;flex-wrap:wrap}
+.fix-acts .btn{color:var(--text-2)}
+.checking{display:flex;align-items:center;gap:var(--s2);font-size:var(--fs-sm);color:var(--text-3)}
+
+/* ── NEW in speak: voice dock ── */
+.dock{position:sticky;bottom:0;background:linear-gradient(to top,var(--bg) 78%,transparent);padding:var(--s6) 0 var(--s5);z-index:30}
+@media(max-width:760px){.dock{bottom:58px}}
+.live{min-height:28px;text-align:center;font-size:var(--fs-lg);color:var(--text-2);margin-bottom:var(--s3)}
+.live .faint{font-size:var(--fs-sm)}
+.dock-row{display:flex;align-items:center;justify-content:center;gap:var(--s6)}
+.mic-btn{width:76px;height:76px;border-radius:50%;border:0;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;cursor:pointer;position:relative;transition:transform .12s,background .15s;box-shadow:var(--sh-2)}
+.mic-btn:hover{background:var(--primary-hover)}
+.mic-btn:active{transform:scale(.96)}
+.mic-btn .icon{width:30px;height:30px}
+.mic-btn.on::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid var(--accent);animation:ring 1.3s var(--ease) infinite}
+@keyframes ring{0%{transform:scale(.92);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.mic-btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.dock-side{width:44px;height:44px}
+.dock-hint{text-align:center;font-size:var(--fs-xs);color:var(--text-3);margin-top:var(--s3)}
+.wave{display:inline-flex;gap:3px;align-items:center;height:18px;vertical-align:middle;margin-right:6px}
+.wave i{width:3px;border-radius:2px;background:var(--primary);animation:wv .9s ease-in-out infinite}
+.wave i:nth-child(1){height:6px}.wave i:nth-child(2){height:14px;animation-delay:.1s}.wave i:nth-child(3){height:10px;animation-delay:.2s}.wave i:nth-child(4){height:16px;animation-delay:.3s}.wave i:nth-child(5){height:8px;animation-delay:.4s}
+@keyframes wv{50%{transform:scaleY(.35)}}
+.hints{display:flex;flex-direction:column;gap:var(--s2);margin-bottom:var(--s4)}
+.hints .chip{height:auto;min-height:36px;padding:8px var(--s4);justify-content:flex-start;text-align:left;line-height:1.35}
+
+/* ── NEW in speak: summary ── */
+.stat{border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s4) var(--s5);background:var(--surface)}
+.stat b{display:block;font-size:var(--fs-2xl);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:var(--fs-sm);color:var(--text-3)}
+/* page-local (speak) */
+.hero-speak{padding:var(--s12) 0 var(--s6);text-align:center}
+.hero-speak .lead{margin:var(--s4) auto 0}
+.km{font-family:var(--font-sans),"Noto Sans Khmer","Khmer UI","Leelawadee UI",sans-serif}
+
+/* ── NEW in build: the hero .glow blur is wider than a phone screen; clip it sideways (clip keeps position:sticky working) ── */
+#view{overflow-x:clip}

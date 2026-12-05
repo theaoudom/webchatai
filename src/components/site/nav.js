@@ -4,6 +4,8 @@ const MORE = ['/more', '/about', '/faq', '/features', '/use-cases', '/contact', 
 export function sectionOf(pathname = '/') {
   if (pathname === '/') return 'home';
   if (pathname.startsWith('/chat')) return 'chat';
+  if (pathname.startsWith('/slides')) return 'slides';
+  if (pathname.startsWith('/speak')) return 'speak';
   if (pathname.startsWith('/games')) return 'games';
   if (pathname.startsWith('/blog')) return 'blog';
   if (MORE.some((p) => pathname.startsWith(p))) return 'more';

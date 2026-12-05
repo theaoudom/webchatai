@@ -9,9 +9,10 @@ import { useTheme } from '../../context/ThemeContext';
 
 const NAV = [
   { href: '/chat', sec: 'chat', label: 'Chat' },
+  { href: '/slides', sec: 'slides', label: 'Slides' },
+  { href: '/speak', sec: 'speak', label: 'Speak' },
   { href: '/games', sec: 'games', label: 'Games' },
   { href: '/blog', sec: 'blog', label: 'Blog' },
-  { href: '/faq', sec: 'faq', label: 'FAQ' },
 ];
 
 export default function SiteHeader() {
@@ -26,7 +27,7 @@ export default function SiteHeader() {
         <Logo aria-label="DomAI home" />
         <nav className="nav" aria-label="Main">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={sec === n.sec || (n.sec === 'faq' && pathname.startsWith('/faq')) ? 'page' : undefined}>{n.label}</Link>
+            <Link key={n.href} href={n.href} aria-current={sec === n.sec ? 'page' : undefined}>{n.label}</Link>
           ))}
         </nav>
         <div className="top-actions">

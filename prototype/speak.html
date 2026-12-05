@@ -1,0 +1,742 @@
+<!doctype html>
+<!-- prototype: speak · status: built 2026-12-05 · screens: setup, conversation (speaking turns + instant corrections, reply hints, typing mode), mic blocked, no voice support, summary, error -->
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speak with Dom · Practice a language · DomAI</title>
+<style>[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+/* ════════════════════════════════════════════════════════════
+   DomAI DESIGN TOKENS v2 — copy this block unchanged into every prototype
+   ════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#FBFAFF; --surface:#FFFFFF; --surface-2:#F1EEFF; --surface-3:#E6E0FF;
+  --border:#E7E3F7; --border-strong:#D2CBEF;
+  --text:#17123A; --text-2:#5A5480; --text-3:#8B86A8;
+  /* primary = electric violet: main buttons, links, active states */
+  --primary:#5B3DF5; --primary-hover:#4A2EE0; --on-primary:#FFFFFF;
+  /* highlight = lime: logo dot, badges, glows (decorative, never as text on white) */
+  --accent:#C6F432;
+  --accent-text:#5B3DF5;   /* links */
+  --accent-tint:#F2FBD3;
+  --accent-ink:#2F3A00;    /* text on the lime tint */
+  /* semantic */
+  --success:#15803D; --success-tint:#E7F6EC;
+  --warning:#B45309; --warning-tint:#FEF3E2;
+  --danger:#DC2626;  --danger-tint:#FDECEC;
+  --info:#2563EB;    --info-tint:#EAF1FE;
+  /* type */
+  --font-sans:"Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display:"Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:"JetBrains Mono", ui-monospace, monospace;
+  --fs-xs:12px; --fs-sm:14px; --fs-md:16px; --fs-lg:18px; --fs-xl:22px; --fs-2xl:28px; --fs-3xl:36px; --fs-4xl:48px; --fs-5xl:64px;
+  /* spacing */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px; --s20:80px;
+  /* radius */
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:28px; --r-pill:999px;
+  /* elevation: used sparingly */
+  --sh-1:0 1px 2px rgba(23,18,58,.06);
+  --sh-2:0 8px 24px rgba(91,61,245,.10), 0 1px 3px rgba(23,18,58,.06);
+  --sh-3:0 20px 50px rgba(23,18,58,.18), 0 4px 12px rgba(23,18,58,.08);
+  --focus:0 0 0 3px color-mix(in srgb, var(--primary) 30%, transparent);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --max:1120px;
+}
+:root[data-theme="dark"]{
+  --bg:#0F0C1F; --surface:#17132B; --surface-2:#1F1A3A; --surface-3:#2A2450;
+  --border:#2A2448; --border-strong:#3D3566;
+  --text:#F3F1FF; --text-2:#ADA7D1; --text-3:#7C76A0;
+  --primary:#8B74FF; --primary-hover:#A08DFF; --on-primary:#0F0C1F;
+  --accent:#C6F432; --accent-text:#B3A4FF; --accent-tint:#2A3312; --accent-ink:#DDF98A;
+  --success:#4ADE80; --success-tint:#12301E;
+  --warning:#FBBF24; --warning-tint:#2E230B;
+  --danger:#F87171;  --danger-tint:#341515;
+  --info:#60A5FA;    --info-tint:#12213A;
+  --sh-1:0 1px 2px rgba(0,0,0,.5); --sh-2:0 6px 20px rgba(0,0,0,.5); --sh-3:0 20px 50px rgba(0,0,0,.7);
+}
+
+/* ── base ── */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs-md)/1.55 var(--font-sans);-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+h1,h2,h3,h4{margin:0;line-height:1.15;font-weight:600;letter-spacing:-.02em}
+h1{font-size:clamp(32px,5vw,var(--fs-4xl))}
+h2{font-size:clamp(24px,3.4vw,var(--fs-2xl))}
+h3{font-size:var(--fs-xl)}
+h4{font-size:var(--fs-lg)}
+.display{font-family:var(--font-display);font-weight:700;letter-spacing:-.045em;line-height:1.02;font-size:clamp(40px,7vw,var(--fs-5xl))}
+.display em{font-style:normal;color:var(--primary)}
+p{margin:0}
+a{color:var(--accent-text);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:none;box-shadow:var(--focus);border-radius:var(--r-sm)}
+.muted{color:var(--text-2)} .faint{color:var(--text-3)}
+.eyebrow{font:600 var(--fs-xs)/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.lead{font-size:var(--fs-lg);color:var(--text-2);max-width:60ch}
+.mono{font-family:var(--font-mono);font-size:.88em}
+.container{max-width:var(--max);margin:0 auto;padding-left:var(--s4);padding-right:var(--s4)}
+@media(min-width:720px){.container{padding-left:var(--s6);padding-right:var(--s6)}}
+.icon{width:18px;height:18px;stroke-width:1.75;flex:none}
+.icon-lg{width:22px;height:22px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+
+/* ── buttons ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);height:40px;padding:0 var(--s4);border-radius:var(--r-pill);border:1px solid transparent;font:500 var(--fs-md)/1 var(--font-sans);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .1s;text-decoration:none!important;color:var(--text)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-secondary{background:var(--surface);border-color:var(--border-strong)}
+.btn-secondary:hover{background:var(--surface-2)}
+.btn-ghost{background:transparent}
+.btn-ghost:hover{background:var(--surface-2)}
+.btn-danger{background:var(--danger);color:#fff}
+:root[data-theme="dark"] .btn-danger{color:#0A0A0A}
+.btn-sm{height:32px;padding:0 var(--s3);font-size:var(--fs-sm)}
+.btn-lg{height:48px;padding:0 var(--s6);font-size:var(--fs-lg)}
+.btn-icon{width:40px;padding:0}
+.btn-sm.btn-icon{width:32px}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
+.btn.is-loading{pointer-events:none;color:transparent!important;position:relative}
+.btn.is-loading::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;border:2px solid var(--on-primary);border-right-color:transparent;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── form controls ── */
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.label{font-weight:500;font-size:var(--fs-sm)}
+.help{font-size:var(--fs-xs);color:var(--text-3)}
+.field.has-error .help{color:var(--danger)}
+.input,.select,.textarea{width:100%;height:42px;padding:0 var(--s3);border:1px solid var(--border-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--text);font:400 var(--fs-md)/1.4 var(--font-sans);transition:border-color .15s,box-shadow .15s}
+.textarea{height:auto;min-height:110px;padding:var(--s3);resize:vertical}
+.input::placeholder,.textarea::placeholder{color:var(--text-3)}
+.input:focus,.select:focus,.textarea:focus{outline:none;border-color:var(--primary);box-shadow:var(--focus)}
+.field.has-error .input,.field.has-error .textarea{border-color:var(--danger)}
+.input[disabled]{background:var(--surface-2);color:var(--text-3)}
+.select{appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238E8E89' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.input-wrap{position:relative}
+.input-wrap .icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-3)}
+.input-wrap .input{padding-left:38px}
+.switch{display:inline-flex;align-items:center;gap:var(--s3);cursor:pointer}
+.switch input{position:absolute;opacity:0;pointer-events:none}
+.switch .track{width:40px;height:24px;border-radius:var(--r-pill);background:var(--border-strong);position:relative;transition:background .2s;flex:none}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:var(--sh-1);transition:transform .2s var(--ease)}
+.switch input:checked + .track{background:var(--primary)}
+.switch input:checked + .track::after{transform:translateX(16px)}
+.switch input:focus-visible + .track{box-shadow:var(--focus)}
+.check{display:inline-flex;align-items:center;gap:var(--s2);cursor:pointer}
+.check input{accent-color:var(--primary);width:17px;height:17px;margin:0}
+.seg{display:inline-flex;padding:3px;background:var(--surface-2);border-radius:var(--r-pill);gap:2px;max-width:100%;overflow-x:auto}
+.seg button{border:0;background:transparent;color:var(--text-2);height:32px;padding:0 var(--s4);border-radius:var(--r-pill);font:500 var(--fs-sm)/1 var(--font-sans);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--sh-1)}
+.tabs{display:flex;gap:var(--s6);border-bottom:1px solid var(--border);overflow-x:auto}
+.tab{border:0;background:none;padding:var(--s3) 0;font:500 var(--fs-md)/1 var(--font-sans);color:var(--text-3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--primary)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 var(--s4);border-radius:var(--r-pill);border:1px solid var(--border);background:var(--surface);color:var(--text-2);font:500 var(--fs-sm)/1 var(--font-sans);cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.chip:hover{border-color:var(--border-strong);color:var(--text)}
+.chip[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.chip .icon{width:15px;height:15px}
+.badge{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:var(--r-pill);font:500 var(--fs-xs)/1 var(--font-sans);background:var(--surface-2);color:var(--text-2);white-space:nowrap}
+.badge .icon{width:12px;height:12px}
+.badge-accent{background:var(--accent-tint);color:var(--accent-ink)}
+.badge-warning{background:var(--warning-tint);color:var(--warning)}
+.badge-danger{background:var(--danger-tint);color:var(--danger)}
+.badge-info{background:var(--info-tint);color:var(--info)}
+.badge-outline{background:transparent;border:1px solid var(--border-strong)}
+
+/* ── surfaces ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s6)}
+.card-hover{transition:border-color .15s,box-shadow .15s;cursor:pointer;color:inherit;text-decoration:none!important;display:block}
+.card-hover:hover{border-color:var(--border-strong);box-shadow:var(--sh-2)}
+.panel-soft{background:var(--surface-2);border-radius:var(--r-lg);padding:var(--s6)}
+.list{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+.row{display:flex;align-items:center;gap:var(--s4);padding:var(--s4);border-bottom:1px solid var(--border);min-width:0;color:inherit;text-decoration:none!important}
+.row:last-child{border-bottom:0}
+.row-link{cursor:pointer;transition:background .12s}
+.row-link:hover{background:var(--surface-2)}
+.row-main{flex:1;min-width:0}
+.row-title{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-sub{font-size:var(--fs-sm);color:var(--text-3)}
+.row-ico{width:36px;height:36px;border-radius:var(--r-sm);display:grid;place-items:center;background:var(--surface-2);color:var(--text-2);flex:none}
+.table-wrap{border:1px solid var(--border);border-radius:var(--r-lg);overflow-x:auto;background:var(--surface)}
+.table{width:100%;border-collapse:collapse;font-size:var(--fs-sm);min-width:480px}
+.table th{text-align:left;font-weight:500;color:var(--text-3);padding:var(--s3) var(--s4);border-bottom:1px solid var(--border)}
+.table td{padding:var(--s3) var(--s4);border-bottom:1px solid var(--border)}
+.table tr:last-child td{border-bottom:0}
+.note{display:flex;gap:var(--s3);padding:var(--s4);border-radius:var(--r-md);background:var(--surface-2);font-size:var(--fs-sm);color:var(--text)}
+.note .icon{margin-top:1px}
+.note b{display:block;margin-bottom:2px;font-weight:600}
+.note-info{background:var(--info-tint)} .note-info .icon{color:var(--info)}
+.note-success{background:var(--success-tint)} .note-success .icon{color:var(--success)}
+.note-warning{background:var(--warning-tint)} .note-warning .icon{color:var(--warning)}
+.note-danger{background:var(--danger-tint)} .note-danger .icon{color:var(--danger)}
+.skel{background:linear-gradient(90deg,var(--surface-2) 0%,var(--surface-3) 50%,var(--surface-2) 100%);background-size:200% 100%;animation:shimmer 1.3s infinite;border-radius:var(--r-sm)}
+@keyframes shimmer{to{background-position:-200% 0}}
+.empty{text-align:center;padding:var(--s12) var(--s6)}
+.empty-ico{width:52px;height:52px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;margin:0 auto var(--s4);color:var(--text-3)}
+.empty h4{margin-bottom:var(--s2)}
+.empty p{color:var(--text-2);max-width:38ch;margin:0 auto var(--s5);font-size:var(--fs-sm)}
+
+/* ── overlays ── */
+.backdrop{position:fixed;inset:0;background:rgba(10,10,10,.45);display:grid;place-items:center;padding:var(--s4);z-index:100;animation:fade .15s}
+.modal{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-3);width:100%;max-width:440px;padding:var(--s6);animation:pop .2s var(--ease)}
+.modal-head{display:flex;justify-content:space-between;align-items:start;gap:var(--s4);margin-bottom:var(--s3)}
+.modal-head h3{font-size:var(--fs-lg)}
+.modal-foot{display:flex;justify-content:flex-end;gap:var(--s2);margin-top:var(--s6);flex-wrap:wrap}
+@keyframes fade{from{opacity:0}} @keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}}
+.toast-stack{position:fixed;bottom:var(--s6);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:var(--s2);z-index:120;width:calc(100% - 32px);max-width:400px}
+.toast{display:flex;align-items:center;gap:var(--s3);background:var(--text);color:var(--bg);padding:var(--s3) var(--s4);border-radius:var(--r-md);box-shadow:var(--sh-3);font-size:var(--fs-sm);font-weight:500;animation:pop .2s var(--ease)}
+.toast .icon{color:var(--accent)}
+.toast button{margin-left:auto;background:none;border:0;color:inherit;font:500 var(--fs-sm) var(--font-sans);cursor:pointer;opacity:.7}
+.menu-wrap{position:relative;display:inline-block}
+.menu{position:absolute;top:calc(100% + 6px);right:0;min-width:210px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--sh-3);padding:var(--s1);z-index:50;animation:pop .15s var(--ease)}
+.menu button,.menu a{display:flex;align-items:center;gap:var(--s3);width:100%;padding:var(--s2) var(--s3);border:0;background:none;border-radius:var(--r-sm);color:var(--text);font:400 var(--fs-sm)/1.3 var(--font-sans);cursor:pointer;text-align:left;text-decoration:none}
+.menu button:hover,.menu a:hover{background:var(--surface-2)}
+.menu .danger{color:var(--danger)}
+.menu hr{border:0;border-top:1px solid var(--border);margin:var(--s1) 0}
+
+/* ── chat ── */
+.prompt-box{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-xl);padding:var(--s3) var(--s3) var(--s3) var(--s5);box-shadow:var(--sh-2);transition:border-color .15s,box-shadow .15s}
+.prompt-box:focus-within{border-color:var(--primary);box-shadow:var(--sh-2),var(--focus)}
+.prompt-box textarea{display:block;width:100%;border:0;background:none;resize:none;font:400 var(--fs-lg)/1.5 var(--font-sans);color:var(--text);padding:var(--s2) 0;min-height:56px;max-height:200px;outline:none}
+.prompt-box textarea::placeholder{color:var(--text-3)}
+.prompt-box textarea:focus-visible{box-shadow:none}
+.prompt-tools{display:flex;align-items:center;gap:var(--s1)}
+.prompt-tools .spacer{flex:1}
+.prompt-box.compact{border-radius:var(--r-lg);padding:var(--s2) var(--s2) var(--s2) var(--s4);box-shadow:var(--sh-1);display:flex;align-items:flex-end;gap:var(--s2)}
+.prompt-box.compact textarea{font-size:var(--fs-md);min-height:24px;padding:8px 0;flex:1}
+.chat{display:flex;flex-direction:column;gap:var(--s8)}
+.msg-user{align-self:flex-end;max-width:min(80%,560px);background:var(--primary);color:var(--on-primary);padding:var(--s3) var(--s4);border-radius:var(--r-lg);border-bottom-right-radius:var(--s1);white-space:pre-wrap}
+.msg-ai{display:flex;gap:var(--s4);align-items:flex-start}
+.ai-mark{width:28px;height:28px;border-radius:50%;border:1px solid transparent;background:var(--primary);display:grid;place-items:center;flex:none;margin-top:2px}
+.ai-mark path{stroke:var(--on-primary)}
+.ai-mark svg{width:16px;height:16px}
+.ai-body{flex:1;min-width:0;line-height:1.7}
+.ai-body p{margin:0 0 var(--s3)}
+.ai-body ul,.ai-body ol{margin:0 0 var(--s3);padding-left:1.3em}
+.ai-body li{margin-bottom:4px}
+.ai-body code{font-family:var(--font-mono);font-size:.86em;background:var(--surface-2);padding:2px 6px;border-radius:5px}
+.codeblock{border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;margin:0 0 var(--s3);background:var(--surface-2)}
+.codeblock-head{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 6px var(--s3);font:500 var(--fs-xs)/1 var(--font-mono);color:var(--text-3);border-bottom:1px solid var(--border)}
+.codeblock pre{margin:0;padding:var(--s4);overflow-x:auto;font:400 13px/1.6 var(--font-mono)}
+.msg-actions{display:flex;gap:2px;margin-top:var(--s1);margin-left:-8px}
+.msg-actions .btn{color:var(--text-3)}
+.msg-actions .btn:hover{color:var(--text)}
+.typing{display:inline-flex;gap:5px;padding:10px 0}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--text-3);animation:bounce 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{opacity:.35}30%{opacity:1}}
+
+/* ── games & posts ── */
+.game{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.game-art{aspect-ratio:4/3;display:grid;place-items:center;background:var(--surface-2);color:var(--text);border-bottom:1px solid var(--border)}
+.game-art .icon{width:40px;height:40px;stroke-width:1.4}
+.t-violet{background:color-mix(in srgb,#7C5CFF 16%,var(--surface));color:#6D4CFF}
+.t-lime{background:color-mix(in srgb,#C6F432 34%,var(--surface));color:#4D6400}
+.t-pink{background:color-mix(in srgb,#FF5FA2 16%,var(--surface));color:#D63384}
+.t-sky{background:color-mix(in srgb,#38B6FF 16%,var(--surface));color:#0A84D6}
+.t-amber{background:color-mix(in srgb,#FFB020 20%,var(--surface));color:#B76E00}
+.t-mint{background:color-mix(in srgb,#22C58B 16%,var(--surface));color:#0E9468}
+:root[data-theme="dark"] .t-violet{color:#A391FF} :root[data-theme="dark"] .t-lime{color:#C6F432} :root[data-theme="dark"] .t-pink{color:#FF8CC0} :root[data-theme="dark"] .t-sky{color:#6CC8FF} :root[data-theme="dark"] .t-amber{color:#FFC65C} :root[data-theme="dark"] .t-mint{color:#5BE0AE}
+.glow{position:relative;isolation:isolate}
+.glow::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(960px,130%);height:min(560px,100%);transform:translate(-50%,-50%);background:radial-gradient(closest-side at 35% 50%,color-mix(in srgb,var(--primary) 42%,transparent),transparent),radial-gradient(closest-side at 68% 55%,color-mix(in srgb,var(--accent) 60%,transparent),transparent);filter:blur(36px);pointer-events:none}
+.game-body{padding:var(--s4) var(--s5) var(--s5)}
+.game-body h4{font-size:var(--fs-md);font-weight:600}
+.game-body p{font-size:var(--fs-sm);color:var(--text-2);margin-top:4px}
+.post{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s5) 0;border-top:1px solid var(--border);color:inherit;text-decoration:none!important}
+.post:hover h4{text-decoration:underline;text-underline-offset:3px}
+.post p{color:var(--text-2);font-size:var(--fs-sm)}
+.post-meta{font-size:var(--fs-xs);color:var(--text-3)}
+
+/* ── AD SLOT (Google AdSense) ── */
+.ad-slot{margin:var(--s10) 0}
+.ad-label{display:block;font:500 11px/1 var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin-bottom:var(--s2)}
+.ad-box{min-height:100px;display:grid;place-items:center;background:var(--surface-2);border:1px dashed var(--border-strong);border-radius:var(--r-sm);color:var(--text-3);font:400 var(--fs-xs)/1.4 var(--font-mono);text-align:center;padding:var(--s3)}
+.ad-slot.ad-rect .ad-box{min-height:250px;max-width:300px}
+
+/* ── APP SHELL ── */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px)}
+.topbar.has-border{border-bottom:1px solid var(--border)}
+.topbar-in{display:flex;align-items:center;gap:var(--s8);height:60px}
+.logo{display:inline-flex;align-items:center;gap:9px;color:var(--text);font:600 var(--fs-lg)/1 var(--font-sans);letter-spacing:-.02em;text-decoration:none!important}
+.logo svg{width:26px;height:26px;flex:none}
+.nav{display:flex;gap:var(--s1)}
+.nav a{display:inline-flex;align-items:center;height:34px;padding:0 var(--s3);border-radius:var(--r-pill);color:var(--text-2);font-weight:500;font-size:var(--fs-sm);text-decoration:none}
+.nav a:hover{color:var(--text);background:var(--surface-2)}
+.nav a[aria-current="page"]{color:var(--text);background:var(--surface-2)}
+.top-actions{margin-left:auto;display:flex;gap:var(--s2);align-items:center}
+@media(max-width:760px){.topbar .nav,.topbar .hide-sm{display:none}}
+.tabbar{display:none;position:sticky;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--border);padding:4px var(--s2) calc(4px + env(safe-area-inset-bottom))}
+.tabbar-in{display:grid;grid-template-columns:repeat(4,1fr)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;color:var(--text-3);font:500 11px/1 var(--font-sans);text-decoration:none}
+.tabbar a[aria-current="page"]{color:var(--text)}
+@media(max-width:760px){.tabbar{display:block}}
+.footer{border-top:1px solid var(--border);padding:var(--s10) 0 var(--s8);margin-top:var(--s16);font-size:var(--fs-sm);color:var(--text-2)}
+.footer-grid{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:var(--s8)}
+.footer h5{font:600 var(--fs-sm)/1 var(--font-sans);color:var(--text);margin:0 0 var(--s3)}
+.footer ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.footer a{color:var(--text-2)} .footer a:hover{color:var(--text)}
+.footer-bottom{display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s8);padding-top:var(--s5);border-top:1px solid var(--border);color:var(--text-3)}
+@media(max-width:720px){.footer-grid{grid-template-columns:1fr 1fr}.footer-grid > :first-child{grid-column:1/-1}}
+
+/* ── layout helpers ── */
+.grid{display:grid;gap:var(--s4)}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}}
+.stack{display:flex;flex-direction:column} .gap2{gap:var(--s2)} .gap3{gap:var(--s3)} .gap4{gap:var(--s4)} .gap6{gap:var(--s6)}
+.hstack{display:flex;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s4);margin-bottom:var(--s5);flex-wrap:wrap}
+.section-head h2{font-size:var(--fs-xl)}
+.section-head a{font-size:var(--fs-sm);color:var(--text-2)}
+
+/* ── NEW in slides + speak: 5-item nav and tab bar (Chat · Slides · Speak · Games · More) ── */
+.tabbar-in.five{grid-template-columns:repeat(5,1fr)}
+
+/* ── NEW in speak: language cards ── */
+.lang-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+@media(max-width:560px){.lang-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lang{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);cursor:pointer;text-align:left;font:inherit;color:var(--text);transition:border-color .15s,box-shadow .15s}
+.lang:hover{border-color:var(--border-strong)}
+.lang[aria-pressed="true"]{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.lang-glyph{width:40px;height:40px;border-radius:var(--r-sm);display:grid;place-items:center;font-weight:700;font-size:var(--fs-md);flex:none}
+.lang b{display:block;font-weight:600;font-size:var(--fs-md)}
+.lang small{color:var(--text-3);font-size:var(--fs-xs)}
+
+/* ── NEW in speak: session bar ── */
+.sess{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.sess .spacer{flex:1}
+
+/* ── NEW in speak: tutor turns ── */
+.talk{display:flex;flex-direction:column;gap:var(--s6);padding:var(--s8) 0 var(--s6)}
+.ai-line{font-size:var(--fs-xl);line-height:1.45;font-weight:500;letter-spacing:-.01em}
+.ai-rom{font-size:var(--fs-sm);color:var(--text-3);margin-top:2px}
+.ai-tr{font-size:var(--fs-sm);color:var(--text-2);margin-top:6px}
+.user-turn{align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:var(--s2);max-width:min(88%,560px);width:100%}
+.user-turn .msg-user{max-width:100%}
+.heard{font-size:var(--fs-xs);color:var(--text-3);display:flex;align-items:center;gap:4px}
+.fix{width:100%;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s4);animation:pop .25s var(--ease)}
+.fix-head{display:flex;align-items:center;gap:var(--s2);font-size:var(--fs-sm);font-weight:600;margin-bottom:var(--s2)}
+.fix-head .icon{width:16px;height:16px}
+.fix.ok .fix-head{color:var(--success)}
+.fix.better .fix-head{color:var(--warning)}
+.fix-line{font-size:var(--fs-lg);line-height:1.5}
+.fix-line del{color:var(--danger);text-decoration-thickness:1.5px;background:var(--danger-tint);border-radius:4px;padding:0 3px}
+.fix-line ins{text-decoration:none;background:var(--accent-tint);color:var(--accent-ink);border-radius:4px;padding:0 3px;font-weight:500}
+.fix-why{font-size:var(--fs-sm);color:var(--text-2);margin-top:var(--s2)}
+.fix-acts{display:flex;gap:var(--s1);margin-top:var(--s3);margin-left:-8px;flex-wrap:wrap}
+.fix-acts .btn{color:var(--text-2)}
+.checking{display:flex;align-items:center;gap:var(--s2);font-size:var(--fs-sm);color:var(--text-3)}
+
+/* ── NEW in speak: voice dock ── */
+.dock{position:sticky;bottom:0;background:linear-gradient(to top,var(--bg) 78%,transparent);padding:var(--s6) 0 var(--s5);z-index:30}
+@media(max-width:760px){.dock{bottom:58px}}
+.live{min-height:28px;text-align:center;font-size:var(--fs-lg);color:var(--text-2);margin-bottom:var(--s3)}
+.live .faint{font-size:var(--fs-sm)}
+.dock-row{display:flex;align-items:center;justify-content:center;gap:var(--s6)}
+.mic-btn{width:76px;height:76px;border-radius:50%;border:0;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;cursor:pointer;position:relative;transition:transform .12s,background .15s;box-shadow:var(--sh-2)}
+.mic-btn:hover{background:var(--primary-hover)}
+.mic-btn:active{transform:scale(.96)}
+.mic-btn .icon{width:30px;height:30px}
+.mic-btn.on::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid var(--accent);animation:ring 1.3s var(--ease) infinite}
+@keyframes ring{0%{transform:scale(.92);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.mic-btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.dock-side{width:44px;height:44px}
+.dock-hint{text-align:center;font-size:var(--fs-xs);color:var(--text-3);margin-top:var(--s3)}
+.wave{display:inline-flex;gap:3px;align-items:center;height:18px;vertical-align:middle;margin-right:6px}
+.wave i{width:3px;border-radius:2px;background:var(--primary);animation:wv .9s ease-in-out infinite}
+.wave i:nth-child(1){height:6px}.wave i:nth-child(2){height:14px;animation-delay:.1s}.wave i:nth-child(3){height:10px;animation-delay:.2s}.wave i:nth-child(4){height:16px;animation-delay:.3s}.wave i:nth-child(5){height:8px;animation-delay:.4s}
+@keyframes wv{50%{transform:scaleY(.35)}}
+.hints{display:flex;flex-direction:column;gap:var(--s2);margin-bottom:var(--s4)}
+.hints .chip{height:auto;min-height:36px;padding:8px var(--s4);justify-content:flex-start;text-align:left;line-height:1.35}
+
+/* ── NEW in speak: summary ── */
+.stat{border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s4) var(--s5);background:var(--surface)}
+.stat b{display:block;font-size:var(--fs-2xl);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:var(--fs-sm);color:var(--text-3)}
+
+/* ── NEW in slides + speak: prototype screen switcher (prototype only, not built) ── */
+.proto{position:fixed;right:16px;top:72px;z-index:90}
+.proto .menu{min-width:240px}
+
+.hero{padding:var(--s12) 0 var(--s6);text-align:center}
+.hero .lead{margin:var(--s4) auto 0}
+.km{font-family:var(--font-sans),"Noto Sans Khmer","Khmer UI","Leelawadee UI",sans-serif}
+</style>
+</head>
+<body>
+
+<header class="topbar has-border">
+  <div class="container topbar-in">
+    <a class="logo" href="landing.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--primary)"/><path d="M10 9h5.5a7 7 0 0 1 0 14H10Z" fill="none" stroke="var(--on-primary)" stroke-width="2.8" stroke-linejoin="round"/><circle cx="24.5" cy="24.5" r="3.5" fill="var(--accent)"/></svg>DomAI</a>
+    <nav class="nav" aria-label="Main"><a href="app.html">Chat</a><a href="slides.html">Slides</a><a href="speak.html" aria-current="page">Speak</a><a href="app.html#games">Games</a><a href="app.html#blog">Blog</a></nav>
+    <div class="top-actions">
+      <button class="btn btn-ghost btn-icon" id="themeBtn" aria-label="Toggle dark mode"></button>
+      <a class="btn btn-primary btn-sm hide-sm" href="app.html">New chat</a>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="max-width:760px">
+
+  <!-- ═════ SETUP ═════ -->
+  <section id="vSetup">
+    <div class="hero glow">
+      <span class="badge badge-accent"><span class="dot"></span>New · Speaking practice</span>
+      <h1 class="display" style="margin-top:16px">Speak it. <em>Dom fixes it.</em></h1>
+      <p class="lead">Have a real conversation out loud, one turn at a time. After each thing you say, Dom shows a better way to say it and explains why.</p>
+    </div>
+
+    <div class="stack gap6">
+      <div>
+        <p class="label" style="margin-bottom:10px">I want to practise</p>
+        <div class="lang-grid" id="langs">
+          <button class="lang" data-lang="en" aria-pressed="true"><span class="lang-glyph t-violet">En</span><span><b>English</b><small>US voice</small></span></button>
+          <button class="lang" data-lang="ko" aria-pressed="false"><span class="lang-glyph t-pink">한</span><span><b>Korean</b><small>한국어</small></span></button>
+          <button class="lang" data-lang="ja" aria-pressed="false"><span class="lang-glyph t-sky">あ</span><span><b>Japanese</b><small>日本語</small></span></button>
+          <button class="lang" data-lang="zh" aria-pressed="false"><span class="lang-glyph t-amber">中</span><span><b>Chinese</b><small>普通话</small></span></button>
+          <button class="lang" data-lang="fr" aria-pressed="false"><span class="lang-glyph t-mint">Fr</span><span><b>French</b><small>Français</small></span></button>
+          <button class="lang" data-lang="es" aria-pressed="false"><span class="lang-glyph t-lime">Es</span><span><b>Spanish</b><small>Español</small></span></button>
+        </div>
+      </div>
+
+      <div>
+        <p class="label" style="margin-bottom:10px">My level</p>
+        <div class="seg" id="level"><button aria-pressed="false">Beginner</button><button aria-pressed="true">Intermediate</button><button aria-pressed="false">Advanced</button></div>
+      </div>
+
+      <div>
+        <p class="label" style="margin-bottom:10px">Talk about</p>
+        <div class="chips" id="topics">
+          <button class="chip" aria-pressed="true"><i data-lucide="coffee" class="icon"></i>Ordering at a café</button>
+          <button class="chip" aria-pressed="false"><i data-lucide="message-circle" class="icon"></i>Free talk</button>
+          <button class="chip" aria-pressed="false"><i data-lucide="user-round" class="icon"></i>Introducing yourself</button>
+          <button class="chip" aria-pressed="false"><i data-lucide="briefcase" class="icon"></i>Job interview</button>
+          <button class="chip" aria-pressed="false"><i data-lucide="plane" class="icon"></i>At the airport</button>
+          <button class="chip" aria-pressed="false"><i data-lucide="shopping-bag" class="icon"></i>Shopping</button>
+          <button class="chip" aria-pressed="false"><i data-lucide="stethoscope" class="icon"></i>At the doctor</button>
+        </div>
+      </div>
+
+      <div class="grid g2" style="gap:20px">
+        <div class="field"><label class="label" for="explainIn">Explain my mistakes in</label><select class="select" id="explainIn"><option value="en">English</option><option value="km">Khmer (ខ្មែរ)</option></select></div>
+        <div class="stack gap3" style="justify-content:flex-end">
+          <label class="switch"><input type="checkbox" id="optTr" checked><span class="track"></span>Show translations</label>
+          <label class="switch"><input type="checkbox" id="optVoice" checked><span class="track"></span>Dom speaks out loud</label>
+        </div>
+      </div>
+
+      <div><button class="btn btn-primary btn-lg" id="start" style="width:100%"><i data-lucide="mic" class="icon"></i>Start talking</button>
+      <p class="help" style="text-align:center;margin-top:10px">Your browser will ask to use your microphone. Your voice is turned into text in your browser; only the text is sent to Dom.</p></div>
+    </div>
+  </section>
+
+  <!-- ═════ CONVERSATION ═════ -->
+  <section id="vTalk" hidden>
+    <div class="sess">
+      <button class="btn btn-ghost btn-sm btn-icon" id="back" aria-label="Back to setup"><i data-lucide="arrow-left" class="icon"></i></button>
+      <span class="badge badge-outline" id="sLang">English</span><span class="badge" id="sLevel">Intermediate</span><span class="badge" id="sTopic">Ordering at a café</span>
+      <span class="spacer"></span>
+      <span class="faint mono" style="font-size:12px" id="sTurns">Turn 1 of 3</span>
+      <button class="btn btn-secondary btn-sm" id="end">End</button>
+    </div>
+
+    <div class="talk" id="talk"></div>
+
+    <div class="note note-success" id="doneNote" hidden><i data-lucide="party-popper" class="icon"></i><div><b>Nice work, conversation finished</b>See what you got right and the phrases worth practising again.<div style="margin-top:10px"><button class="btn btn-primary btn-sm" id="toSummary">See my summary</button></div></div></div>
+
+    <div class="dock" id="dock">
+      <div class="hints" id="hints" hidden></div>
+      <div class="live" id="live"><span class="faint">Tap the mic and answer Dom</span></div>
+      <!-- voice mode -->
+      <div id="voiceRow">
+        <div class="dock-row">
+          <button class="btn btn-secondary btn-icon dock-side" id="toType" aria-label="Type instead"><i data-lucide="keyboard" class="icon"></i></button>
+          <button class="mic-btn" id="mic" aria-label="Start speaking"><i data-lucide="mic" class="icon"></i></button>
+          <button class="btn btn-secondary btn-icon dock-side" id="hintBtn" aria-label="Help me answer" title="Help me answer"><i data-lucide="lightbulb" class="icon"></i></button>
+        </div>
+        <p class="dock-hint" id="dockHint">Tap to speak · tap again when you're done</p>
+      </div>
+      <!-- typing mode -->
+      <div id="typeRow" hidden>
+        <form class="prompt-box compact" id="typeForm"><textarea rows="1" id="typeIn" placeholder="Type your answer…"></textarea><button class="btn btn-ghost btn-icon" type="button" id="toVoice" aria-label="Speak instead"><i data-lucide="mic" class="icon"></i></button><button class="btn btn-primary btn-icon" type="submit" aria-label="Send"><i data-lucide="arrow-up" class="icon"></i></button></form>
+        <p class="dock-hint" id="typeHint">Typing works too. Dom still corrects every answer.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════ SUMMARY ═════ -->
+  <section id="vSum" hidden style="padding:48px 0">
+    <p class="eyebrow">Session summary</p>
+    <h1 style="margin:8px 0 24px" id="sumTitle">Ordering at a café · English</h1>
+    <div class="grid g4">
+      <div class="stat"><b>3</b><span>things you said</span></div>
+      <div class="stat"><b id="sumOk">1</b><span>perfect first time</span></div>
+      <div class="stat"><b id="sumFix">2</b><span>corrected</span></div>
+      <div class="stat"><b>4:12</b><span>minutes talking</span></div>
+    </div>
+    <div class="section-head" style="margin-top:40px"><h2>Practise these again</h2></div>
+    <div class="list" id="sumList"></div>
+    <div class="note note-info" style="margin-top:16px"><i data-lucide="info" class="icon"></i><div><b>Saved on this device</b>Your summaries stay in this browser. Clearing browser data removes them.</div></div>
+    <div class="hstack gap2" style="margin-top:24px"><button class="btn btn-primary" id="again"><i data-lucide="rotate-ccw" class="icon"></i>Practise this again</button><button class="btn btn-secondary" id="newTopic">Choose another topic</button></div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Main"><div class="tabbar-in five">
+  <a href="app.html"><i data-lucide="message-circle" class="icon"></i>Chat</a>
+  <a href="slides.html"><i data-lucide="presentation" class="icon"></i>Slides</a>
+  <a href="speak.html" aria-current="page"><i data-lucide="mic" class="icon"></i>Speak</a>
+  <a href="app.html#games"><i data-lucide="gamepad-2" class="icon"></i>Games</a>
+  <a href="app.html#more"><i data-lucide="menu" class="icon"></i>More</a>
+</div></nav>
+
+<!-- End confirmation -->
+<div class="backdrop" id="mEnd" hidden role="dialog" aria-modal="true" aria-labelledby="mEndT"><div class="modal">
+  <div class="modal-head"><h3 id="mEndT">End this conversation?</h3><button class="btn btn-ghost btn-sm btn-icon" data-close aria-label="Close"><i data-lucide="x" class="icon"></i></button></div>
+  <p class="muted">You'll see a summary of what you said so far and the corrections to practise.</p>
+  <div class="modal-foot"><button class="btn btn-secondary" data-close>Keep talking</button><button class="btn btn-primary" data-close id="endYes">End and see summary</button></div>
+</div></div>
+
+<div class="proto menu-wrap"><button class="btn btn-secondary btn-sm" id="protoBtn" aria-expanded="false"><i data-lucide="layout-template" class="icon"></i>Screens</button>
+  <div class="menu" id="protoMenu" hidden>
+    <button data-go="setup">Setup</button>
+    <button data-go="talk-en">Conversation · English</button>
+    <button data-go="talk-ko">Conversation · Korean</button>
+    <button data-go="talk-mid">Conversation · with corrections</button>
+    <button data-go="blocked">Microphone blocked</button>
+    <button data-go="novoice">Browser without voice input</button>
+    <button data-go="error">Dom couldn't reply</button>
+    <button data-go="summary">Summary</button>
+  </div>
+</div>
+<div class="toast-stack" id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+  var root = document.documentElement, $ = function(id){ return document.getElementById(id); };
+  function icons(){ if (window.lucide) lucide.createIcons(); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  var themeBtn = $('themeBtn');
+  function setTheme(t){ root.setAttribute('data-theme', t); try { localStorage.setItem('domai-theme', t); } catch(e){} themeBtn.innerHTML = '<i data-lucide="' + (t === 'dark' ? 'sun' : 'moon') + '" class="icon"></i>'; icons(); }
+  themeBtn.onclick = function(){ setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); };
+  window.toast = function(msg){ var el = document.createElement('div'); el.className = 'toast'; el.innerHTML = '<i data-lucide="check-circle-2" class="icon"></i><span></span><button>Dismiss</button>'; el.querySelector('span').textContent = msg; el.querySelector('button').onclick = function(){ el.remove(); }; $('toasts').appendChild(el); icons(); setTimeout(function(){ el.remove(); }, 3000); };
+
+  /* Sample scripts. In the real app every line below comes from Gemini. */
+  var SCRIPTS = {
+    en: { name: 'English', voice: 'en-US', turns: [
+      { ai: 'Hi! Welcome to Sunny Café. What can I get for you today?',
+        hints: ["I'd like a latte, please.", 'Can I see the menu first?'],
+        heard: 'I want a ice coffee and one cake chocolate.',
+        better: "I'd like an iced coffee and a slice of chocolate cake.",
+        diff: '<del>I want</del> <ins>I\'d like</ins> <del>a</del> <ins>an</ins> <del>ice</del> <ins>iced</ins> coffee and <del>one cake chocolate</del> <ins>a slice of chocolate cake</ins>.',
+        why: { en: 'Use "an" before a vowel sound, and say "iced coffee". In English the describing word comes first: "chocolate cake". "I\'d like" sounds more polite than "I want".',
+               km: 'ប្រើ "an" មុនពាក្យដែលចាប់ផ្តើមដោយសំឡេងស្រៈ ហើយនិយាយថា "iced coffee"។ ពាក្យពិពណ៌នានៅខាងមុខ៖ "chocolate cake"។ "I\'d like" គួរសមជាង "I want"។' } },
+      { ai: 'Great choice! Is that for here or to go?',
+        hints: ['For here, please.', "To go, please."],
+        heard: 'For here, please.', ok: true },
+      { ai: "Sure. That's $7.50. How would you like to pay?",
+        hints: ['Can I pay by card?', "I'll pay in cash."],
+        heard: "Can I pay by card? I don't have many cash.",
+        better: "Can I pay by card? I don't have much cash.",
+        diff: 'Can I pay by card? I don\'t have <del>many</del> <ins>much</ins> cash.',
+        why: { en: '"Cash" is uncountable, so use "much", not "many".',
+               km: '"Cash" ជានាមរាប់មិនបាន ដូច្នេះប្រើ "much" មិនមែន "many" ទេ។' } }
+    ], end: 'Of course! Just tap your card here. Enjoy your coffee!' },
+    ko: { name: 'Korean', voice: 'ko-KR', turns: [
+      { ai: '안녕하세요! 주문하시겠어요?', rom: 'annyeonghaseyo! jumunhasigesseoyo?', tr: 'Hello! Are you ready to order?',
+        hints: ['아이스 아메리카노 하나 주세요.', '메뉴 좀 볼게요.'],
+        heard: '아이스 아메리카노 하나 주세요.', ok: true },
+      { ai: '네, 사이즈는 어떻게 드릴까요?', rom: 'ne, saijeuneun eotteoke deurilkkayo?', tr: 'Sure, what size would you like?',
+        hints: ['큰 사이즈로 주세요.', '작은 걸로 주세요.'],
+        heard: '큰 사이즈 줘.',
+        better: '큰 사이즈로 주세요.',
+        diff: '큰 사이즈<ins>로</ins> <del>줘</del> <ins>주세요</ins>.',
+        why: { en: '"줘" is casual, for friends. With café staff use the polite "주세요". "-로" marks the option you choose.',
+               km: '"줘" ជាភាសាធម្មតា សម្រាប់មិត្តភក្តិ។ ជាមួយបុគ្គលិកហាង ប្រើ "주세요" ដែលគួរសម។ "-로" បង្ហាញជម្រើសដែលអ្នករើស។' } },
+      { ai: '드시고 가세요, 아니면 가져가세요?', rom: 'deusigo gaseyo, animyeon gajyeogaseyo?', tr: 'For here, or to go?',
+        hints: ['가져갈게요.', '여기서 먹을게요.'],
+        heard: '가져가요 주세요.',
+        better: '가져갈게요.',
+        diff: '<del>가져가요 주세요</del> <ins>가져갈게요</ins>.',
+        why: { en: '"가져갈게요" means "I\'ll take it to go". Don\'t put "주세요" after another verb that already ends in "-요".',
+               km: '"가져갈게요" មានន័យថា "ខ្ញុំយកទៅវិញ"។ កុំដាក់ "주세요" បន្ទាប់ពីកិរិយាសព្ទដែលបញ្ចប់ដោយ "-요" រួចហើយ។' } }
+    ], end: '네, 잠시만 기다려 주세요!', endRom: 'ne, jamsiman gidaryeo juseyo!', endTr: 'Sure, please wait a moment!' }
+  };
+
+  var S = { lang: 'en', level: 'Intermediate', topic: 'Ordering at a café', explain: 'en', tr: true, voice: true, i: 0, busy: false, listening: false };
+  var timers = [];
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; try { speechSynthesis.cancel(); } catch(e){} }
+  function sc(){ return SCRIPTS[S.lang] || SCRIPTS.en; }
+
+  function speak(text, rate){
+    if (!S.voice || !window.speechSynthesis) return;
+    try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = sc().voice; u.rate = rate || 1; speechSynthesis.speak(u); } catch(e){}
+  }
+
+  /* ── views ── */
+  var VIEWS = { setup: 'vSetup', talk: 'vTalk', summary: 'vSum' };
+  function view(v){ Object.keys(VIEWS).forEach(function(k){ $(VIEWS[k]).hidden = k !== v; }); window.scrollTo({ top: 0 }); }
+
+  /* ── setup controls ── */
+  $('langs').onclick = function(e){ var b = e.target.closest('.lang'); if (!b) return; this.querySelectorAll('.lang').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); S.lang = b.getAttribute('data-lang'); if (!SCRIPTS[S.lang]) toast('Prototype has sample talks for English and Korean only'); };
+  $('level').onclick = function(e){ var b = e.target.closest('button'); if (!b) return; this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); S.level = b.textContent; };
+  $('topics').onclick = function(e){ var b = e.target.closest('.chip'); if (!b) return; this.querySelectorAll('.chip').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); S.topic = b.textContent.trim(); };
+  $('explainIn').onchange = function(){ S.explain = this.value; };
+  $('optTr').onchange = function(){ S.tr = this.checked; };
+  $('optVoice').onchange = function(){ S.voice = this.checked; };
+
+  /* ── conversation ── */
+  var talk = $('talk');
+  function aiHTML(text, rom, tr){
+    return '<div class="msg-ai"><div class="ai-mark"><svg viewBox="0 0 32 32"><path d="M10 9h5.5a7 7 0 0 1 0 14H10Z" fill="none" stroke="var(--text)" stroke-width="3" stroke-linejoin="round"/><circle cx="25" cy="25" r="4" fill="var(--accent)"/></svg></div><div class="ai-body">' +
+      '<div class="ai-line" lang="' + sc().voice + '">' + esc(text) + '</div>' +
+      (rom ? '<div class="ai-rom">' + esc(rom) + '</div>' : '') +
+      (tr && S.tr ? '<div class="ai-tr">' + esc(tr) + '</div>' : '') +
+      '<div class="msg-actions"><button class="btn btn-ghost btn-sm" data-say="' + esc(text) + '"><i data-lucide="volume-2" class="icon"></i>Replay</button><button class="btn btn-ghost btn-sm" data-say="' + esc(text) + '" data-rate=".7"><i data-lucide="snail" class="icon"></i>Slower</button></div></div></div>';
+  }
+  function addAI(text, rom, tr){
+    var w = document.createElement('div'); w.innerHTML = '<div class="msg-ai"><div class="ai-mark"><svg viewBox="0 0 32 32"><path d="M10 9h5.5a7 7 0 0 1 0 14H10Z" fill="none" stroke="var(--text)" stroke-width="3" stroke-linejoin="round"/><circle cx="25" cy="25" r="4" fill="var(--accent)"/></svg></div><div class="typing" aria-label="Dom is thinking"><i></i><i></i><i></i></div></div>';
+    var el = w.firstChild; talk.appendChild(el); icons(); scroll();
+    setMic('wait');
+    later(function(){ el.outerHTML = aiHTML(text, rom, tr); icons(); scroll(); speak(text); setMic('idle'); }, 900);
+  }
+  function fixHTML(t){
+    if (t.ok) return '<div class="fix ok"><div class="fix-head"><i data-lucide="check-circle-2" class="icon"></i>Perfect. That sounds natural.</div><div class="fix-acts"><button class="btn btn-ghost btn-sm" data-say="' + esc(t.heard) + '"><i data-lucide="volume-2" class="icon"></i>Hear it</button></div></div>';
+    var why = t.why[S.explain] || t.why.en;
+    return '<div class="fix better"><div class="fix-head"><i data-lucide="sparkles" class="icon"></i>Better way to say it</div>' +
+      '<div class="fix-line" lang="' + sc().voice + '">' + t.diff + '</div>' +
+      '<p class="fix-why' + (S.explain === 'km' ? ' km' : '') + '">' + esc(why) + '</p>' +
+      '<div class="fix-acts"><button class="btn btn-ghost btn-sm" data-say="' + esc(t.better) + '"><i data-lucide="volume-2" class="icon"></i>Hear it</button><button class="btn btn-ghost btn-sm" data-retry><i data-lucide="mic" class="icon"></i>Say it again</button><button class="btn btn-ghost btn-sm" data-toast="Copied"><i data-lucide="copy" class="icon"></i>Copy</button></div></div>';
+  }
+  function addUser(t, typed){
+    var el = document.createElement('div'); el.className = 'user-turn';
+    el.innerHTML = '<div class="heard">' + (typed ? '<i data-lucide="keyboard" class="icon" style="width:13px;height:13px"></i>You typed' : '<i data-lucide="mic" class="icon" style="width:13px;height:13px"></i>Dom heard') + '</div><div class="msg-user" lang="' + sc().voice + '">' + esc(t.heard) + '</div><div class="checking"><span class="typing"><i></i><i></i><i></i></span>Checking your sentence…</div>';
+    talk.appendChild(el); icons(); scroll();
+    return el;
+  }
+  function scroll(){ window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); }
+
+  function startTalk(lang, prefill){
+    clearTimers();
+    if (lang) S.lang = lang;
+    S.i = 0; talk.innerHTML = ''; $('doneNote').hidden = true; $('dock').hidden = false; $('hints').hidden = true;
+    $('sLang').textContent = sc().name; $('sLevel').textContent = S.level; $('sTopic').textContent = S.topic;
+    setMode('voice'); updateTurns(); view('talk');
+    if (prefill) {
+      for (var k = 0; k < prefill; k++) { var t = sc().turns[k]; talk.insertAdjacentHTML('beforeend', aiHTML(t.ai, t.rom, t.tr)); var u = addUser(t); u.querySelector('.checking').outerHTML = fixHTML(t); }
+      S.i = prefill; var n = sc().turns[S.i]; talk.insertAdjacentHTML('beforeend', aiHTML(n.ai, n.rom, n.tr)); icons(); updateTurns(); setMic('idle'); return;
+    }
+    var f = sc().turns[0]; addAI(f.ai, f.rom, f.tr);
+  }
+  function updateTurns(){ $('sTurns').textContent = 'Turn ' + Math.min(S.i + 1, sc().turns.length) + ' of ' + sc().turns.length; }
+
+  /* mic states: idle | listening | wait | blocked | off */
+  var mic = $('mic');
+  function setMic(st){
+    S.listening = st === 'listening'; S.waiting = st === 'wait';
+    mic.classList.toggle('on', S.listening);
+    mic.disabled = st === 'wait' || st === 'blocked' || st === 'off';
+    mic.innerHTML = '<i data-lucide="' + (S.listening ? 'square' : st === 'blocked' ? 'mic-off' : 'mic') + '" class="icon"></i>';
+    mic.setAttribute('aria-label', S.listening ? 'Stop speaking' : 'Start speaking');
+    $('dockHint').textContent = S.listening ? 'Listening… tap again when you\'re done' : st === 'wait' ? 'Dom is talking…' : 'Tap to speak · tap again when you\'re done';
+    if (st === 'idle') $('live').innerHTML = '<span class="faint">Tap the mic and answer Dom</span>';
+    if (st === 'wait') $('live').innerHTML = '';
+    icons();
+  }
+
+  function listen(){
+    var t = sc().turns[S.i]; if (!t) return;
+    $('hints').hidden = true;
+    setMic('listening');
+    var words = t.heard.split(' '), n = 0;
+    $('live').innerHTML = '<span class="wave"><i></i><i></i><i></i><i></i><i></i></span>';
+    (function step(){ if (!S.listening) return; if (n < words.length) { n++; $('live').innerHTML = '<span class="wave"><i></i><i></i><i></i><i></i><i></i></span>' + esc(words.slice(0, n).join(' ')); later(step, 260); } })();
+  }
+  function finishTurn(typed){
+    var t = sc().turns[S.i];
+    var heard = typed != null ? { heard: typed, ok: t.ok, diff: t.diff, better: t.better, why: t.why } : t;
+    setMic('wait');
+    var el = addUser(heard, typed != null);
+    later(function(){
+      el.querySelector('.checking').outerHTML = fixHTML(t); icons(); scroll();
+      S.i++; updateTurns();
+      later(function(){
+        if (S.i < sc().turns.length) { var n = sc().turns[S.i]; addAI(n.ai, n.rom, n.tr); }
+        else { addAI(sc().end, sc().endRom, sc().endTr); later(function(){ $('dock').hidden = true; $('doneNote').hidden = false; icons(); scroll(); }, 1200); }
+      }, 700);
+    }, 1100);
+  }
+  mic.onclick = function(){ if (S.listening) { finishTurn(); } else listen(); };
+
+  $('hintBtn').onclick = function(){
+    var t = sc().turns[S.i]; if (!t) return;
+    var h = $('hints'); if (!h.hidden) { h.hidden = true; return; }
+    h.innerHTML = '<p class="eyebrow">You could say</p>' + t.hints.map(function(x){ return '<button class="chip" data-say="' + esc(x) + '"><i data-lucide="volume-2" class="icon"></i>' + esc(x) + '</button>'; }).join('');
+    h.hidden = false; icons();
+  };
+
+  function setMode(m){ $('voiceRow').hidden = m !== 'voice'; $('typeRow').hidden = m === 'voice'; if (m !== 'voice') $('typeIn').focus(); }
+  $('toType').onclick = function(){ setMode('type'); };
+  $('toVoice').onclick = function(){ if (S.noVoice) { toast('Voice input isn\'t available in this browser'); return; } setMode('voice'); };
+  $('typeForm').onsubmit = function(e){ e.preventDefault(); var v = $('typeIn').value.trim(); if (!v || S.waiting || !sc().turns[S.i]) return; $('typeIn').value = ''; finishTurn(v); };
+  $('typeIn').onkeydown = function(e){ if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('typeForm').requestSubmit(); } };
+
+  /* ── summary ── */
+  function renderSummary(){
+    var s = sc(), fixes = s.turns.filter(function(t){ return !t.ok; });
+    $('sumTitle').textContent = S.topic + ' · ' + s.name;
+    $('sumOk').textContent = s.turns.length - fixes.length; $('sumFix').textContent = fixes.length;
+    $('sumList').innerHTML = fixes.map(function(t){ return '<div class="row"><div class="row-ico" style="background:var(--accent-tint);color:var(--accent-ink)"><i data-lucide="sparkles" class="icon"></i></div><div class="row-main"><div class="row-title" style="white-space:normal" lang="' + s.voice + '">' + esc(t.better) + '</div><div class="row-sub" style="text-decoration:line-through">' + esc(t.heard) + '</div></div><button class="btn btn-ghost btn-sm btn-icon" aria-label="Hear it" data-say="' + esc(t.better) + '"><i data-lucide="volume-2" class="icon"></i></button></div>'; }).join('');
+    view('summary'); icons();
+  }
+
+  /* ── buttons ── */
+  $('start').onclick = function(){ startTalk(SCRIPTS[S.lang] ? S.lang : 'en'); };
+  $('back').onclick = function(){ clearTimers(); view('setup'); };
+  $('end').onclick = function(){ $('mEnd').hidden = false; };
+  $('endYes').onclick = function(){ clearTimers(); renderSummary(); };
+  $('toSummary').onclick = renderSummary;
+  $('again').onclick = function(){ startTalk(); };
+  $('newTopic').onclick = function(){ view('setup'); };
+
+  /* ── prototype screens ── */
+  function go(k){
+    clearTimers(); S.noVoice = false;
+    if (k === 'setup') return view('setup');
+    if (k === 'talk-en') return startTalk('en');
+    if (k === 'talk-ko') return startTalk('ko');
+    if (k === 'talk-mid') return startTalk('en', 2);
+    if (k === 'summary') { S.lang = 'en'; return renderSummary(); }
+    if (k === 'blocked') { startTalk('en', 1); setMic('blocked'); $('live').innerHTML = '<div class="note note-warning" style="text-align:left"><i data-lucide="mic-off" class="icon"></i><div><b>Microphone blocked</b>Click the lock icon in the address bar, allow the microphone, then reload. Or type your answers for now.</div></div>'; $('dockHint').textContent = 'Use the keyboard button to type instead'; icons(); return; }
+    if (k === 'novoice') { startTalk('en'); S.noVoice = true; later(function(){ setMode('type'); $('typeHint').textContent = 'Voice input needs Chrome, Edge or Safari. You can still type, and Dom still speaks.'; }, 950); return; }
+    if (k === 'error') { startTalk('en', 1); later(function(){ talk.insertAdjacentHTML('beforeend', '<div class="note note-danger"><i data-lucide="wifi-off" class="icon"></i><div><b>Dom couldn\'t reply</b>Check your connection and try again. Your conversation is still here.<div style="margin-top:10px"><button class="btn btn-secondary btn-sm" data-toast="Retrying…">Try again</button></div></div></div>'); icons(); scroll(); }, 50); }
+  }
+
+  var protoBtn = $('protoBtn'), protoMenu = $('protoMenu');
+  function closeMenu(){ protoMenu.hidden = true; protoBtn.setAttribute('aria-expanded', 'false'); }
+  protoBtn.onclick = function(e){ e.stopPropagation(); protoMenu.hidden = !protoMenu.hidden; protoBtn.setAttribute('aria-expanded', String(!protoMenu.hidden)); };
+  document.addEventListener('click', function(e){
+    var g = e.target.closest('[data-go]'); if (g) { closeMenu(); go(g.getAttribute('data-go')); return; }
+    var s = e.target.closest('[data-say]'); if (s) { var was = S.voice; S.voice = true; speak(s.getAttribute('data-say'), parseFloat(s.getAttribute('data-rate')) || 1); S.voice = was; }
+    if (e.target.closest('[data-retry]')) toast('Say it again. Dom will check just this sentence.');
+    var t = e.target.closest('[data-toast]'); if (t) toast(t.getAttribute('data-toast'));
+    if (e.target.closest('[data-close]') || e.target.classList.contains('backdrop')) document.querySelectorAll('.backdrop').forEach(function(m){ m.hidden = true; });
+    if (!e.target.closest('.menu-wrap')) closeMenu();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeMenu(); document.querySelectorAll('.backdrop').forEach(function(m){ m.hidden = true; }); } });
+
+  var st = 'light'; try { st = localStorage.getItem('domai-theme') || 'light'; } catch(e){} setTheme(st);
+  view('setup');
+})();
+</script>
+</body>
+</html>

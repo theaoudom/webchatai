@@ -6,11 +6,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Official site: **https://dom-ai.xyz/** (the old get-domai.xyz domain is gone)
 
-"DomAI" (package name `domai`) — a Next.js 15 App Router app (React 19, JavaScript, no TypeScript) that is three products in one codebase, all backed by Google **Gemini**:
+"DomAI" (package name `domai`) — a Next.js 15 App Router app (React 19, JavaScript, no TypeScript) that is several products in one codebase, all backed by Google **Gemini**:
 
 1. **Web chat** (`/chat`) — a branded Gemini chat UI; the model choice lives in the chat Settings dialog.
 2. **Telegram bot** — reply-to-a-message AI commands (`/ask`, `/fix`, `/translate`, `/slides`, …) served from a webhook route.
-3. **"Learn With Me"** (`/learnWithMe`) — a language-learning app (Korean/English). **Currently hidden:** unlinked, not in the sitemap, `noindex`, and kept in its old look. The browser games (`/games`) are public.
+3. **AI Slides** (`/slides`) — topic + slide count + language + style → editable `.pptx`. `components/slides/SlidesTool.jsx` → `POST /api/slides` → `aiCommands#generateSlideDeck` (`language` option) + `slides.js#buildPptx` (`style`: violet | light | dark). Returns the deck (for the preview) and the file as base64. 5 decks/hour per IP (`utils/windowLimiter.js`, in-memory).
+4. **Speak with Dom** (`/speak`) — spoken language practice: browser Web Speech API (speech-to-text + speech synthesis) in `components/speak/SpeakTutor.jsx`; one `POST /api/speak` per turn → `service/speakTutor.js` (structured JSON: correction of the learner's last line, Dom's next line + romanization/translation, reply hints). Stateless: the browser sends the history. Options in `data/speak.js`; corrections are diffed client-side by `utils/sentenceDiff.js`. Uses the fast model (`GEMINI_SPEAK_MODEL` → `GEMINI_BOT_MODEL` → flash-lite) except when explanations are in **Khmer**, which use the main chat model because flash-lite mixes scripts in Khmer. 80 requests/hour per IP. No ads, no footer.
+5. **"Learn With Me"** (`/learnWithMe`) — a language-learning app (Korean/English). **Currently hidden:** unlinked, not in the sitemap, `noindex`, and kept in its old look. The browser games (`/games`) are public.
 
 User-facing branding: the assistant is always presented as **"Dom"** / **"Dom-AI"** (e.g. "Dom 1.0 pro, trained by DomAI Technologies"). The underlying Gemini model id is never shown to users — see `src/data/models.js`, which maps real model ids to Dom-branded labels.
 
@@ -89,6 +91,8 @@ GEMINI_BOT_MODEL              # optional, default gemini-3.5-flash-lite
 NEXT_PUBLIC_ADSENSE_CLIENT    # optional, enables <AdSlot> units
 NEXT_PUBLIC_ADSENSE_SLOT      # optional, default ad slot id
 NEXT_PUBLIC_CONTACT_EMAIL     # optional, the contact form opens a mailto to this
+NEXT_PUBLIC_TELEGRAM_BOT_URL  # optional, e.g. https://t.me/YourBot: shows "Open in Telegram" on /slides
+GEMINI_SPEAK_MODEL            # optional, model for /speak turns (default GEMINI_BOT_MODEL, then gemini-3.5-flash-lite)
 TELEGRAM_BOT_TOKEN            # bot
 TELEGRAM_WEBHOOK_SECRET       # verified on every webhook call
 TELEGRAM_COOLDOWN_MS          # optional, default 3000

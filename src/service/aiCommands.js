@@ -140,7 +140,7 @@ export const SLIDES_MAX = 30;
 
 // Built per-request so the caller can pin an exact slide count; without one the
 // model picks a sensible length.
-function slidesSystem(count) {
+function slidesSystem(count, language) {
   const countText = count ? `exactly ${count} slides` : "5 to 8 slides";
   return (
     BASE_PERSONA +
@@ -149,7 +149,10 @@ function slidesSystem(count) {
     "Each slide has a short title and 2–5 concise bullet points (a few " +
     "words to one line each — never long paragraphs). Start with an intro/agenda " +
     "slide and end with a summary or conclusion slide. Use plain text only: no " +
-    "Markdown, no '*' or '#' characters, no emojis in the bullets."
+    "Markdown, no '*' or '#' characters, no emojis in the bullets." +
+    (language && language !== "English"
+      ? ` Write the title, subtitle, slide titles and bullets in ${language}.`
+      : "")
   );
 }
 
@@ -179,13 +182,14 @@ const SLIDES_SCHEMA = {
  * @param {string} topic - the presentation subject
  * @param {object} [options]
  * @param {AbortSignal} [options.signal]
+ * @param {string} [options.language] - write the deck in this language (default: the topic's language / English)
  * @param {number} [options.slideCount] - request an exact number of slides
  *   (callers should clamp to [SLIDES_MIN, SLIDES_MAX]); omit to let the model choose
  * @returns {Promise<{title:string, subtitle?:string, slides:{title:string,bullets:string[]}[]}>}
  * @throws {Error} when the topic is empty, the API is unconfigured, or the API fails
  */
 export const generateSlideDeck = async (topic, options = {}) => {
-  const { signal, slideCount } = options;
+  const { signal, slideCount, language } = options;
 
   const text = (topic || "").trim();
   if (!text) {
@@ -200,7 +204,7 @@ export const generateSlideDeck = async (topic, options = {}) => {
 
   const body = JSON.stringify({
     contents: [{ role: "user", parts: [{ text }] }],
-    systemInstruction: { parts: [{ text: slidesSystem(count) }] },
+    systemInstruction: { parts: [{ text: slidesSystem(count, language) }] },
     generationConfig: {
       responseMimeType: "application/json",
       responseSchema: SLIDES_SCHEMA,
