@@ -20,7 +20,7 @@ export default function MorePage() {
     <div className="container page">
       <h1 style={{ marginBottom: 24 }}>More</h1>
       <div className="list" style={{ marginBottom: 16 }}>
-        <Row href="/store" Icon={Smartphone} label="Get the Android app" />
+        <Row href="/store" Icon={Smartphone} label="Get the app" />
         <div className="row">
           <div className="row-ico"><Moon className="icon" /></div>
           <div className="row-main"><div className="row-title">Dark mode</div></div>

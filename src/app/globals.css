@@ -795,3 +795,24 @@ svg.icon{display:inline;vertical-align:baseline}
 .ask-out .tl{font-size:var(--fs-xl);font-weight:600;line-height:1.4;margin-top:var(--s1)}
 .ask-out .fix-acts{margin-top:var(--s2)}
 .assist-tag{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:var(--r-pill);background:var(--accent-tint);color:var(--accent-ink);font-size:11px;font-weight:600}
+
+/* ── Get the app (PWA) · from prototype/pwa.html ── */
+/* ── NEW in pwa: install card states ── */
+.install-cta{margin-top:var(--s8)}
+.install-cta .help{margin-top:var(--s3)}
+.installed-badge{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 var(--s4);border-radius:var(--r-pill);background:var(--success-tint);color:var(--success);font-weight:600}
+.installed-badge .icon{color:inherit}
+.ios-steps{counter-reset:st;display:grid;gap:var(--s3);margin:0;padding:0;list-style:none}
+.ios-steps li{counter-increment:st;display:flex;align-items:center;gap:var(--s3);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s3) var(--s4)}
+.ios-steps li::before{content:counter(st);width:26px;height:26px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font:700 13px/1 var(--font-sans);flex:none}
+.ios-steps .key{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:var(--r-sm);background:var(--surface-2);font-weight:600;white-space:nowrap}
+.ios-steps .key .icon{width:16px;height:16px;color:var(--info)}
+.other-ways{margin-top:var(--s16)}
+.other-ways details{margin-top:var(--s4)}
+.other-ways summary{cursor:pointer;font-weight:500;color:var(--text-2)}
+.apk-sm{display:none}
+@media(max-width:760px){.apk-lg{display:none}.apk-sm{display:inline-flex}}
+/* ── NEW in pwa: offline page ── */
+.offline{max-width:520px;margin:0 auto}
+.offline .empty-ico{background:var(--surface-2);color:var(--text-2)}
+.offline-list{text-align:left;margin-top:var(--s6)}

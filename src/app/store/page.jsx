@@ -8,7 +8,7 @@ import { StorePageContent } from '@/components/StorePageContent';
 export const metadata = {
   alternates: { canonical: '/store' },
   title: 'Get the app · DomAI',
-  description: 'Download the official DomAI app for Android: the same AI chat and games in a full-screen app.',
+  description: 'Install DomAI on your phone or computer: AI chat, AI Slides, Speak with Dom and games in a full-screen app. Free, no app store needed. Android APK also available.',
 };
 
 function formatBytes(bytes, decimals = 2) {
