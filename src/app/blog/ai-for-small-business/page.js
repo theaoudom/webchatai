@@ -164,10 +164,10 @@ Shifts should be 4–8 hours long. Show total hours per person at the end.`}</pr
       <ol>
         <li>Paste her product facts and ask for a description with 4 bullet points.</li>
         <li>Follow up: “Now write 3 Instagram captions based on that description, under 30 words each.”</li>
-        <li>Then: “Translate the description into Thai and Vietnamese for my regional shop pages.”</li>
+        <li>Then: “Translate the description into Khmer and Vietnamese for my regional shop pages.”</li>
       </ol>
       <p>
-        Because the conversation keeps context, each step builds on the last. She then reads everything, fixes the burn time the AI got wrong, and asks a Thai-speaking friend to glance at the translation. The writing took minutes; the checking is still her job, and that is how it should be.
+        Because the conversation keeps context, each step builds on the last. She then reads everything, fixes the burn time the AI got wrong, and asks a Khmer-speaking friend to glance at the translation. The writing took minutes; the checking is still her job, and that is how it should be.
       </p>
 
       <h2>Keep customer data private</h2>
@@ -177,7 +177,7 @@ Shifts should be 4–8 hours long. Show total hours per person at the end.`}</pr
 
       <h2>Getting started</h2>
       <p>
-        Pick the one task on this list that eats most of your week and try it first. You can use any assistant you like. If you want to try with <Link href="/chat">DomAI</Link>, it is free and needs no account, replies can be set to English, Khmer, Korean, Thai or Vietnamese in Settings, and you can speak your request using the microphone if typing on a phone is slow. Your chats are stored only in your browser on that device. For more ways people use it, see our <Link href="/use-cases">use cases</Link> page.
+        Pick the one task on this list that eats most of your week and try it first. You can use any assistant you like. If you want to try with <Link href="/chat">DomAI</Link>, it is free and needs no account, replies can be set to English, Khmer, Lao, Korean or Vietnamese in Settings, and you can speak your request using the microphone if typing on a phone is slow. Your chats are stored only in your browser on that device. For more ways people use it, see our <Link href="/use-cases">use cases</Link> page.
       </p>
     </ArticleLayout>
   );

@@ -160,7 +160,7 @@ Make a day-by-day plan that:
 
       <h2>Using DomAI for study</h2>
       <p>
-        All of the prompts above work in any AI chat. If you want to try them in <Link href="/chat">DomAI’s free chat</Link>, you do not need an account. A few features suit studying: you can set replies to English, Khmer, Korean, Thai or Vietnamese in Settings, have answers read aloud (handy for reviewing while walking), and speak your answers with the microphone instead of typing, which is close to explaining a topic out loud. Your chats are saved only in your browser on that device, so you can come back to a quiz later, and delete them in settings whenever you like.
+        All of the prompts above work in any AI chat. If you want to try them in <Link href="/chat">DomAI’s free chat</Link>, you do not need an account. A few features suit studying: you can set replies to English, Khmer, Lao, Korean or Vietnamese in Settings, have answers read aloud (handy for reviewing while walking), and speak your answers with the microphone instead of typing, which is close to explaining a topic out loud. Your chats are saved only in your browser on that device, so you can come back to a quiz later, and delete them in settings whenever you like.
       </p>
       <p>
         Whatever tool you use, the principle stays the same. The AI should do the organising and the checking. You should do the remembering and the reasoning. That is the part that shows up on exam day.

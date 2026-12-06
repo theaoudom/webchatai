@@ -12,9 +12,9 @@ import { AiMark } from '../../components/site/Logo';
 import { useToast } from '../../components/site/Toast';
 import { STARTERS, PENDING_KEY } from '../../components/site/starters';
 import { MODELS, DEFAULT_MODEL_ID, MODEL_STORAGE_KEY, getModelById, isAllowedModel } from '../../data/models';
+import { CHAT_LANGUAGES as LANGUAGES, isChatLanguage } from '../../data/chatLanguages';
 
 const SETTINGS_KEY = 'domai-chat-settings';
-const LANGUAGES = ['English', 'Khmer', 'Korean', 'Thai', 'Vietnamese'];
 const newId = () => Date.now() + Math.random();
 
 // The model choice keeps its own key (shared with the earlier model selector).
@@ -22,7 +22,11 @@ function readModel() {
   try { const m = localStorage.getItem(MODEL_STORAGE_KEY); return isAllowedModel(m) ? m : DEFAULT_MODEL_ID; } catch (e) { return DEFAULT_MODEL_ID; }
 }
 function readSettings() {
-  try { return { speak: false, lang: 'English', ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'), model: readModel() }; }
+  try {
+    const s = { speak: false, lang: 'English', ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'), model: readModel() };
+    // A language no longer offered (e.g. an old "Thai" setting) goes back to English.
+    return isChatLanguage(s.lang) ? s : { ...s, lang: 'English' };
+  }
   catch (e) { return { speak: false, lang: 'English', model: DEFAULT_MODEL_ID }; }
 }
 function speak(text) {

@@ -100,7 +100,7 @@ export default function Home() {
             <p className="eyebrow">Write</p>
             <h2>From blank page to sent, in one message.</h2>
             <p className="lead">Emails, essays, captions and cover letters in the tone you want. Ask for it shorter, warmer or more formal, and DomAI rewrites it.</p>
-            <Ticks items={['Reply in English, Khmer, Korean, Thai or Vietnamese', 'Read replies aloud', 'Speak your request with the microphone']} />
+            <Ticks items={['Reply in English, Khmer, Lao, Korean or Vietnamese', 'Read replies aloud', 'Speak your request with the microphone']} />
           </Reveal>
           <Reveal className="mini reveal-d2">
             <div className="mini-head"><i /><i /><i /><span>draft</span></div>
@@ -163,7 +163,7 @@ export default function Home() {
           <div className="prose" style={{ fontSize: 'var(--fs-md)' }}>
             <p><strong>It is a chat, not a search engine.</strong> You describe what you need in normal words, and DomAI answers in full sentences. You can then ask follow-up questions (“shorter”, “explain step 2”, “now in Khmer”) and it keeps the earlier messages in mind, so you refine an answer instead of starting over.</p>
             <p><strong>Your chats stay on your device.</strong> There is no account. Your conversation history is saved in your own browser, so it is only on the device you used, and you can delete one chat or all of them from chat settings. Each message is sent to the AI model to get a reply, so avoid pasting passwords, ID numbers or other private details.</p>
-            <p><strong>Pick how it answers.</strong> In Settings you can choose between three Dom models (faster or more thorough), set replies to English, Khmer, Korean, Thai or Vietnamese, and have answers read aloud. In supported browsers you can also speak your question with the microphone.</p>
+            <p><strong>Pick how it answers.</strong> In Settings you can choose between three Dom models (faster or more thorough), set replies to English, Khmer, Lao, Korean or Vietnamese, and have answers read aloud. In supported browsers you can also speak your question with the microphone.</p>
             <p><strong>It can be wrong.</strong> Like every AI assistant, DomAI sometimes states things confidently that are not true. Use it to draft, explain and brainstorm, and check facts, numbers and anything about health, money or the law with a reliable source. Our guide <Link href="/blog/check-ai-answers">How to tell if an AI answer is right</Link> shows how.</p>
           </div>
         </Reveal>

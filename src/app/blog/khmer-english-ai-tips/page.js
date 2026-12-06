@@ -53,7 +53,7 @@ export default function ArticlePage() {
         I will ask in Khmer, but please reply in simple English so I can practise reading.
       </blockquote>
       <p>
-        Some tools also have a setting for this. In <Link href="/chat">DomAI’s chat</Link>, for example, you can set replies to English, Khmer, Korean, Thai or Vietnamese in Settings, so you don’t have to repeat the instruction every time. Whatever tool you use, if a reply comes back in the wrong language, just ask again: <em>“Please repeat that answer in Khmer.”</em>
+        Some tools also have a setting for this. In <Link href="/chat">DomAI’s chat</Link>, for example, you can set replies to English, Khmer, Lao, Korean or Vietnamese in Settings, so you don’t have to repeat the instruction every time. Whatever tool you use, if a reply comes back in the wrong language, just ask again: <em>“Please repeat that answer in Khmer.”</em>
       </p>
 
       <h2>Mixing Khmer and English</h2>

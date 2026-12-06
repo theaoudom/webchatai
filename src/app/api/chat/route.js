@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { chatReply, GeminiError } from '../../../service/geminiServer';
 import { isAllowedModel } from '../../../data/models';
+import { isChatLanguage } from '../../../data/chatLanguages';
 
 const MAX_TURNS = 60;          // keep requests bounded
 const MAX_CHARS = 32000;       // total text across the conversation
@@ -17,7 +18,8 @@ export async function POST(req) {
   const total = contents.reduce((n, c) => n + c.parts.reduce((m, p) => m + p.text.length, 0), 0);
   if (total > MAX_CHARS) return NextResponse.json({ error: 'Conversation too long. Start a new chat.' }, { status: 413 });
 
-  const lang = typeof language === 'string' ? language.slice(0, 30) : undefined;
+  // Only the reply languages offered in Settings (never Thai); anything else is English.
+  const lang = isChatLanguage(language) ? language : undefined;
   // Only models from data/models.js; anything else uses the configured default.
   const chosen = isAllowedModel(model) ? model : undefined;
 

@@ -40,6 +40,7 @@ const HELP_TEXT =
 const LANGUAGES = [
   { code: "en", label: "English", name: "English" },
   { code: "km", label: "ខ្មែរ", name: "Khmer" },
+  { code: "lo", label: "ລາວ", name: "Lao" },
   { code: "fr", label: "Français", name: "French" },
   { code: "zh", label: "中文", name: "Chinese" },
   { code: "ja", label: "日本語", name: "Japanese" },

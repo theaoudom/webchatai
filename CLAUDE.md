@@ -81,6 +81,7 @@ Full setup (BotFather, `setWebhook`, env vars) is documented in `docs/telegram-b
 - **Theming:** `src/context/ThemeContext.js` sets `data-theme="light"|"dark"` on `<html>` (default light, storage key `domai-theme`); an inline script in `layout.js` applies it before paint.
 - **Legacy UI:** Tailwind CSS v4 is still loaded, but only the game boards (wrapped in `.stage.legacy` by `GameFrame`) and the hidden Learn-With-Me pages (`.legacy` layout) use it. Don't use Tailwind or the old `Header`/`Footer` components in new pages.
 - **Ads:** `<AdSlot>` renders only when `NEXT_PUBLIC_ADSENSE_CLIENT` and `NEXT_PUBLIC_ADSENSE_SLOT` are set; keep ads off the chat, game boards and dialogs. The AdSense loader script is in `layout.js`.
+- **No Thai, anywhere** (owner's decision): not in any language list (chat reply languages in `src/data/chatLanguages.js`, allow-listed by `/api/chat`; Speak; Slides; Telegram `/translate`), not in copy, and not in replies: both persona prompts (`geminiServer.js#SYSTEM_PROMPT`, `aiCommands.js#BASE_PERSONA`) tell Dom never to write Thai. Offer Lao instead.
 - Components live in `src/components/` (`.jsx`); services in `src/service/`; pure helpers in `src/utils/`; static content/data in `src/data/`.
 - `app-info-parser` and its native deps are pinned to the server via `serverExternalPackages` in `next.config.mjs` — don't import them into client bundles.
 

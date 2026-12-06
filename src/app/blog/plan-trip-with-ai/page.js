@@ -152,7 +152,7 @@ Then suggest a day-by-day plan with morning, afternoon and evening.`}</pre>
         Good AI trip planning comes down to three things: describe yourself clearly, refine the plan through follow-up questions, and verify anything important on official sources. The AI does the organising; you do the checking and the deciding.
       </p>
       <p>
-        If you would like to try the prompts in this guide, the <Link href="/chat">DomAI chat</Link> is free and works without an account. Replies can be set to English, Khmer, Korean, Thai or Vietnamese, and can be read aloud, which helps when practising phrases. Like any AI, it can make mistakes, so check the details before you book. You can read more about what it can do on the <Link href="/features">features</Link> page.
+        If you would like to try the prompts in this guide, the <Link href="/chat">DomAI chat</Link> is free and works without an account. Replies can be set to English, Khmer, Lao, Korean or Vietnamese, and can be read aloud, which helps when practising phrases. Like any AI, it can make mistakes, so check the details before you book. You can read more about what it can do on the <Link href="/features">features</Link> page.
       </p>
     </ArticleLayout>
   );
