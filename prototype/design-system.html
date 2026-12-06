@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- prototype: design-system · status: built 2026-12-02 (v4 Geist) · screens: sample home, foundations, components, ad placement rules -->
+<!-- prototype: design-system · status: built 2026-12-02 (v4 Geist), navbar C added 2026-12-06 · screens: sample home, foundations, components, ad placement rules -->
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
@@ -327,6 +327,25 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .rules li{display:flex;gap:var(--s3);font-size:var(--fs-sm)}
 .rules li .icon{margin-top:2px}
 .do .icon{color:var(--success)} .dont .icon{color:var(--danger)}
+/* ── NEW in navbar (option C, confirmed 2026-12-06): solid bar, links in a centred capsule with icons, current page filled violet, lime New badges ── */
+.topbar{background:var(--bg);border-bottom:1px solid var(--border)}
+.topbar.topbar-night{background:#0F0C1F;border-bottom:1px solid rgba(139,116,255,.22)}
+.topbar-in{height:68px;display:grid;grid-template-columns:1fr auto 1fr}
+.topbar .logo{font-size:20px;font-weight:700}
+.topbar .logo svg{width:30px;height:30px}
+.topbar .nav{gap:2px;padding:4px;border:1px solid var(--border-strong);border-radius:var(--r-pill);background:var(--surface);box-shadow:var(--sh-1)}
+.topbar-night .nav{background:#17132B;border-color:#3D3566;box-shadow:0 0 0 4px rgba(139,116,255,.08)}
+.topbar .nav a{gap:7px;height:38px;padding:0 var(--s4);font-size:15px;font-weight:600;color:var(--text)}
+.topbar .nav a .icon{display:block;width:17px;height:17px;color:var(--text-2)}
+.topbar .nav a[aria-current="page"]{background:var(--primary);color:#fff}
+.topbar .nav a[aria-current="page"] .icon{color:inherit}
+.topbar-night .nav a[aria-current="page"]{color:#0F0C1F}
+.nav-new{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:var(--r-pill);background:var(--accent);color:#1A2000;font:700 10px/1 var(--font-sans);letter-spacing:.02em;text-transform:uppercase}
+.topbar .top-actions{justify-self:end}
+@media(max-width:1060px){.topbar .nav a .icon{display:none}}
+@media(max-width:1000px){.topbar .get-app{display:none}}
+@media(max-width:900px){.topbar-in{display:flex;gap:var(--s4)}.topbar .nav{margin:0 auto}.topbar .nav-new{display:none}.topbar .nav a{padding:0 var(--s3)}}
+
 </style>
 </head>
 <body>
