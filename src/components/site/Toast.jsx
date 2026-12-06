@@ -9,20 +9,23 @@ let nextId = 1;
 export function ToastProvider({ children }) {
   const [toasts, setToasts] = useState([]);
   const dismiss = useCallback((id) => setToasts((t) => t.filter((x) => x.id !== id)), []);
-  const toast = useCallback((message, Icon = CheckCircle2) => {
+  // action (optional): { label, onClick }, e.g. Undo. The toast then stays 5 s instead of 3.
+  const toast = useCallback((message, Icon = CheckCircle2, action) => {
     const id = nextId++;
-    setToasts((t) => [...t, { id, message, Icon }]);
-    setTimeout(() => dismiss(id), 3000);
+    setToasts((t) => [...t, { id, message, Icon, action }]);
+    setTimeout(() => dismiss(id), action ? 5000 : 3000);
   }, [dismiss]);
 
   return (
     <ToastContext.Provider value={toast}>
       {children}
       <div className="toast-stack" aria-live="polite">
-        {toasts.map(({ id, message, Icon }) => (
+        {toasts.map(({ id, message, Icon, action }) => (
           <div className="toast" key={id}>
             <Icon className="icon" /><span>{message}</span>
-            <button type="button" onClick={() => dismiss(id)}>Dismiss</button>
+            {action
+              ? <button type="button" onClick={() => { dismiss(id); action.onClick(); }}>{action.label}</button>
+              : <button type="button" onClick={() => dismiss(id)}>Dismiss</button>}
           </div>
         ))}
       </div>

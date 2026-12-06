@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- prototype: speak · status: built 2026-12-05 · screens: setup, conversation (speaking turns + instant corrections, reply hints, typing mode), mic blocked, no voice support, summary, error -->
+<!-- prototype: speak · status: v2 built 2026-12-06 · screens: setup (with review due / first visit / review done), conversation (speaking turns + instant corrections, help panel with ideas + "Say it in Khmer", typing mode), mic blocked, no voice support, summary, error, My phrases (filters, empty), daily review (card, almost, finished) -->
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
@@ -367,6 +367,60 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .proto{position:fixed;right:16px;top:72px;z-index:90}
 .proto .menu{min-width:240px}
 
+/* ── NEW in speak v2: review call-to-action on setup ── */
+.review-cta{display:flex;align-items:center;gap:var(--s4);padding:var(--s4) var(--s5);border:1px solid var(--border-strong);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--sh-1);margin-bottom:var(--s8)}
+.review-cta .rc-ico{width:44px;height:44px;border-radius:var(--r-md);display:grid;place-items:center;background:var(--accent-tint);color:var(--accent-ink);flex:none}
+.review-cta.done .rc-ico{background:var(--success-tint);color:var(--success)}
+.review-cta b{display:block;font-size:var(--fs-md);font-weight:600}
+.review-cta small{display:block;color:var(--text-2);font-size:var(--fs-sm);margin-top:2px}
+.review-cta .rc-acts{margin-left:auto;display:flex;gap:var(--s2);flex:none}
+@media(max-width:560px){.review-cta{flex-wrap:wrap}.review-cta .rc-acts{margin-left:0;width:100%}.review-cta .rc-acts .btn{flex:1}}
+.streak{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:var(--fs-xs);font-weight:600;color:var(--warning)}
+.streak .icon{width:14px;height:14px}
+
+/* ── NEW in speak v2: My phrases ── */
+.phrase{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s4) var(--s5);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s1) var(--s4);animation:pop .25s var(--ease)}
+.phrase .p-good{font-size:var(--fs-lg);font-weight:500;line-height:1.4}
+.phrase .p-rom{font-size:var(--fs-sm);color:var(--text-3)}
+.phrase .p-bad{font-size:var(--fs-sm);color:var(--text-3);text-decoration:line-through}
+.phrase .p-why{grid-column:1/-1;font-size:var(--fs-sm);color:var(--text-2);margin-top:var(--s1)}
+.phrase .p-meta{grid-column:1/-1;display:flex;gap:var(--s2) var(--s3);align-items:center;flex-wrap:wrap;margin-top:var(--s2);font-size:var(--fs-xs);color:var(--text-3)}
+.phrase .p-acts{display:flex;gap:2px;align-items:flex-start;grid-row:1/span 2;grid-column:2}
+.p-due{color:var(--warning);font-weight:600}
+.p-learned{color:var(--success);font-weight:600}
+.dots{display:inline-flex;gap:3px;align-items:center}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--border-strong)}
+.dots i.on{background:var(--success)}
+
+/* ── NEW in speak v2: daily review ── */
+.rv-bar{height:6px;border-radius:var(--r-pill);background:var(--surface-2);overflow:hidden;margin:var(--s5) 0 var(--s6)}
+.rv-bar i{display:block;height:100%;background:var(--primary);border-radius:inherit;transition:width .35s var(--ease)}
+.rv-card{border:1px solid var(--border-strong);border-radius:var(--r-xl);background:var(--surface);padding:var(--s8) var(--s6);text-align:center;box-shadow:var(--sh-2)}
+.rv-ctx{display:flex;gap:var(--s2);justify-content:center;align-items:center;flex-wrap:wrap;font-size:var(--fs-sm);color:var(--text-3)}
+.rv-asked{font-size:var(--fs-md);color:var(--text-2);margin:var(--s3) 0 var(--s6)}
+.rv-task{font-size:var(--fs-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin-bottom:var(--s2)}
+.rv-old{font-size:var(--fs-xl);line-height:1.4;color:var(--text-2);text-decoration:line-through;text-decoration-color:var(--danger);text-decoration-thickness:1.5px}
+.rv-answer{margin-top:var(--s5);padding-top:var(--s5);border-top:1px dashed var(--border-strong)}
+.rv-answer .tl{font-size:var(--fs-xl);font-weight:600;line-height:1.4}
+.rv-result{margin-top:var(--s5);text-align:left}
+.rv-next{display:flex;justify-content:center;gap:var(--s2);margin-top:var(--s5);flex-wrap:wrap}
+
+/* ── NEW in speak v2: help panel (ideas + say it in Khmer) ── */
+.help-panel{border:1px solid var(--border-strong);border-radius:var(--r-lg);background:var(--surface);padding:var(--s4);margin-bottom:var(--s4);box-shadow:var(--sh-2);animation:pop .2s var(--ease)}
+.help-head{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s3)}
+.help-head .eyebrow{flex:1}
+.help-panel .hints{margin-bottom:0}
+.help-q{font-size:var(--fs-sm);font-weight:500;color:var(--text);margin-bottom:var(--s1)}
+.help-sub{font-size:var(--fs-sm);color:var(--text-2);margin-bottom:var(--s3)}
+.ask-row{display:flex;gap:var(--s2);align-items:center}
+.ask-row .input{flex:1;min-width:0;border-radius:var(--r-pill);padding:0 var(--s4)}
+.ask-out{margin-top:var(--s3);padding:var(--s4);border-radius:var(--r-md);background:var(--surface-2)}
+.ask-out .tl{font-size:var(--fs-xl);font-weight:600;line-height:1.4;margin-top:var(--s1)}
+.ask-out .fix-acts{margin-top:var(--s2)}
+.assist-tag{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:var(--r-pill);background:var(--accent-tint);color:var(--accent-ink);font-size:11px;font-weight:600}
+
+/* page wrapper clips the hero glow sideways (same as #view in the app) */
+body{overflow-x:clip}
 .hero{padding:var(--s12) 0 var(--s6);text-align:center}
 .hero .lead{margin:var(--s4) auto 0}
 .km{font-family:var(--font-sans),"Noto Sans Khmer","Khmer UI","Leelawadee UI",sans-serif}
@@ -393,6 +447,12 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
       <span class="badge badge-accent"><span class="dot"></span>New · Speaking practice</span>
       <h1 class="display" style="margin-top:16px">Speak it. <em>Dom fixes it.</em></h1>
       <p class="lead">Have a real conversation out loud, one turn at a time. After each thing you say, Dom shows a better way to say it and explains why.</p>
+    </div>
+
+    <div class="review-cta" id="reviewCta">
+      <span class="rc-ico"><i data-lucide="notebook-pen" class="icon"></i></span>
+      <div style="min-width:0"><b id="rcTitle">4 phrases to review today</b><small id="rcSub">A 2-minute speaking review of the mistakes from your last talks.</small><span class="streak"><i data-lucide="flame" class="icon"></i><span id="rcStreak">3 days in a row</span></span></div>
+      <div class="rc-acts"><button class="btn btn-secondary btn-sm" data-view="book">My phrases</button><button class="btn btn-primary btn-sm" id="rcStart"><i data-lucide="play" class="icon"></i>Start review</button></div>
     </div>
 
     <div class="stack gap6">
@@ -454,7 +514,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
     <div class="note note-success" id="doneNote" hidden><i data-lucide="party-popper" class="icon"></i><div><b>Nice work, conversation finished</b>See what you got right and the phrases worth practising again.<div style="margin-top:10px"><button class="btn btn-primary btn-sm" id="toSummary">See my summary</button></div></div></div>
 
     <div class="dock" id="dock">
-      <div class="hints" id="hints" hidden></div>
+      <div class="help-panel" id="helpPanel" hidden></div>
       <div class="live" id="live"><span class="faint">Tap the mic and answer Dom</span></div>
       <!-- voice mode -->
       <div id="voiceRow">
@@ -485,8 +545,33 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
     </div>
     <div class="section-head" style="margin-top:40px"><h2>Practise these again</h2></div>
     <div class="list" id="sumList"></div>
-    <div class="note note-info" style="margin-top:16px"><i data-lucide="info" class="icon"></i><div><b>Saved on this device</b>Your summaries stay in this browser. Clearing browser data removes them.</div></div>
+    <div class="note note-success" style="margin-top:16px"><i data-lucide="notebook-pen" class="icon"></i><div><b>Added to My phrases</b>Dom will bring these back tomorrow for a quick speaking review.<div style="margin-top:10px"><button class="btn btn-secondary btn-sm" data-view="book">Open My phrases</button></div></div></div>
     <div class="hstack gap2" style="margin-top:24px"><button class="btn btn-primary" id="again"><i data-lucide="rotate-ccw" class="icon"></i>Practise this again</button><button class="btn btn-secondary" id="newTopic">Choose another topic</button></div>
+  </section>
+
+  <!-- ═════ MY PHRASES ═════ -->
+  <section id="vBook" hidden style="padding:32px 0 64px">
+    <button class="btn btn-ghost btn-sm" data-view="setup" style="margin-left:-8px"><i data-lucide="arrow-left" class="icon"></i>Speak with Dom</button>
+    <div class="hstack" style="justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:16px 0 24px">
+      <div style="max-width:52ch"><h1>My phrases</h1><p class="muted" style="margin-top:8px">Every correction from your conversations is saved here. Dom brings each one back to practise out loud until you get it right three times.</p></div>
+      <button class="btn btn-primary" id="bookStart"><i data-lucide="play" class="icon"></i><span id="bookStartT">Review 4 now</span></button>
+    </div>
+    <div class="seg" id="bookFilter"><button data-f="due" aria-pressed="true">To review</button><button data-f="all" aria-pressed="false">All</button><button data-f="learned" aria-pressed="false">Learned</button></div>
+    <div class="stack gap3" id="bookList" style="margin-top:16px"></div>
+    <div class="note note-info" style="margin-top:20px"><i data-lucide="info" class="icon"></i><div><b>Saved on this device</b>Your phrases stay in this browser. Clearing browser data removes them.</div></div>
+  </section>
+
+  <!-- ═════ DAILY REVIEW ═════ -->
+  <section id="vReview" hidden style="padding-bottom:64px">
+    <div class="sess">
+      <button class="btn btn-ghost btn-sm btn-icon" data-view="setup" aria-label="Back to setup"><i data-lucide="arrow-left" class="icon"></i></button>
+      <span class="badge badge-outline">Daily review</span>
+      <span class="spacer"></span>
+      <span class="faint mono" style="font-size:12px" id="rvCount">1 of 4</span>
+      <button class="btn btn-secondary btn-sm" data-view="setup" id="rvStop">Stop</button>
+    </div>
+    <div class="rv-bar"><i id="rvBar" style="width:0"></i></div>
+    <div id="rvBody"></div>
   </section>
 </main>
 
@@ -507,10 +592,17 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 
 <div class="proto menu-wrap"><button class="btn btn-secondary btn-sm" id="protoBtn" aria-expanded="false"><i data-lucide="layout-template" class="icon"></i>Screens</button>
   <div class="menu" id="protoMenu" hidden>
-    <button data-go="setup">Setup</button>
+    <button data-go="setup">Setup · phrases to review</button>
+    <button data-go="setup-first">Setup · first visit</button>
+    <button data-go="setup-done">Setup · review done today</button>
     <button data-go="talk-en">Conversation · English</button>
     <button data-go="talk-ko">Conversation · Korean</button>
     <button data-go="talk-mid">Conversation · with corrections</button>
+    <button data-go="talk-help">Conversation · Say it in Khmer</button>
+    <button data-go="book">My phrases</button>
+    <button data-go="book-empty">My phrases · empty</button>
+    <button data-go="review">Daily review</button>
+    <button data-go="review-done">Daily review · finished</button>
     <button data-go="blocked">Microphone blocked</button>
     <button data-go="novoice">Browser without voice input</button>
     <button data-go="error">Dom couldn't reply</button>
@@ -571,19 +663,63 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
     ], end: '네, 잠시만 기다려 주세요!', endRom: 'ne, jamsiman gidaryeo juseyo!', endTr: 'Sure, please wait a moment!' }
   };
 
-  var S = { lang: 'en', level: 'Intermediate', topic: 'Ordering at a café', explain: 'en', tr: true, voice: true, i: 0, busy: false, listening: false };
+  /* Sample "Say it in my language" answers, one per turn. In the real app Gemini writes these. */
+  var ASK = {
+    en: [
+      { q: { km: 'ខ្ញុំចង់បានកាហ្វេទឹកកកមួយកែវ' }, say: "I'd like an iced coffee, please." },
+      { q: { km: 'ញ៉ាំនៅទីនេះ' }, say: 'For here, please.' },
+      { q: { km: 'ខ្ញុំអាចបង់ដោយកាតបានទេ?' }, say: 'Can I pay by card?' }
+    ],
+    ko: [
+      { q: { km: 'ខ្ញុំចង់បានកាហ្វេទឹកកកមួយកែវ', en: 'One iced americano, please.' }, say: '아이스 아메리카노 한 잔 주세요.', rom: 'aiseu amerikano han jan juseyo.' },
+      { q: { km: 'សូមយកទំហំធំ', en: 'A large one, please.' }, say: '큰 사이즈로 주세요.', rom: 'keun saijeuro juseyo.' },
+      { q: { km: 'ខ្ញុំយកទៅវិញ', en: "I'll take it to go." }, say: '가져갈게요.', rom: 'gajyeogalgeyo.' }
+    ]
+  };
+
+  /* SAMPLE_PHRASES: what My phrases holds after a few conversations. The real app keeps them in localStorage. */
+  var SAMPLE_PHRASES = [
+    { id: 1, lang: 'en', topic: 'Ordering at a café', ago: '2 days ago', asked: 'What can I get for you today?',
+      bad: 'I want a ice coffee and one cake chocolate.', good: "I'd like an iced coffee and a slice of chocolate cake.",
+      why: { en: 'Use "an" before a vowel sound, and say "iced coffee". The describing word comes first: "chocolate cake".', km: 'ប្រើ "an" មុនពាក្យដែលចាប់ផ្តើមដោយសំឡេងស្រៈ ហើយនិយាយថា "iced coffee"។ ពាក្យពិពណ៌នានៅខាងមុខ៖ "chocolate cake"។' },
+      state: 'due', right: 0, attempt: "I'd like an iced coffee and a slice of chocolate cake." },
+    { id: 2, lang: 'en', topic: 'Ordering at a café', ago: '2 days ago', asked: "That's $7.50. How would you like to pay?",
+      bad: "I don't have many cash.", good: "I don't have much cash.",
+      why: { en: '"Cash" is uncountable, so use "much", not "many".', km: '"Cash" ជានាមរាប់មិនបាន ដូច្នេះប្រើ "much" មិនមែន "many" ទេ។' },
+      state: 'due', right: 1, attempt: "I don't have many cash.", attemptDiff: 'I don\'t have <del>many</del> <ins>much</ins> cash.' },
+    { id: 3, lang: 'en', topic: 'Job interview', ago: 'yesterday', asked: 'How long have you worked in sales?',
+      bad: 'I am working in sales since three years.', good: "I've been working in sales for three years.",
+      why: { en: 'For something that started in the past and is still true, use "I\'ve been working". Use "for" with a length of time.', km: 'សម្រាប់អ្វីដែលចាប់ផ្តើមពីអតីតកាល ហើយនៅតែពិតដល់ឥឡូវ ប្រើ "I\'ve been working"។ ប្រើ "for" ជាមួយរយៈពេល។' },
+      state: 'due', right: 0, attempt: "I've been working in sales for three years." },
+    { id: 4, lang: 'ko', topic: 'Ordering at a café', ago: 'yesterday', asked: '네, 사이즈는 어떻게 드릴까요?',
+      bad: '큰 사이즈 줘.', good: '큰 사이즈로 주세요.', rom: 'keun saijeuro juseyo.',
+      why: { en: '"줘" is casual, for friends. With café staff use the polite "주세요".', km: '"줘" ជាភាសាធម្មតា សម្រាប់មិត្តភក្តិ។ ជាមួយបុគ្គលិកហាង ប្រើ "주세요" ដែលគួរសម។' },
+      state: 'due', right: 2, attempt: '큰 사이즈로 주세요.' },
+    { id: 5, lang: 'en', topic: 'At the airport', ago: 'yesterday', asked: 'Can I help you find something?',
+      bad: 'Where is gate 12 is?', good: 'Could you tell me where gate 12 is?',
+      why: { en: 'Inside "Could you tell me…", keep normal word order: "where gate 12 is". It is also more polite.', km: 'នៅក្នុង "Could you tell me…" រក្សាលំដាប់ពាក្យធម្មតា៖ "where gate 12 is"។ វាក៏គួរសមជាងដែរ។' },
+      state: 'later', next: 'in 3 days', right: 1 },
+    { id: 6, lang: 'en', topic: 'At the doctor', ago: 'last week', asked: 'What seems to be the problem?',
+      bad: 'I have a headache since yesterday.', good: "I've had a headache since yesterday.",
+      why: { en: 'With "since", use "I\'ve had", not "I have".', km: 'ជាមួយ "since" ប្រើ "I\'ve had" មិនមែន "I have" ទេ។' },
+      state: 'learned', right: 3 }
+  ];
+  var PHRASES = JSON.parse(JSON.stringify(SAMPLE_PHRASES));
+  var LANG = { en: { name: 'English', voice: 'en-US' }, ko: { name: 'Korean', voice: 'ko-KR' } };
+
+  var S = { lang: 'en', level: 'Intermediate', topic: 'Ordering at a café', explain: 'en', tr: true, voice: true, i: 0, busy: false, listening: false, assist: null, helpTab: 'ideas', reviewDone: false };
   var timers = [];
   function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
   function clearTimers(){ timers.forEach(clearTimeout); timers = []; try { speechSynthesis.cancel(); } catch(e){} }
   function sc(){ return SCRIPTS[S.lang] || SCRIPTS.en; }
 
-  function speak(text, rate){
+  function speak(text, rate, voice){
     if (!S.voice || !window.speechSynthesis) return;
-    try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = sc().voice; u.rate = rate || 1; speechSynthesis.speak(u); } catch(e){}
+    try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = voice || sc().voice; u.rate = rate || 1; speechSynthesis.speak(u); } catch(e){}
   }
 
   /* ── views ── */
-  var VIEWS = { setup: 'vSetup', talk: 'vTalk', summary: 'vSum' };
+  var VIEWS = { setup: 'vSetup', talk: 'vTalk', summary: 'vSum', book: 'vBook', review: 'vReview' };
   function view(v){ Object.keys(VIEWS).forEach(function(k){ $(VIEWS[k]).hidden = k !== v; }); window.scrollTo({ top: 0 }); }
 
   /* ── setup controls ── */
@@ -628,7 +764,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   function startTalk(lang, prefill){
     clearTimers();
     if (lang) S.lang = lang;
-    S.i = 0; talk.innerHTML = ''; $('doneNote').hidden = true; $('dock').hidden = false; $('hints').hidden = true;
+    S.i = 0; S.assist = null; talk.innerHTML = ''; $('doneNote').hidden = true; $('dock').hidden = false; $('helpPanel').hidden = true;
     $('sLang').textContent = sc().name; $('sLevel').textContent = S.level; $('sTopic').textContent = S.topic;
     setMode('voice'); updateTurns(); view('talk');
     if (prefill) {
@@ -655,19 +791,25 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 
   function listen(){
     var t = sc().turns[S.i]; if (!t) return;
-    $('hints').hidden = true;
+    $('helpPanel').hidden = true;
     setMic('listening');
-    var words = t.heard.split(' '), n = 0;
+    var words = (S.assist ? S.assist.say : t.heard).split(' '), n = 0;
     $('live').innerHTML = '<span class="wave"><i></i><i></i><i></i><i></i><i></i></span>';
     (function step(){ if (!S.listening) return; if (n < words.length) { n++; $('live').innerHTML = '<span class="wave"><i></i><i></i><i></i><i></i><i></i></span>' + esc(words.slice(0, n).join(' ')); later(step, 260); } })();
   }
   function finishTurn(typed){
     var t = sc().turns[S.i];
     var heard = typed != null ? { heard: typed, ok: t.ok, diff: t.diff, better: t.better, why: t.why } : t;
+    var assist = S.assist; S.assist = null;
+    if (assist) heard = { heard: assist.say };
     setMic('wait');
     var el = addUser(heard, typed != null);
+    if (assist) el.querySelector('.heard').insertAdjacentHTML('beforeend', ' <span class="assist-tag"><i data-lucide="languages" class="icon" style="width:12px;height:12px"></i>with ' + helpLangName() + ' help</span>');
     later(function(){
-      el.querySelector('.checking').outerHTML = fixHTML(t); icons(); scroll();
+      el.querySelector('.checking').outerHTML = assist
+        ? '<div class="fix ok"><div class="fix-head"><i data-lucide="check-circle-2" class="icon"></i>Perfect. You said it yourself.</div><div class="fix-acts"><button class="btn btn-ghost btn-sm" data-say="' + esc(assist.say) + '"><i data-lucide="volume-2" class="icon"></i>Hear it</button></div></div>'
+        : fixHTML(t);
+      icons(); scroll();
       S.i++; updateTurns();
       later(function(){
         if (S.i < sc().turns.length) { var n = sc().turns[S.i]; addAI(n.ai, n.rom, n.tr); }
@@ -677,12 +819,179 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   }
   mic.onclick = function(){ if (S.listening) { finishTurn(); } else listen(); };
 
+  /* ── help panel: ideas + say it in my language ── */
+  function helpLangName(){ return S.explain === 'km' ? 'Khmer' : 'English'; }
+  function canAsk(){ return !(S.lang === 'en' && S.explain === 'en'); }
+  function renderHelp(){
+    var t = sc().turns[S.i], h = $('helpPanel'); if (!t) return;
+    if (!canAsk()) S.helpTab = 'ideas';
+    var head = '<div class="help-head">' + (canAsk()
+      ? '<div class="seg" id="helpTabs"><button data-t="ideas" aria-pressed="' + (S.helpTab === 'ideas') + '">Ideas</button><button data-t="ask" aria-pressed="' + (S.helpTab === 'ask') + '">Say it in ' + helpLangName() + '</button></div><span style="flex:1"></span>'
+      : '<p class="eyebrow">You could say</p>') +
+      '<button class="btn btn-ghost btn-sm btn-icon" id="helpClose" aria-label="Close help"><i data-lucide="x" class="icon"></i></button></div>';
+    var body;
+    if (S.helpTab === 'ideas') {
+      body = '<div class="hints">' + t.hints.map(function(x){ return '<button class="chip" data-say="' + esc(x) + '"><i data-lucide="volume-2" class="icon"></i>' + esc(x) + '</button>'; }).join('') + '</div>';
+    } else {
+      var km = S.explain === 'km';
+      body = '<p class="help-q">Dom asked: <span lang="' + sc().voice + '">“' + esc(t.ai) + '”</span></p><p class="help-sub">Don\'t know how to say it? Say or type it in ' + helpLangName() + '. Dom shows you how to say it in ' + sc().name + ', then you say it.</p>' +
+        '<form class="ask-row" id="askForm"><input class="input' + (km ? ' km' : '') + '" id="askIn" lang="' + (km ? 'km' : 'en') + '" placeholder="' + (km ? 'ឧ. ខ្ញុំចង់បានកាហ្វេទឹកកក…' : 'e.g. One iced coffee, please') + '" autocomplete="off">' +
+        '<button class="btn btn-secondary btn-icon" type="button" id="askMic" aria-label="Say it in ' + helpLangName() + '"><i data-lucide="mic" class="icon"></i></button>' +
+        '<button class="btn btn-primary btn-icon" type="submit" aria-label="Show me how to say it"><i data-lucide="arrow-up" class="icon"></i></button></form>' +
+        '<div id="askOut"></div>';
+    }
+    h.innerHTML = head + body; h.hidden = false; icons();
+  }
+  function askSample(){ var a = (ASK[S.lang] || [])[S.i]; return a ? (a.q[S.explain] || a.q.km) : ''; }
+  function showAsk(){
+    var a = (ASK[S.lang] || [])[S.i]; if (!a) return;
+    var out = $('askOut'); if (!out) return;
+    out.innerHTML = '<div class="checking" style="margin-top:12px"><span class="typing"><i></i><i></i><i></i></span>Dom is working out how to say it…</div>';
+    later(function(){
+      out.innerHTML = '<div class="ask-out"><p class="eyebrow">In ' + sc().name + '</p><div class="tl" lang="' + sc().voice + '">' + esc(a.say) + '</div>' + (a.rom ? '<div class="ai-rom">' + esc(a.rom) + '</div>' : '') +
+        '<div class="fix-acts"><button class="btn btn-ghost btn-sm" data-say="' + esc(a.say) + '"><i data-lucide="volume-2" class="icon"></i>Hear it</button><button class="btn btn-ghost btn-sm" data-say="' + esc(a.say) + '" data-rate=".7"><i data-lucide="snail" class="icon"></i>Slower</button></div>' +
+        '<button class="btn btn-primary btn-sm" id="sayNow" style="margin-top:8px"><i data-lucide="mic" class="icon"></i>Now you say it</button></div>';
+      icons(); var w = $('askOut'); if (w) { var b = w.querySelector('[data-say]'); speak(a.say); }
+    }, 900);
+  }
   $('hintBtn').onclick = function(){
-    var t = sc().turns[S.i]; if (!t) return;
-    var h = $('hints'); if (!h.hidden) { h.hidden = true; return; }
-    h.innerHTML = '<p class="eyebrow">You could say</p>' + t.hints.map(function(x){ return '<button class="chip" data-say="' + esc(x) + '"><i data-lucide="volume-2" class="icon"></i>' + esc(x) + '</button>'; }).join('');
-    h.hidden = false; icons();
+    if (!sc().turns[S.i] || S.waiting) return;
+    var h = $('helpPanel'); if (!h.hidden) { h.hidden = true; return; }
+    renderHelp();
   };
+  $('helpPanel').addEventListener('click', function(e){
+    var tb = e.target.closest('#helpTabs button'); if (tb) { S.helpTab = tb.getAttribute('data-t'); renderHelp(); if (S.helpTab === 'ask') $('askIn').focus(); return; }
+    if (e.target.closest('#helpClose')) { this.hidden = true; return; }
+    if (e.target.closest('#askMic')) {
+      var inp = $('askIn'), words = askSample().split(' '), n = 0, btn = e.target.closest('#askMic');
+      btn.classList.add('btn-primary'); btn.classList.remove('btn-secondary'); inp.value = ''; inp.placeholder = 'Listening in ' + helpLangName() + '…';
+      (function step(){ if (n < words.length) { n++; inp.value = words.slice(0, n).join(' '); later(step, 320); } else { btn.classList.remove('btn-primary'); btn.classList.add('btn-secondary'); showAsk(); } })();
+      return;
+    }
+    if (e.target.closest('#sayNow')) { var a = (ASK[S.lang] || [])[S.i]; S.assist = { say: a.say }; listen(); toast('Say it out loud. Tap the mic again when you\'re done.'); }
+  });
+  $('helpPanel').addEventListener('submit', function(e){ e.preventDefault(); var inp = $('askIn'); if (!inp.value.trim()) inp.value = askSample(); showAsk(); });
+
+  /* ── My phrases ── */
+  S.filter = 'due';
+  function dueList(){ return PHRASES.filter(function(p){ return p.state === 'due'; }); }
+  function dotsHTML(n){ var s = '<span class="dots" title="Said right ' + n + ' of 3 times">'; for (var k = 0; k < 3; k++) s += '<i' + (k < n ? ' class="on"' : '') + '></i>'; return s + '</span>'; }
+  function phraseHTML(p){
+    var L = LANG[p.lang], why = p.why[S.explain] || p.why.en;
+    var status = p.state === 'due' ? '<span class="p-due">Review today</span>' : p.state === 'learned' ? '<span class="p-learned">Learned</span>' : '<span>Next review ' + esc(p.next) + '</span>';
+    return '<div class="phrase" data-id="' + p.id + '">' +
+      '<div><div class="p-good" lang="' + L.voice + '">' + esc(p.good) + '</div>' + (p.rom ? '<div class="p-rom">' + esc(p.rom) + '</div>' : '') + '<div class="p-bad" lang="' + L.voice + '">' + esc(p.bad) + '</div></div>' +
+      '<div class="p-acts"><button class="btn btn-ghost btn-sm btn-icon" data-say="' + esc(p.good) + '" data-voice="' + L.voice + '" aria-label="Hear it"><i data-lucide="volume-2" class="icon"></i></button><button class="btn btn-ghost btn-sm btn-icon" data-remove="' + p.id + '" aria-label="Remove phrase"><i data-lucide="trash-2" class="icon"></i></button></div>' +
+      '<p class="p-why' + (S.explain === 'km' ? ' km' : '') + '">' + esc(why) + '</p>' +
+      '<div class="p-meta"><span class="badge">' + L.name + '</span><span>' + esc(p.topic) + ' · ' + esc(p.ago) + '</span>' + dotsHTML(p.right) + status + '</div></div>';
+  }
+  function renderBook(){
+    var due = dueList().length;
+    var counts = { due: due, all: PHRASES.length, learned: PHRASES.filter(function(p){ return p.state === 'learned'; }).length };
+    $('bookFilter').querySelectorAll('button').forEach(function(b){ var f = b.getAttribute('data-f'); b.setAttribute('aria-pressed', String(f === S.filter)); b.textContent = { due: 'To review', all: 'All', learned: 'Learned' }[f] + ' (' + counts[f] + ')'; });
+    $('bookStart').hidden = !due; $('bookStartT').textContent = 'Review ' + due + ' now';
+    $('bookFilter').hidden = !PHRASES.length;
+    var list = PHRASES.filter(function(p){ return S.filter === 'all' || p.state === S.filter; });
+    if (!PHRASES.length) {
+      $('bookList').innerHTML = '<div class="empty"><div class="empty-ico"><i data-lucide="notebook-pen" class="icon"></i></div><h4>No phrases yet</h4><p>When Dom corrects something you say, it\'s saved here so you can practise it again later.</p><button class="btn btn-primary" data-view="setup"><i data-lucide="mic" class="icon"></i>Start a conversation</button></div>';
+    } else if (!list.length) {
+      $('bookList').innerHTML = '<div class="empty" style="padding:32px 16px"><div class="empty-ico"><i data-lucide="check" class="icon"></i></div><h4>' + (S.filter === 'due' ? 'Nothing to review today' : 'No learned phrases yet') + '</h4><p>' + (S.filter === 'due' ? 'Come back tomorrow, or have a new conversation.' : 'Say a phrase right in 3 reviews and it moves here.') + '</p></div>';
+    } else $('bookList').innerHTML = list.map(phraseHTML).join('');
+    icons();
+  }
+  $('bookFilter').onclick = function(e){ var b = e.target.closest('button'); if (!b) return; S.filter = b.getAttribute('data-f'); renderBook(); };
+  $('bookList').addEventListener('click', function(e){
+    var r = e.target.closest('[data-remove]'); if (!r) return;
+    var id = +r.getAttribute('data-remove'), idx = PHRASES.findIndex(function(p){ return p.id === id; }), removed = PHRASES.splice(idx, 1)[0];
+    renderBook(); renderCta();
+    var el = document.createElement('div'); el.className = 'toast'; el.innerHTML = '<i data-lucide="trash-2" class="icon"></i><span>Phrase removed</span><button>Undo</button>';
+    el.querySelector('button').onclick = function(){ PHRASES.splice(idx, 0, removed); renderBook(); renderCta(); el.remove(); };
+    $('toasts').appendChild(el); icons(); setTimeout(function(){ el.remove(); }, 5000);
+  });
+  function openBook(f){ S.filter = f || (dueList().length ? 'due' : 'all'); renderBook(); view('book'); }
+
+  /* ── setup call-to-action ── */
+  function renderCta(){
+    var cta = $('reviewCta'), due = dueList().length;
+    cta.hidden = !PHRASES.length; cta.classList.toggle('done', !due);
+    $('rcStart').hidden = !due;
+    cta.querySelector('.rc-ico').innerHTML = '<i data-lucide="' + (due ? 'notebook-pen' : 'check-circle-2') + '" class="icon"></i>';
+    $('rcTitle').textContent = due ? due + (due === 1 ? ' phrase' : ' phrases') + ' to review today' : 'Review done for today';
+    $('rcSub').textContent = due ? 'A 2-minute speaking review of the mistakes from your last talks.' : 'Dom will bring back ' + (S.reviewDone ? '1 phrase tomorrow' : '2 phrases in the next few days') + '. Have a conversation in the meantime.';
+    $('rcStreak').textContent = (S.reviewDone ? 4 : 3) + ' days in a row';
+    icons();
+  }
+
+  /* ── daily review ── */
+  var R = { list: [], i: 0, results: [], peek: false, tries: 0 };
+  function startReview(){ clearTimers(); R.list = dueList(); R.i = 0; R.results = []; if (!R.list.length) return toast('Nothing to review today'); renderCard(); view('review'); }
+  function renderCard(){
+    var p = R.list[R.i], L = LANG[p.lang]; R.peek = false; R.tries = 0;
+    $('rvCount').textContent = (R.i + 1) + ' of ' + R.list.length; $('rvStop').hidden = false;
+    $('rvBar').style.width = (R.i / R.list.length * 100) + '%';
+    $('rvBody').innerHTML = '<div class="rv-card">' +
+      '<div class="rv-ctx"><span class="badge">' + L.name + '</span>' + esc(p.topic) + ' · ' + esc(p.ago) + '</div>' +
+      '<p class="rv-asked">Dom asked: <span lang="' + L.voice + '">“' + esc(p.asked) + '”</span></p>' +
+      '<p class="rv-task">Last time you said</p><p class="rv-old" lang="' + L.voice + '">' + esc(p.bad) + '</p>' +
+      '<p class="rv-task" style="margin-top:24px">Now say the better version</p>' +
+      '<div id="rvAnswer" hidden></div><div id="rvResult" class="rv-result"></div></div>' +
+      '<div id="rvControls"><div class="live" id="rvLive" style="margin-top:20px"><span class="faint">Tap the mic and say it out loud</span></div>' +
+      '<div class="dock-row"><button class="btn btn-secondary btn-icon dock-side" id="rvPeek" aria-label="Show the answer" title="Show the answer"><i data-lucide="eye" class="icon"></i></button>' +
+      '<button class="mic-btn" id="rvMic" aria-label="Start speaking"><i data-lucide="mic" class="icon"></i></button>' +
+      '<button class="btn btn-secondary btn-icon dock-side" id="rvSkip" aria-label="Skip" title="Skip"><i data-lucide="skip-forward" class="icon"></i></button></div>' +
+      '<p class="dock-hint">Tap to speak · tap again when you\'re done</p></div>';
+    icons();
+  }
+  function rvListen(){
+    var p = R.list[R.i], mic = $('rvMic'); R.listening = true;
+    mic.classList.add('on'); mic.innerHTML = '<i data-lucide="square" class="icon"></i>'; icons();
+    var said = R.tries ? p.good : (p.attempt || p.good), words = said.split(' '), n = 0;
+    (function step(){ if (!R.listening) return; if (n < words.length) { n++; $('rvLive').innerHTML = '<span class="wave"><i></i><i></i><i></i><i></i><i></i></span>' + esc(words.slice(0, n).join(' ')); later(step, 260); } })();
+  }
+  function rvCheck(){
+    var p = R.list[R.i], L = LANG[p.lang]; R.listening = false;
+    var ok = R.tries > 0 || !p.attemptDiff;
+    $('rvControls').hidden = true;
+    var res = $('rvResult');
+    if (ok) {
+      var outcome = R.peek || R.tries ? 'tomorrow' : (p.right + 1 >= 3 ? 'learned' : (p.right + 1 === 1 ? 'in 3 days' : 'in a week'));
+      R.results.push({ p: p, ok: !R.peek && !R.tries, outcome: outcome });
+      var msg = outcome === 'learned' ? 'Learned! That\'s 3 times right. It moves to Learned.' : outcome === 'tomorrow' ? 'Good. ' + (R.peek ? 'You looked at the answer' : 'It took two tries') + ', so it comes back tomorrow.' : 'Got it! Next review ' + outcome + '.';
+      res.innerHTML = '<div class="fix ok"><div class="fix-head"><i data-lucide="' + (outcome === 'learned' ? 'trophy' : 'check-circle-2') + '" class="icon"></i>' + msg + '</div><div class="fix-line" lang="' + L.voice + '">' + esc(p.good) + '</div><div class="fix-acts"><button class="btn btn-ghost btn-sm" data-say="' + esc(p.good) + '" data-voice="' + L.voice + '"><i data-lucide="volume-2" class="icon"></i>Hear it</button></div></div>' +
+        '<div class="rv-next"><button class="btn btn-primary" id="rvNext">' + (R.i + 1 < R.list.length ? 'Next phrase' : 'See results') + '<i data-lucide="arrow-right" class="icon"></i></button></div>';
+    } else {
+      R.tries++;
+      res.innerHTML = '<div class="fix better"><div class="fix-head"><i data-lucide="sparkles" class="icon"></i>Almost. One word is still the old way.</div><div class="fix-line" lang="' + L.voice + '">' + p.attemptDiff + '</div><p class="fix-why' + (S.explain === 'km' ? ' km' : '') + '">' + esc(p.why[S.explain] || p.why.en) + '</p><div class="fix-acts"><button class="btn btn-ghost btn-sm" data-say="' + esc(p.good) + '" data-voice="' + L.voice + '"><i data-lucide="volume-2" class="icon"></i>Hear it</button></div></div>' +
+        '<div class="rv-next"><button class="btn btn-primary" id="rvRetry"><i data-lucide="mic" class="icon"></i>Try again</button><button class="btn btn-secondary" id="rvMove">Move on</button></div>';
+    }
+    icons();
+  }
+  function rvNext(){
+    var r = R.results[R.results.length - 1];
+    if (r) { var p = r.p; if (r.outcome === 'learned') { p.state = 'learned'; p.right = 3; } else { p.state = 'later'; p.next = r.outcome; if (r.ok) p.right++; } }
+    R.i++;
+    if (R.i < R.list.length) renderCard(); else renderReviewDone();
+  }
+  function renderReviewDone(){
+    S.reviewDone = true; renderCta();
+    var right = R.results.filter(function(r){ return r.ok; }).length, back = R.results.filter(function(r){ return r.outcome === 'tomorrow'; }).length;
+    $('rvBar').style.width = '100%'; $('rvCount').textContent = 'Done'; $('rvStop').hidden = true;
+    $('rvBody').innerHTML = '<div class="empty" style="padding:24px 0 32px"><div class="empty-ico" style="background:var(--accent-tint);color:var(--accent-ink)"><i data-lucide="party-popper" class="icon"></i></div><h2 style="margin-bottom:8px">Review done</h2><p>' + right + ' of ' + R.results.length + ' right first time. ' + (back ? 'Dom will bring back ' + back + ' tomorrow.' : 'See you tomorrow.') + '</p></div>' +
+      '<div class="grid g3"><div class="stat"><b>' + right + '</b><span>right first time</span></div><div class="stat"><b>' + back + '</b><span>back tomorrow</span></div><div class="stat"><b>4</b><span>days in a row</span></div></div>' +
+      '<div class="list" style="margin-top:24px">' + R.results.map(function(r){ var L = LANG[r.p.lang]; return '<div class="row"><div class="row-ico" style="background:' + (r.ok ? 'var(--success-tint);color:var(--success)' : 'var(--warning-tint);color:var(--warning)') + '"><i data-lucide="' + (r.ok ? 'check' : 'rotate-ccw') + '" class="icon"></i></div><div class="row-main"><div class="row-title" style="white-space:normal" lang="' + L.voice + '">' + esc(r.p.good) + '</div><div class="row-sub">' + (r.outcome === 'learned' ? 'Learned' : 'Next review ' + r.outcome) + '</div></div></div>'; }).join('') + '</div>' +
+      '<div class="hstack gap2" style="margin-top:24px;flex-wrap:wrap"><button class="btn btn-primary" data-view="setup"><i data-lucide="mic" class="icon"></i>Start a conversation</button><button class="btn btn-secondary" data-view="book">My phrases</button></div>';
+    icons();
+  }
+  $('vReview').addEventListener('click', function(e){
+    if (e.target.closest('#rvMic')) { if (R.listening) rvCheck(); else rvListen(); return; }
+    if (e.target.closest('#rvPeek')) { var p = R.list[R.i], L = LANG[p.lang]; R.peek = true; var a = $('rvAnswer'); a.className = 'rv-answer'; a.innerHTML = '<p class="rv-task">Answer</p><div class="tl" lang="' + L.voice + '">' + esc(p.good) + '</div>' + (p.rom ? '<div class="ai-rom">' + esc(p.rom) + '</div>' : ''); a.hidden = false; speak(p.good, 1, L.voice); toast('Now say it yourself. It will come back tomorrow.'); return; }
+    if (e.target.closest('#rvSkip')) { R.results.push({ p: R.list[R.i], ok: false, outcome: 'tomorrow' }); rvNext(); return; }
+    if (e.target.closest('#rvRetry')) { $('rvResult').innerHTML = ''; $('rvControls').hidden = false; $('rvLive').innerHTML = '<span class="faint">Try once more</span>'; var m = $('rvMic'); m.classList.remove('on'); m.innerHTML = '<i data-lucide="mic" class="icon"></i>'; icons(); return; }
+    if (e.target.closest('#rvMove')) { R.results.push({ p: R.list[R.i], ok: false, outcome: 'tomorrow' }); rvNext(); return; }
+    if (e.target.closest('#rvNext')) rvNext();
+  });
+  $('rcStart').onclick = startReview;
+  $('bookStart').onclick = startReview;
 
   function setMode(m){ $('voiceRow').hidden = m !== 'voice'; $('typeRow').hidden = m === 'voice'; if (m !== 'voice') $('typeIn').focus(); }
   $('toType').onclick = function(){ setMode('type'); };
@@ -711,7 +1020,15 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   /* ── prototype screens ── */
   function go(k){
     clearTimers(); S.noVoice = false;
-    if (k === 'setup') return view('setup');
+    if (/^(setup|book|review)/.test(k)) { PHRASES = JSON.parse(JSON.stringify(SAMPLE_PHRASES)); S.reviewDone = false; }
+    if (k === 'setup') { renderCta(); return view('setup'); }
+    if (k === 'setup-first') { PHRASES = []; renderCta(); return view('setup'); }
+    if (k === 'setup-done') { PHRASES.forEach(function(p){ if (p.state === 'due') { p.state = 'later'; p.next = p.id === 2 ? 'tomorrow' : 'in 3 days'; } }); S.reviewDone = true; renderCta(); return view('setup'); }
+    if (k === 'book') return openBook('due');
+    if (k === 'book-empty') { PHRASES = []; renderCta(); return openBook(); }
+    if (k === 'review') return startReview();
+    if (k === 'review-done') { startReview(); R.list.forEach(function(p, n){ R.results.push({ p: p, ok: n !== 1, outcome: n === 1 ? 'tomorrow' : n === 3 ? 'learned' : 'in 3 days' }); }); R.i = R.list.length; renderReviewDone(); return; }
+    if (k === 'talk-help') { S.explain = 'km'; $('explainIn').value = 'km'; startTalk('en'); S.helpTab = 'ask'; later(function(){ renderHelp(); }, 950); return; }
     if (k === 'talk-en') return startTalk('en');
     if (k === 'talk-ko') return startTalk('ko');
     if (k === 'talk-mid') return startTalk('en', 2);
@@ -726,7 +1043,8 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   protoBtn.onclick = function(e){ e.stopPropagation(); protoMenu.hidden = !protoMenu.hidden; protoBtn.setAttribute('aria-expanded', String(!protoMenu.hidden)); };
   document.addEventListener('click', function(e){
     var g = e.target.closest('[data-go]'); if (g) { closeMenu(); go(g.getAttribute('data-go')); return; }
-    var s = e.target.closest('[data-say]'); if (s) { var was = S.voice; S.voice = true; speak(s.getAttribute('data-say'), parseFloat(s.getAttribute('data-rate')) || 1); S.voice = was; }
+    var s = e.target.closest('[data-say]'); if (s) { var was = S.voice; S.voice = true; speak(s.getAttribute('data-say'), parseFloat(s.getAttribute('data-rate')) || 1, s.getAttribute('data-voice')); S.voice = was; }
+    var v = e.target.closest('[data-view]'); if (v) { clearTimers(); var to = v.getAttribute('data-view'); if (to === 'book') openBook(); else { renderCta(); view(to); } }
     if (e.target.closest('[data-retry]')) toast('Say it again. Dom will check just this sentence.');
     var t = e.target.closest('[data-toast]'); if (t) toast(t.getAttribute('data-toast'));
     if (e.target.closest('[data-close]') || e.target.classList.contains('backdrop')) document.querySelectorAll('.backdrop').forEach(function(m){ m.hidden = true; });
@@ -735,6 +1053,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeMenu(); document.querySelectorAll('.backdrop').forEach(function(m){ m.hidden = true; }); } });
 
   var st = 'light'; try { st = localStorage.getItem('domai-theme') || 'light'; } catch(e){} setTheme(st);
+  renderCta();
   view('setup');
 })();
 </script>

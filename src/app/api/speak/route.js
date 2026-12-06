@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { tutorTurn } from '../../../service/speakTutor';
+import { tutorTurn, howToSay } from '../../../service/speakTutor';
 import { SPEAK_LEVELS, SPEAK_TOPICS, SPEAK_TURNS, EXPLAIN_LANGUAGES, speakLanguage } from '../../../data/speak';
 import { createWindowLimiter, clientKey } from '../../../utils/windowLimiter';
 
@@ -20,6 +20,24 @@ export async function POST(req) {
   const level = SPEAK_LEVELS.includes(body?.level) ? body.level : 'Intermediate';
   const topic = SPEAK_TOPICS.some((t) => t.label === body?.topic) ? body.topic : 'Free talk';
   const explain = EXPLAIN_LANGUAGES.find((e) => e.id === body?.explain) || EXPLAIN_LANGUAGES[0];
+
+  // "Say it in Khmer": { mode:'ask', text, asked } → { text, romanization }
+  if (body?.mode === 'ask') {
+    const text = typeof body.text === 'string' ? body.text.trim() : '';
+    const asked = typeof body.asked === 'string' ? body.asked.trim().slice(0, MAX_CHARS) : '';
+    if (!lang || !text || text.length > MAX_CHARS) return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
+    const gate = limit(clientKey(req));
+    if (!gate.allowed) return NextResponse.json({ error: 'rate', retryAfter: gate.retryAfter }, { status: 429 });
+    try {
+      const out = await howToSay({ language: lang.name, level, topic, explainIn: explain.name, romanize: Boolean(lang.romanize), asked, text },
+        AbortSignal.any([req.signal, AbortSignal.timeout(30000)]));
+      return NextResponse.json(out);
+    } catch (error) {
+      console.error('Speak ask error:', error.message);
+      return NextResponse.json({ error: 'Dom couldn\'t reply.' }, { status: error?.status === 429 || error?.status === 503 ? 503 : 502 });
+    }
+  }
+
   const history = Array.isArray(body?.history) ? body.history : null;
 
   const valid = lang && history && history.length <= SPEAK_TURNS * 2

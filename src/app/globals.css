@@ -740,3 +740,55 @@ svg.icon{display:inline;vertical-align:baseline}
 @media(max-width:1060px){.topbar .nav a .icon{display:none}}
 @media(max-width:1000px){.topbar .get-app{display:none}}
 @media(max-width:900px){.topbar-in{display:flex;gap:var(--s4)}.topbar .nav{margin:0 auto}.topbar .nav-new{display:none}.topbar .nav a{padding:0 var(--s3)}}
+
+/* ── NEW in speak v2: review call-to-action on setup ── */
+.review-cta{display:flex;align-items:center;gap:var(--s4);padding:var(--s4) var(--s5);border:1px solid var(--border-strong);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--sh-1);margin-bottom:var(--s8)}
+.review-cta .rc-ico{width:44px;height:44px;border-radius:var(--r-md);display:grid;place-items:center;background:var(--accent-tint);color:var(--accent-ink);flex:none}
+.review-cta.done .rc-ico{background:var(--success-tint);color:var(--success)}
+.review-cta b{display:block;font-size:var(--fs-md);font-weight:600}
+.review-cta small{display:block;color:var(--text-2);font-size:var(--fs-sm);margin-top:2px}
+.review-cta .rc-acts{margin-left:auto;display:flex;gap:var(--s2);flex:none}
+@media(max-width:560px){.review-cta{flex-wrap:wrap}.review-cta .rc-acts{margin-left:0;width:100%}.review-cta .rc-acts .btn{flex:1}}
+.streak{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:var(--fs-xs);font-weight:600;color:var(--warning)}
+.streak .icon{width:14px;height:14px}
+
+/* ── NEW in speak v2: My phrases ── */
+.phrase{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s4) var(--s5);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s1) var(--s4);animation:pop .25s var(--ease)}
+.phrase .p-good{font-size:var(--fs-lg);font-weight:500;line-height:1.4}
+.phrase .p-rom{font-size:var(--fs-sm);color:var(--text-3)}
+.phrase .p-bad{font-size:var(--fs-sm);color:var(--text-3);text-decoration:line-through}
+.phrase .p-why{grid-column:1/-1;font-size:var(--fs-sm);color:var(--text-2);margin-top:var(--s1)}
+.phrase .p-meta{grid-column:1/-1;display:flex;gap:var(--s2) var(--s3);align-items:center;flex-wrap:wrap;margin-top:var(--s2);font-size:var(--fs-xs);color:var(--text-3)}
+.phrase .p-acts{display:flex;gap:2px;align-items:flex-start;grid-row:1/span 2;grid-column:2}
+.p-due{color:var(--warning);font-weight:600}
+.p-learned{color:var(--success);font-weight:600}
+.dots{display:inline-flex;gap:3px;align-items:center}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--border-strong)}
+.dots i.on{background:var(--success)}
+
+/* ── NEW in speak v2: daily review ── */
+.rv-bar{height:6px;border-radius:var(--r-pill);background:var(--surface-2);overflow:hidden;margin:var(--s5) 0 var(--s6)}
+.rv-bar i{display:block;height:100%;background:var(--primary);border-radius:inherit;transition:width .35s var(--ease)}
+.rv-card{border:1px solid var(--border-strong);border-radius:var(--r-xl);background:var(--surface);padding:var(--s8) var(--s6);text-align:center;box-shadow:var(--sh-2)}
+.rv-ctx{display:flex;gap:var(--s2);justify-content:center;align-items:center;flex-wrap:wrap;font-size:var(--fs-sm);color:var(--text-3)}
+.rv-asked{font-size:var(--fs-md);color:var(--text-2);margin:var(--s3) 0 var(--s6)}
+.rv-task{font-size:var(--fs-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin-bottom:var(--s2)}
+.rv-old{font-size:var(--fs-xl);line-height:1.4;color:var(--text-2);text-decoration:line-through;text-decoration-color:var(--danger);text-decoration-thickness:1.5px}
+.rv-answer{margin-top:var(--s5);padding-top:var(--s5);border-top:1px dashed var(--border-strong)}
+.rv-answer .tl{font-size:var(--fs-xl);font-weight:600;line-height:1.4}
+.rv-result{margin-top:var(--s5);text-align:left}
+.rv-next{display:flex;justify-content:center;gap:var(--s2);margin-top:var(--s5);flex-wrap:wrap}
+
+/* ── NEW in speak v2: help panel (ideas + say it in Khmer) ── */
+.help-panel{border:1px solid var(--border-strong);border-radius:var(--r-lg);background:var(--surface);padding:var(--s4);margin-bottom:var(--s4);box-shadow:var(--sh-2);animation:pop .2s var(--ease)}
+.help-head{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s3)}
+.help-head .eyebrow{flex:1}
+.help-panel .hints{margin-bottom:0}
+.help-q{font-size:var(--fs-sm);font-weight:500;color:var(--text);margin-bottom:var(--s1)}
+.help-sub{font-size:var(--fs-sm);color:var(--text-2);margin-bottom:var(--s3)}
+.ask-row{display:flex;gap:var(--s2);align-items:center}
+.ask-row .input{flex:1;min-width:0;border-radius:var(--r-pill);padding:0 var(--s4)}
+.ask-out{margin-top:var(--s3);padding:var(--s4);border-radius:var(--r-md);background:var(--surface-2)}
+.ask-out .tl{font-size:var(--fs-xl);font-weight:600;line-height:1.4;margin-top:var(--s1)}
+.ask-out .fix-acts{margin-top:var(--s2)}
+.assist-tag{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:var(--r-pill);background:var(--accent-tint);color:var(--accent-ink);font-size:11px;font-weight:600}

@@ -4,11 +4,18 @@ import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import {
   Mic, MicOff, Square, Keyboard, Lightbulb, ArrowLeft, ArrowUp, Volume2, Snail, Sparkles, CheckCircle2,
   Copy, PartyPopper, WifiOff, Info, RotateCcw, Coffee, MessageCircle, UserRound, Briefcase, Plane, ShoppingBag, Stethoscope,
+  NotebookPen, Flame, Play, Languages,
 } from 'lucide-react';
 import Modal from '../site/Modal';
 import { useToast } from '../site/Toast';
 import { SPEAK_LANGUAGES, SPEAK_LEVELS, SPEAK_TOPICS, EXPLAIN_LANGUAGES, SPEAK_TURNS, speakLanguage } from '../../data/speak';
 import { sentenceDiff } from '../../utils/sentenceDiff';
+import { checkSpoken } from '../../utils/speechMatch';
+import { loadPhrases, duePhrases, phraseState, nextLabel, addPhrase, loadStreak, markPractised, practisedToday } from '../../utils/phrases';
+import { getRecognition, startListening, stopSaying } from './speech';
+import HelpPanel from './HelpPanel';
+import PhraseBook from './PhraseBook';
+import DailyReview from './DailyReview';
 
 const TOPIC_ICONS = { Coffee, MessageCircle, UserRound, Briefcase, Plane, ShoppingBag, Stethoscope };
 const HISTORY_KEY = 'speak-history';
@@ -23,24 +30,33 @@ function Typing({ label }) {
   return <div className="typing" aria-label={label}><i /><i /><i /></div>;
 }
 
-const norm = (s) => s.toLowerCase().replace(/[\p{P}\p{S}\s]/gu, '');
-
-function getRecognition() {
-  if (typeof window === 'undefined') return null;
-  return window.SpeechRecognition || window.webkitSpeechRecognition || null;
-}
-
 function mmss(ms) {
   const s = Math.max(0, Math.round(ms / 1000));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
-/** "Speak with Dom": setup → spoken conversation with instant corrections → summary. */
+/** Setup card: phrases due today, or when the next review is. Null when nothing is saved. */
+function reviewInfo() {
+  const list = loadPhrases();
+  if (!list.length) return null;
+  const due = duePhrases(list).length;
+  const waiting = list.filter((p) => phraseState(p) === 'later').sort((a, b) => (a.due < b.due ? -1 : 1));
+  const nextCount = waiting.filter((p) => p.due === waiting[0]?.due).length;
+  let sub = 'All your phrases are learned. Have a conversation to find new ones.';
+  if (due) sub = 'A 2-minute speaking review of the mistakes from your last talks.';
+  else if (waiting.length) sub = `Dom will bring back ${nextCount} ${nextCount === 1 ? 'phrase' : 'phrases'} ${nextLabel(waiting[0])}. Have a conversation in the meantime.`;
+  let title = practisedToday() ? 'Review done for today' : 'Nothing to review today';
+  if (due) title = `${due} ${due === 1 ? 'phrase' : 'phrases'} to review today`;
+  return { due, streak: loadStreak(), title, sub };
+}
+
+/** "Speak with Dom": setup → spoken conversation with instant corrections → summary, plus My phrases and the daily review. */
 export default function SpeakTutor() {
   const toast = useToast();
 
   // setup
-  const [view, setView] = useState('setup'); // setup | talk | summary
+  const [view, setView] = useState('setup'); // setup | talk | summary | book | review
+  const [review, setReview] = useState(null); // the setup card, see reviewInfo()
   const [langId, setLangId] = useState('en');
   const [level, setLevel] = useState('Intermediate');
   const [topic, setTopic] = useState(SPEAK_TOPICS[0].label);
@@ -53,7 +69,7 @@ export default function SpeakTutor() {
   const [items, setItems] = useState([]); // {role:'tutor', text, rom, tr} | {role:'learner', text, typed, correction}
   const [thinking, setThinking] = useState(false); // Dom is writing its next line
   const [hints, setHints] = useState([]);
-  const [hintsOpen, setHintsOpen] = useState(false);
+  const [hintsOpen, setHintsOpen] = useState(false); // the help panel (ideas + say it in Khmer)
   const [error, setError] = useState(false);
   const [done, setDone] = useState(false);
   const [mic, setMic] = useState('idle'); // idle | listening | wait | blocked
@@ -67,8 +83,8 @@ export default function SpeakTutor() {
   const itemsRef = useRef(items);
   itemsRef.current = items;
   const recRef = useRef(null);
-  const transcriptRef = useRef('');
   const retryRef = useRef(null); // corrected sentence when "Say it again" is listening
+  const assistRef = useRef(false); // the learner is saying a sentence from "Say it in Khmer"
   const ctrlRef = useRef(null);
   const timerRef = useRef(null);
   const startedAt = useRef(0);
@@ -93,10 +109,13 @@ export default function SpeakTutor() {
     clearTimeout(timerRef.current);
     try { recRef.current?.abort(); } catch (e) { /* not started */ }
     recRef.current = null;
-    try { window.speechSynthesis?.cancel(); } catch (e) { /* none */ }
+    stopSaying();
   }, []);
   useEffect(() => stopAll, [stopAll]);
-  useEffect(() => { window.scrollTo({ top: 0 }); }, [view]);
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+    if (view === 'setup') setReview(reviewInfo());
+  }, [view]);
 
   /* ── talking to the API ── */
   const request = useCallback(async (history) => {
@@ -117,7 +136,18 @@ export default function SpeakTutor() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.reply) throw new Error(res.status === 429 ? 'rate' : 'reply');
 
-      // 1) the correction appears on the learner's line…
+      // 1) the correction appears on the learner's line (and a real fix is saved to My phrases)…
+      if (data.correction && !data.correction.ok && data.correction.corrected) {
+        const list = itemsRef.current;
+        const said = list[list.length - 1];
+        const asked = [...list].reverse().find((it) => it.role === 'tutor');
+        if (said?.role === 'learner') {
+          addPhrase({
+            lang: langId, voice: lang.voice, topic, asked: asked?.text || '',
+            bad: said.text, good: data.correction.corrected, why: data.correction.explanation || '', explain,
+          });
+        }
+      }
       if (data.correction) {
         setItems((list) => list.map((it, i) => (i === list.length - 1 && it.role === 'learner' ? { ...it, correction: data.correction } : it)));
         scrollDown();
@@ -138,14 +168,15 @@ export default function SpeakTutor() {
       setError(e.message === 'rate' ? 'rate' : true);
       scrollDown();
     }
-  }, [langId, level, topic, explain, speak]);
+  }, [langId, lang.voice, level, topic, explain, speak]);
 
   const historyOf = (list) => list.map((it) => ({ role: it.role, text: it.text }));
 
   function submit(text, wasTyped) {
     const t = text.trim();
     if (!t || thinking || done) return;
-    const next = [...itemsRef.current, { role: 'learner', text: t, typed: wasTyped, correction: undefined }];
+    const next = [...itemsRef.current, { role: 'learner', text: t, typed: wasTyped, assisted: assistRef.current, correction: undefined }];
+    assistRef.current = false;
     setItems(next);
     setLive('');
     scrollDown();
@@ -198,56 +229,56 @@ export default function SpeakTutor() {
       const prev = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
       localStorage.setItem(HISTORY_KEY, JSON.stringify([s, ...prev].slice(0, 20)));
     } catch (e) { /* storage full or blocked */ }
+    if (learner.length) markPractised();
     setSummary(s);
     setView('summary');
   }
 
   /* ── microphone ── */
   function listen(retryTarget) {
-    const SR = getRecognition();
-    if (!SR) { toast('Voice input isn\'t available in this browser'); return; }
-    try { window.speechSynthesis?.cancel(); } catch (e) { /* none */ }
-    const rec = new SR();
-    rec.lang = lang.voice;
-    rec.interimResults = true;
-    rec.continuous = true;
-    transcriptRef.current = '';
+    if (!getRecognition()) { toast('Voice input isn\'t available in this browser'); return; }
     retryRef.current = retryTarget || null;
-    rec.onresult = (e) => {
-      let t = '';
-      for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
-      transcriptRef.current = t;
-      setLive(t);
-    };
-    rec.onerror = (e) => {
-      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+    const rec = startListening({
+      lang: lang.voice,
+      onLive: setLive,
+      onError: (err) => {
+        if (err === 'not-allowed' || err === 'service-not-allowed') {
+          recRef.current = null;
+          setMic('blocked');
+        } else if (err === 'no-speech') {
+          toast('Dom didn\'t hear anything. Try again a little louder.', MicOff);
+        }
+      },
+      onEnd: (candidates, r) => {
+        if (recRef.current !== r) return; // aborted or blocked
         recRef.current = null;
-        setMic('blocked');
-      } else if (e.error === 'no-speech') {
-        toast('Dom didn\'t hear anything. Try again a little louder.', MicOff);
-      }
-    };
-    rec.onend = () => {
-      if (recRef.current !== rec) return; // aborted or blocked
-      recRef.current = null;
-      setMic((m) => (m === 'listening' ? 'idle' : m));
-      const said = transcriptRef.current.trim();
-      const target = retryRef.current;
-      retryRef.current = null;
-      if (!said) { setLive(''); return; }
-      if (target) {
-        setLive('');
-        if (norm(said) === norm(target)) toast('Perfect, that matches.');
-        else toast(`Close. Try once more: ${target}`, Sparkles);
-        return;
-      }
-      submit(said, false);
-    };
+        setMic((m) => (m === 'listening' ? 'idle' : m));
+        const target = retryRef.current;
+        retryRef.current = null;
+        if (!candidates.length) { setLive(''); assistRef.current = false; return; }
+        if (target) {
+          setLive('');
+          // The recogniser's guess closest to the target counts, and "I'd"/"I would" or "12"/"twelve" are the same.
+          if (checkSpoken(candidates, target, langId, { chars: Boolean(lang.chars) }).ok) toast('Perfect, that matches.');
+          else toast(`Close. Try once more: ${target}`, Sparkles);
+          return;
+        }
+        submit(candidates[0], false);
+      },
+    });
+    if (!rec) { setMic('idle'); return; }
     recRef.current = rec;
     setLive('');
     setHintsOpen(false);
     setMic('listening');
-    try { rec.start(); } catch (e) { recRef.current = null; setMic('idle'); }
+  }
+
+  /** "Now you say it" from the help panel: the next thing the learner says is tagged "with Khmer help". */
+  function sayWithHelp() {
+    if (noVoice) { setHintsOpen(false); setMode('type'); toast('Type it below. Dom still checks it.'); assistRef.current = true; return; }
+    assistRef.current = true;
+    listen();
+    toast('Say it out loud. Tap the mic again when you\'re done.');
   }
 
   function onMic() {
@@ -268,6 +299,7 @@ export default function SpeakTutor() {
 
   /* ── render helpers ── */
   const learnerCount = items.filter((it) => it.role === 'learner').length;
+  const explainName = EXPLAIN_LANGUAGES.find((e) => e.id === explain)?.name || 'English';
   const listening = mic === 'listening';
   const dockHint = listening ? 'Listening… tap again when you\'re done'
     : mic === 'wait' ? 'Dom is talking…'
@@ -311,6 +343,13 @@ export default function SpeakTutor() {
   }
 
   /* ── views ── */
+  if (view === 'book') {
+    return <PhraseBook onBack={() => setView('setup')} onReview={() => setView('review')} onTalk={() => setView('setup')} />;
+  }
+  if (view === 'review') {
+    return <DailyReview onExit={() => setView('setup')} onBook={() => setView('book')} />;
+  }
+
   if (view === 'setup') {
     return (
       <div className="container" style={{ maxWidth: 760 }}>
@@ -320,6 +359,20 @@ export default function SpeakTutor() {
             <h1 className="display" style={{ marginTop: 16 }}>Speak it. <em>Dom fixes it.</em></h1>
             <p className="lead">Have a real conversation out loud, one turn at a time. After each thing you say, Dom shows a better way to say it and explains why.</p>
           </div>
+
+          {review && (
+            <div className={`review-cta${review.due ? '' : ' done'}`}>
+              <span className="rc-ico">{review.due ? <NotebookPen className="icon" /> : <CheckCircle2 className="icon" />}</span>
+              <div style={{ minWidth: 0 }}>
+                <b>{review.title}</b><small>{review.sub}</small>
+                {review.streak > 0 && <span className="streak"><Flame className="icon" />{review.streak} {review.streak === 1 ? 'day' : 'days'} in a row</span>}
+              </div>
+              <div className="rc-acts">
+                <button className="btn btn-secondary btn-sm" type="button" onClick={() => setView('book')}>My phrases</button>
+                {review.due > 0 && <button className="btn btn-primary btn-sm" type="button" onClick={() => setView('review')}><Play className="icon" />Start review</button>}
+              </div>
+            </div>
+          )}
 
           <div className="stack gap6">
             <div>
@@ -399,7 +452,11 @@ export default function SpeakTutor() {
               </div>
             </>
           )}
-          <div className="note note-info" style={{ marginTop: 16 }}><Info className="icon" /><div><b>Saved on this device</b>Your summaries stay in this browser. Clearing browser data removes them.</div></div>
+          {summary.fixes.length > 0 ? (
+            <div className="note note-success" style={{ marginTop: 16 }}><NotebookPen className="icon" /><div><b>Added to My phrases</b>Dom will bring these back tomorrow for a quick speaking review.<div style={{ marginTop: 10 }}><button className="btn btn-secondary btn-sm" type="button" onClick={() => setView('book')}>Open My phrases</button></div></div></div>
+          ) : (
+            <div className="note note-info" style={{ marginTop: 16 }}><Info className="icon" /><div><b>Saved on this device</b>Your summaries stay in this browser. Clearing browser data removes them.</div></div>
+          )}
           <div className="hstack gap2" style={{ marginTop: 24 }}>
             <button className="btn btn-primary" type="button" onClick={start}><RotateCcw className="icon" />Practise this again</button>
             <button className="btn btn-secondary" type="button" onClick={() => setView('setup')}>Choose another topic</button>
@@ -436,7 +493,10 @@ export default function SpeakTutor() {
           ) : (
             // eslint-disable-next-line react/no-array-index-key
             <div className="user-turn" key={i}>
-              <div className="heard">{it.typed ? <><Keyboard className="icon" style={{ width: 13, height: 13 }} />You typed</> : <><Mic className="icon" style={{ width: 13, height: 13 }} />Dom heard</>}</div>
+              <div className="heard">
+                {it.typed ? <><Keyboard className="icon" style={{ width: 13, height: 13 }} />You typed</> : <><Mic className="icon" style={{ width: 13, height: 13 }} />Dom heard</>}
+                {it.assisted && <> <span className="assist-tag"><Languages className="icon" style={{ width: 12, height: 12 }} />with {explainName} help</span></>}
+              </div>
               <div className="msg-user" lang={lang.voice}>{it.text}</div>
               {it.correction ? <Fix it={it} /> : (i === items.length - 1 && !error && <div className="checking"><span className="typing"><i /><i /><i /></span>Checking your sentence…</div>)}
             </div>
@@ -453,11 +513,19 @@ export default function SpeakTutor() {
 
         {!done && (
           <div className="dock">
-            {hintsOpen && hints.length > 0 && (
-              <div className="hints">
-                <p className="eyebrow">You could say</p>
-                {hints.map((h) => <button key={h} type="button" className="chip" onClick={() => speak(h, 1, true)}><Volume2 className="icon" />{h}</button>)}
-              </div>
+            {hintsOpen && !thinking && (
+              <HelpPanel
+                key={learnerCount}
+                hints={hints}
+                lang={lang}
+                explain={explain}
+                explainName={explainName}
+                asked={[...items].reverse().find((it) => it.role === 'tutor')?.text || ''}
+                level={level}
+                topic={topic}
+                onClose={() => setHintsOpen(false)}
+                onSayNow={sayWithHelp}
+              />
             )}
             {mode === 'voice' ? (
               <>
