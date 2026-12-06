@@ -15,10 +15,11 @@ const SCHEMA = {
       type: 'object',
       properties: {
         ok: { type: 'boolean' },
+        heard: { type: 'boolean' },
         corrected: { type: 'string' },
         explanation: { type: 'string' },
       },
-      required: ['ok', 'corrected', 'explanation'],
+      required: ['ok', 'heard', 'corrected', 'explanation'],
     },
     reply: {
       type: 'object',
@@ -53,7 +54,10 @@ function systemPrompt({ language, level, topic, explainIn, romanize, closing, fi
       : [
         'Rules for correction (about the learner\'s LAST message only):',
         '- The learner\'s words come from speech recognition, so ignore missing punctuation, capital letters and spelling of numbers.',
-        `- ok=true if it is correct and natural ${language} for this situation. Then corrected="" and explanation="".`,
+        '- Speech recognition can mishear. The last message may list other things it might have heard; if one of them makes more sense, assume the learner said that one.',
+        `- ok=true if it is correct and natural ${language} for this situation. Then heard=false, corrected="" and explanation="".`,
+        `- heard=true (and ok=false) only when the problem is a mishearing, not grammar: words that make no sense here but sound like words that would (e.g. "Isla tape" for "iced latte"). Then corrected = the sentence you think they said, and explanation = one short, friendly sentence in ${explainIn}: what Dom heard, what you think they meant, and to say those words a little more clearly. Do not call it a mistake. In reply.text, carry on as if they said it.`,
+        '- Otherwise heard=false.',
         `- Otherwise ok=false, corrected = the full corrected sentence in ${language}, keeping the learner's meaning and changing as little as possible (also fix register, e.g. polite forms with staff),`,
         `  and explanation = one or two short, friendly sentences in ${explainIn} that explain the main fixes, quoting the ${language} words.`,
       ].join('\n'),
@@ -107,7 +111,7 @@ export async function tutorTurn({ language, level, topic, explainIn, romanize, h
     ? [{ role: 'user', parts: [{ text: '(The learner is ready. Start the conversation.)' }] }]
     : history.map((m) => (m.role === 'tutor'
       ? { role: 'model', parts: [{ text: m.text }] }
-      : { role: 'user', parts: [{ text: `"""${m.text}"""` }] }));
+      : { role: 'user', parts: [{ text: `"""${m.text}"""${m.alts?.length ? `\n(Speech recognition may also have heard: ${m.alts.map((a) => `"""${a}"""`).join(' or ')})` : ''}` }] }));
   // Gemini needs the conversation to start with a user turn.
   if (contents[0].role === 'model') contents.unshift({ role: 'user', parts: [{ text: '(The learner is ready. Start the conversation.)' }] });
 
@@ -121,6 +125,7 @@ export async function tutorTurn({ language, level, topic, explainIn, romanize, h
   return {
     correction: first ? null : {
       ok: Boolean(c.ok) || !String(c.corrected || '').trim(),
+      heard: !c.ok && Boolean(c.heard) && Boolean(String(c.corrected || '').trim()),
       corrected: String(c.corrected || '').trim(),
       explanation: String(c.explanation || '').trim(),
     },

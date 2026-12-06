@@ -4,7 +4,7 @@ import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import {
   Mic, MicOff, Square, Keyboard, Lightbulb, ArrowLeft, ArrowUp, Volume2, Snail, Sparkles, CheckCircle2,
   Copy, PartyPopper, WifiOff, Info, RotateCcw, Coffee, MessageCircle, UserRound, Briefcase, Plane, ShoppingBag, Stethoscope,
-  NotebookPen, Flame, Play, Languages,
+  NotebookPen, Flame, Play, Languages, Ear,
 } from 'lucide-react';
 import Modal from '../site/Modal';
 import { useToast } from '../site/Toast';
@@ -137,7 +137,8 @@ export default function SpeakTutor() {
       if (!res.ok || !data.reply) throw new Error(res.status === 429 ? 'rate' : 'reply');
 
       // 1) the correction appears on the learner's line (and a real fix is saved to My phrases)…
-      if (data.correction && !data.correction.ok && data.correction.corrected) {
+      // A mishearing ("Isla tape" for "iced latte") is not the learner's mistake, so it isn't saved.
+      if (data.correction && !data.correction.ok && !data.correction.heard && data.correction.corrected) {
         const list = itemsRef.current;
         const said = list[list.length - 1];
         const asked = [...list].reverse().find((it) => it.role === 'tutor');
@@ -170,12 +171,14 @@ export default function SpeakTutor() {
     }
   }, [langId, lang.voice, level, topic, explain, speak]);
 
-  const historyOf = (list) => list.map((it) => ({ role: it.role, text: it.text }));
+  // The recogniser's other guesses go with the learner's latest line only.
+  const historyOf = (list) => list.map((it, i) => (i === list.length - 1 && it.alts?.length
+    ? { role: it.role, text: it.text, alts: it.alts } : { role: it.role, text: it.text }));
 
-  function submit(text, wasTyped) {
+  function submit(text, wasTyped, alts) {
     const t = text.trim();
     if (!t || thinking || done) return;
-    const next = [...itemsRef.current, { role: 'learner', text: t, typed: wasTyped, assisted: assistRef.current, correction: undefined }];
+    const next = [...itemsRef.current, { role: 'learner', text: t, typed: wasTyped, alts: alts?.length ? alts : undefined, assisted: assistRef.current, correction: undefined }];
     assistRef.current = false;
     setItems(next);
     setLive('');
@@ -212,7 +215,7 @@ export default function SpeakTutor() {
   function showSummary() {
     stopAll();
     const learner = itemsRef.current.filter((it) => it.role === 'learner');
-    const fixes = learner.filter((it) => it.correction && !it.correction.ok);
+    const fixes = learner.filter((it) => it.correction && !it.correction.ok && !it.correction.heard);
     const s = {
       date: new Date().toISOString(),
       language: lang.name,
@@ -263,7 +266,7 @@ export default function SpeakTutor() {
           else toast(`Close. Try once more: ${target}`, Sparkles);
           return;
         }
-        submit(candidates[0], false);
+        submit(candidates[0], false, candidates.slice(1, 3));
       },
     });
     if (!rec) { setMic('idle'); return; }
@@ -328,6 +331,18 @@ export default function SpeakTutor() {
       return (
         <div className="fix ok"><div className="fix-head"><CheckCircle2 className="icon" />Perfect. That sounds natural.</div>
           <div className="fix-acts"><button className="btn btn-ghost btn-sm" type="button" onClick={() => speak(it.text, 1, true)}><Volume2 className="icon" />Hear it</button></div></div>
+      );
+    }
+    if (c.heard) {
+      // Speech recognition misheard (e.g. "Isla tape" for "iced latte"): not a mistake, not saved to My phrases.
+      return (
+        <div className="fix"><div className="fix-head" style={{ color: 'var(--info)' }}><Ear className="icon" />Dom heard something different</div>
+          <div className="fix-line" lang={lang.voice}><span className="faint" style={{ fontSize: 'var(--fs-sm)' }}>Did you mean: </span>{c.corrected}</div>
+          {c.explanation && <p className={`fix-why${explain === 'km' ? ' km' : ''}`}>{c.explanation}</p>}
+          <div className="fix-acts">
+            <button className="btn btn-ghost btn-sm" type="button" onClick={() => speak(c.corrected, 1, true)}><Volume2 className="icon" />Hear it</button>
+            <button className="btn btn-ghost btn-sm" type="button" onClick={() => sayAgain(c.corrected)}><Mic className="icon" />Say it again</button>
+          </div></div>
       );
     }
     return (

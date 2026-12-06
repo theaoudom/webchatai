@@ -58,7 +58,12 @@ export async function POST(req) {
       topic,
       explainIn: explain.name,
       romanize: Boolean(lang.romanize),
-      history: history.map((m) => ({ role: m.role, text: m.text.trim() })),
+      // Other things speech recognition may have heard, for the learner's latest line only (up to 2).
+      history: history.map((m, i) => {
+        const alts = i === history.length - 1 && Array.isArray(m.alts)
+          ? m.alts.filter((a) => typeof a === 'string' && a.trim() && a.length <= MAX_CHARS).slice(0, 2).map((a) => a.trim()) : [];
+        return alts.length ? { role: m.role, text: m.text.trim(), alts } : { role: m.role, text: m.text.trim() };
+      }),
       closing,
     }, AbortSignal.any([req.signal, AbortSignal.timeout(30000)]));
     return NextResponse.json({ ...turn, done: closing });
