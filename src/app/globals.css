@@ -693,6 +693,9 @@ svg.icon{display:inline;vertical-align:baseline}
 .hero-speak{padding:var(--s12) 0 var(--s6);text-align:center}
 .hero-speak .lead{margin:var(--s4) auto 0}
 .km{font-family:var(--font-sans),"Noto Sans Khmer","Khmer UI","Leelawadee UI",sans-serif}
+/* NEW in speak: Khmer and Lao as languages to practise: their text is marked lang="km-KH" / "lo-LA" */
+:lang(km){font-family:var(--font-sans),"Noto Sans Khmer","Khmer UI","Leelawadee UI",sans-serif}
+:lang(lo){font-family:var(--font-sans),"Noto Sans Lao","Lao UI","Leelawadee UI",sans-serif}
 
 /* ── NEW in build: the hero .glow blur is wider than a phone screen; clip it sideways (clip keeps position:sticky working) ── */
 #view{overflow-x:clip}

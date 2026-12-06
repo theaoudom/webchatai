@@ -13,7 +13,7 @@ const HELP_VOICE = { km: 'km-KH', en: 'en-US' };
  */
 export default function HelpPanel({ hints, lang, explain, explainName, asked, level, topic, onClose, onSayNow }) {
   const toast = useToast();
-  const canAsk = !(lang.id === 'en' && explain === 'en');
+  const canAsk = lang.id !== explain; // no point when you'd "say it in" the language you're practising
   const [tab, setTab] = useState(canAsk && !hints.length ? 'ask' : 'ideas');
   const [text, setText] = useState('');
   const [state, setState] = useState('idle'); // idle | listening | loading | error

@@ -3,7 +3,11 @@
 // voice = BCP-47 tag for speech recognition and speech synthesis.
 // romanize: Dom also returns a romanization of its lines.
 // chars: the language is written without spaces, so corrections are diffed per character.
+// mainModel: the fast model writes this language badly, so its conversations use the main chat model.
+// Khmer and Lao voices are missing on many devices; the page says so and Dom then replies in text only.
 export const SPEAK_LANGUAGES = [
+  { id: 'km', name: 'Khmer', small: 'ខ្មែរ', glyph: 'ក', tint: 't-sky', voice: 'km-KH', romanize: true, chars: true, mainModel: true },
+  { id: 'lo', name: 'Lao', small: 'ລາວ', glyph: 'ລ', tint: 't-mint', voice: 'lo-LA', romanize: true, chars: true, mainModel: true },
   { id: 'en', name: 'English', small: 'US voice', glyph: 'En', tint: 't-violet', voice: 'en-US' },
   { id: 'ko', name: 'Korean', small: '한국어', glyph: '한', tint: 't-pink', voice: 'ko-KR', romanize: true },
   { id: 'ja', name: 'Japanese', small: '日本語', glyph: 'あ', tint: 't-sky', voice: 'ja-JP', romanize: true, chars: true },

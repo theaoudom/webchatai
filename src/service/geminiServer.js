@@ -70,8 +70,8 @@ async function callModel(url, key, contents, systemText, signal, generationConfi
 }
 
 /** Structured output: forces JSON matching `schema` (Gemini responseSchema) and parses it. */
-export async function generateJSON(contents, systemText, schema, signal, model) {
-  const raw = await generate(contents, systemText, signal, model, { responseMimeType: 'application/json', responseSchema: schema });
+export async function generateJSON(contents, systemText, schema, signal, model, extraConfig) {
+  const raw = await generate(contents, systemText, signal, model, { ...extraConfig, responseMimeType: 'application/json', responseSchema: schema });
   try {
     return JSON.parse(raw);
   } catch (e) {

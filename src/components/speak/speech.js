@@ -18,6 +18,23 @@ export function say(text, voice, rate = 1) {
   } catch (e) { /* no voices */ }
 }
 
+/**
+ * Whether this device has a voice for `voice` (e.g. km-KH). Calls back now and again when the
+ * browser finishes loading its voices (they load late). Returns a cleanup function.
+ */
+export function watchVoice(voice, cb) {
+  if (typeof window === 'undefined' || !window.speechSynthesis) { cb(false); return () => {}; }
+  const base = voice.toLowerCase().split('-')[0];
+  const check = () => {
+    const voices = window.speechSynthesis.getVoices();
+    if (!voices.length) return; // not loaded yet
+    cb(voices.some((v) => v.lang.toLowerCase().replace('_', '-').split('-')[0] === base));
+  };
+  check();
+  window.speechSynthesis.addEventListener?.('voiceschanged', check);
+  return () => window.speechSynthesis.removeEventListener?.('voiceschanged', check);
+}
+
 export function stopSaying() {
   try { window.speechSynthesis?.cancel(); } catch (e) { /* none */ }
 }

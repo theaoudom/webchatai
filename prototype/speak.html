@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- prototype: speak · status: v2 built 2026-12-06 · screens: setup (with review due / first visit / review done), conversation (speaking turns + instant corrections, help panel with ideas + "Say it in Khmer", typing mode), mic blocked, no voice support, summary, error, My phrases (filters, empty), daily review (card, almost, finished) -->
+<!-- prototype: speak · status: v2 built 2026-12-06, Khmer + Lao language cards added 2026-12-06 · screens: setup (8 languages, with review due / first visit / review done), conversation (speaking turns + instant corrections, help panel with ideas + "Say it in Khmer", typing mode), mic blocked, no voice support, summary, error, My phrases (filters, empty), daily review (card, almost, finished) -->
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
@@ -459,6 +459,8 @@ body{overflow-x:clip}
       <div>
         <p class="label" style="margin-bottom:10px">I want to practise</p>
         <div class="lang-grid" id="langs">
+          <button class="lang" data-lang="km" aria-pressed="false"><span class="lang-glyph t-sky">ក</span><span><b>Khmer</b><small lang="km">ខ្មែរ</small></span></button>
+          <button class="lang" data-lang="lo" aria-pressed="false"><span class="lang-glyph t-mint">ລ</span><span><b>Lao</b><small lang="lo">ລາວ</small></span></button>
           <button class="lang" data-lang="en" aria-pressed="true"><span class="lang-glyph t-violet">En</span><span><b>English</b><small>US voice</small></span></button>
           <button class="lang" data-lang="ko" aria-pressed="false"><span class="lang-glyph t-pink">한</span><span><b>Korean</b><small>한국어</small></span></button>
           <button class="lang" data-lang="ja" aria-pressed="false"><span class="lang-glyph t-sky">あ</span><span><b>Japanese</b><small>日本語</small></span></button>

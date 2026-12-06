@@ -10,7 +10,7 @@ import { posts } from '../data/posts';
 export const metadata = {
   alternates: { canonical: '/' },
   title: 'DomAI: free AI chat, AI slides maker and speaking practice',
-  description: 'Ask DomAI anything, turn any topic into an editable PowerPoint, or practise English and Korean out loud with instant corrections. Free, no account needed.',
+  description: 'Ask DomAI anything, turn any topic into an editable PowerPoint, or practise Khmer, English, Korean and more out loud with instant corrections. Free, no account needed.',
 };
 
 // Optional link to the Telegram bot, e.g. https://t.me/YourBot
@@ -69,7 +69,7 @@ export default function Home() {
             <p className="eyebrow">Speak with Dom · New</p>
             <h2>Practise speaking. Get fixed instantly.</h2>
             <p className="lead">Have a real conversation out loud, one turn at a time. After each sentence, Dom shows a better way to say it and explains why, in English or Khmer.</p>
-            <Ticks items={['English, Korean, Japanese, Chinese, French, Spanish', 'Real situations: café, job interview, airport and more', 'Dom speaks back, and you can slow it down']} />
+            <Ticks items={['Khmer, Lao, English, Korean, Japanese, Chinese, French, Spanish', 'Real situations: café, job interview, airport and more', 'Dom speaks back, and you can slow it down']} />
             <div className="cta-row"><Link className="btn btn-primary btn-lg" href="/speak"><Mic className="icon" />Start talking</Link></div>
           </Reveal>
           <Reveal className="mini reveal-d2">

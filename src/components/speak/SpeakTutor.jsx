@@ -12,7 +12,7 @@ import { SPEAK_LANGUAGES, SPEAK_LEVELS, SPEAK_TOPICS, EXPLAIN_LANGUAGES, SPEAK_T
 import { sentenceDiff } from '../../utils/sentenceDiff';
 import { checkSpoken } from '../../utils/speechMatch';
 import { loadPhrases, duePhrases, phraseState, nextLabel, addPhrase, loadStreak, markPractised, practisedToday } from '../../utils/phrases';
-import { getRecognition, startListening, stopSaying } from './speech';
+import { getRecognition, startListening, stopSaying, watchVoice } from './speech';
 import HelpPanel from './HelpPanel';
 import PhraseBook from './PhraseBook';
 import DailyReview from './DailyReview';
@@ -64,6 +64,10 @@ export default function SpeakTutor() {
   const [showTr, setShowTr] = useState(true);
   const [voiceOn, setVoiceOn] = useState(true);
   const lang = speakLanguage(langId);
+  const [hasVoice, setHasVoice] = useState(true); // the device can say this language out loud
+  useEffect(() => watchVoice(lang.voice, setHasVoice), [lang.voice]);
+  const hasVoiceRef = useRef(true);
+  hasVoiceRef.current = hasVoice;
 
   // conversation
   const [items, setItems] = useState([]); // {role:'tutor', text, rom, tr} | {role:'learner', text, typed, correction}
@@ -95,6 +99,10 @@ export default function SpeakTutor() {
 
   const speak = useCallback((text, rate = 1, force = false) => {
     if ((!force && !voiceOnRef.current) || typeof window === 'undefined' || !window.speechSynthesis) return;
+    if (!hasVoiceRef.current) {
+      if (force) toast(`This device has no ${lang.name} voice, so Dom can't say it out loud.`, Volume2);
+      return;
+    }
     try {
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
@@ -102,7 +110,7 @@ export default function SpeakTutor() {
       u.rate = rate;
       window.speechSynthesis.speak(u);
     } catch (e) { /* no voices */ }
-  }, [lang.voice]);
+  }, [lang.voice, lang.name, toast]);
 
   const stopAll = useCallback(() => {
     ctrlRef.current?.abort();
@@ -394,11 +402,14 @@ export default function SpeakTutor() {
               <p className="label" style={{ marginBottom: 10 }}>I want to practise</p>
               <div className="lang-grid">
                 {SPEAK_LANGUAGES.map((l) => (
-                  <button key={l.id} type="button" className="lang" aria-pressed={langId === l.id} onClick={() => setLangId(l.id)}>
+                  <button key={l.id} type="button" className="lang" aria-pressed={langId === l.id} onClick={() => { setLangId(l.id); if (explain === l.id) setExplain('en'); }}>
                     <span className={`lang-glyph ${l.tint}`}>{l.glyph}</span><span><b>{l.name}</b><small>{l.small}</small></span>
                   </button>
                 ))}
               </div>
+              {!hasVoice && (
+                <div className="note note-info" style={{ marginTop: 12 }}><Info className="icon" /><div><b>No {lang.name} voice on this device</b>Dom will write its replies but can&apos;t say them out loud. You can still speak to Dom. On Android, you can add a voice in Settings → Text-to-speech.</div></div>
+              )}
             </div>
 
             <div>
@@ -421,7 +432,7 @@ export default function SpeakTutor() {
             <div className="grid g2" style={{ gap: 20 }}>
               <div className="field"><label className="label" htmlFor="explainIn">Explain my mistakes in</label>
                 <select className="select" id="explainIn" value={explain} onChange={(e) => setExplain(e.target.value)}>
-                  {EXPLAIN_LANGUAGES.map((e) => <option key={e.id} value={e.id}>{e.label}</option>)}
+                  {EXPLAIN_LANGUAGES.filter((e) => e.id !== langId).map((e) => <option key={e.id} value={e.id}>{e.label}</option>)}
                 </select>
               </div>
               <div className="stack gap3" style={{ justifyContent: 'flex-end' }}>

@@ -19,7 +19,8 @@ export async function POST(req) {
   const lang = speakLanguage(body?.lang);
   const level = SPEAK_LEVELS.includes(body?.level) ? body.level : 'Intermediate';
   const topic = SPEAK_TOPICS.some((t) => t.label === body?.topic) ? body.topic : 'Free talk';
-  const explain = EXPLAIN_LANGUAGES.find((e) => e.id === body?.explain) || EXPLAIN_LANGUAGES[0];
+  // Explanations can't be in the language being learnt (Khmer learners get English).
+  const explain = EXPLAIN_LANGUAGES.find((e) => e.id === body?.explain && e.id !== lang?.id) || EXPLAIN_LANGUAGES[0];
 
   // "Say it in Khmer": { mode:'ask', text, asked } → { text, romanization }
   if (body?.mode === 'ask') {
