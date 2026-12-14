@@ -5,6 +5,7 @@ import { Download, Info, Copy, CheckCircle2, Maximize, Smartphone, Zap, Sparkles
 import { apkInfoData } from '@/data/store-data';
 import { useToast } from './site/Toast';
 import { installState, promptInstall, isMacSafari, INSTALL_EVENT } from '../utils/install';
+import { track } from '../utils/analytics';
 
 // "Get the app" page: install DomAI from the browser (PWA), with the Android APK as another way.
 // Version and size come from the real APK (parsed in app/store/page.jsx).
@@ -20,6 +21,7 @@ export function StorePageContent({ versionName, fileSize }) {
 
   async function install() {
     const outcome = await promptInstall();
+    track('app_install_prompt', { outcome });
     if (outcome === 'accepted') { setState('done'); toast('DomAI is installed'); }
     else if (outcome === 'unavailable') {
       toast(isMacSafari() ? 'In Safari, choose File › Add to Dock.' : 'Open your browser menu and choose Install app or Add to Home screen.', Info);
@@ -119,9 +121,9 @@ export function StorePageContent({ versionName, fileSize }) {
                   </div>
                 </details>
               </div>
-              <a className="btn btn-secondary apk-lg" href={apkInfoData.downloadLink} download><Download className="icon" />Download APK</a>
+              <a className="btn btn-secondary apk-lg" href={apkInfoData.downloadLink} download onClick={() => track('apk_download')}><Download className="icon" />Download APK</a>
             </div>
-            <a className="btn btn-secondary apk-sm" style={{ marginTop: 16, width: '100%' }} href={apkInfoData.downloadLink} download><Download className="icon" />Download APK</a>
+            <a className="btn btn-secondary apk-sm" style={{ marginTop: 16, width: '100%' }} href={apkInfoData.downloadLink} download onClick={() => track('apk_download')}><Download className="icon" />Download APK</a>
           </div>
         </section>
       )}

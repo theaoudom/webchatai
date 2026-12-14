@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PanelLeft, Ellipsis, Pencil, Copy, Settings2, Trash2, Volume2, RefreshCw, WifiOff, Info, SquarePen, Search } from 'lucide-react';
 import { sendMessage, startNewChat, loadConversation, rewindLastExchange } from '../../service/gemini';
+import { track } from '../../utils/analytics';
 import { getHistory, saveOrUpdateChat, deleteChat, renameChat, clearHistory, whenLabel } from '../../service/chatHistory';
 import PromptBox from '../../components/site/PromptBox';
 import ChatMarkdown from '../../components/site/ChatMarkdown';
@@ -108,6 +109,7 @@ export default function ChatPage() {
     setLoading(false);
     if (reply === null) return;
     const failed = typeof reply !== 'string' || reply.startsWith('Error:');
+    track('chat_message', { model: prefs.model || 'default', language: prefs.lang || 'auto', ok: !failed });
     const next = [...withUser, failed ? { id: newId(), text: '', sender: 'model', isError: true } : { id: newId(), text: reply, sender: 'model' }];
     setMessages(next);
     persist(next);

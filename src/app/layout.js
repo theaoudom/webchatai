@@ -1,3 +1,4 @@
+import Script from 'next/script';
 import localFont from 'next/font/local';
 import { JetBrains_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
@@ -11,6 +12,9 @@ import './globals.css';
 
 // Google AdSense publisher id (also exposed via the metadata `other` tag below).
 const ADSENSE_CLIENT = 'ca-pub-5602570319866246';
+
+// Google Analytics 4 measurement id (G-XXXXXXXXXX). Leave unset to turn analytics off. Events: utils/analytics.js.
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 // Exposed as CSS variables; the design tokens (--font-sans, --font-display, --font-mono) point at them.
 // Geist is self-hosted: Next 15.5's Google loader can't parse the font URLs Google now serves for it.
@@ -38,7 +42,7 @@ const themeScript = `try{var t=localStorage.getItem('domai-theme');document.docu
 // in dev it is removed so it never serves stale dev files). See utils/install.js and public/sw.js.
 const pwaScript = `(function(){var w=window,E='domai-install',K='domai-installed';function f(){w.dispatchEvent(new Event(E))}
 w.addEventListener('beforeinstallprompt',function(e){e.preventDefault();w.__domaiInstall=e;try{localStorage.removeItem(K)}catch(x){}f()});
-w.addEventListener('appinstalled',function(){w.__domaiInstall=null;try{localStorage.setItem(K,'1')}catch(x){}f()});
+w.addEventListener('appinstalled',function(){w.__domaiInstall=null;if(w.gtag)w.gtag('event','app_installed');try{localStorage.setItem(K,'1')}catch(x){}f()});
 if('serviceWorker' in navigator)${process.env.NODE_ENV === 'production'
   ? "w.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});"
   // dev: remove a worker left by a local production run, or it would serve stale dev files
@@ -73,6 +77,14 @@ export default function RootLayout({ children }) {
           </ToastProvider>
         </ThemeProvider>
         <Analytics />
+        {GA_ID && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+            <Script id="ga" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

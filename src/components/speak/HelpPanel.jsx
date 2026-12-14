@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { X, Volume2, Snail, Mic, ArrowUp } from 'lucide-react';
 import { useToast } from '../site/Toast';
 import { startListening, say } from './speech';
+import { track } from '../../utils/analytics';
 
 const HELP_VOICE = { km: 'km-KH', en: 'en-US' };
 
@@ -33,6 +34,7 @@ export default function HelpPanel({ hints, lang, explain, explainName, asked, le
         body: JSON.stringify({ mode: 'ask', lang: lang.id, level, topic, explain, asked, text: t }),
       });
       const data = await res.json().catch(() => ({}));
+      track('speak_how_to_say', { practice_language: lang.id, explain, ok: res.ok && !!data.text });
       if (!res.ok || !data.text) throw new Error(res.status === 429 ? 'rate' : 'reply');
       setAnswer(data);
       setState('idle');

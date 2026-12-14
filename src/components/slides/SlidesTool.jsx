@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Minus, Plus, Sparkles, Check, RefreshCw, Download, Info, ArrowLeft, TriangleAlert, Hourglass, Presentation } from 'lucide-react';
 import { useToast } from '../site/Toast';
 import { SLIDE_LANGUAGES, SLIDE_STYLES, SLIDE_EXAMPLES } from '../../data/slides';
+import { track } from '../../utils/analytics';
 
 const MIN = 3;
 const MAX = 30;
@@ -76,6 +77,7 @@ export default function SlidesTool({ children }) {
       });
       const data = await res.json().catch(() => ({}));
       clearTimers();
+      track('slides_generate', { count, language, style, result: res.status === 429 ? 'rate_limited' : res.ok && data.deck ? 'ok' : 'error' });
       if (res.status === 429) { setWait(Math.max(1, Math.ceil((data.retryAfter || 60) / 60))); setMaxDecks(data.max || 5); setView('limit'); return; }
       if (!res.ok || !data.deck) { setView('error'); return; }
       const styleCls = SLIDE_STYLES.find((s) => s.value === style)?.cls || '';
@@ -96,6 +98,7 @@ export default function SlidesTool({ children }) {
 
   function download() {
     if (!result) return;
+    track('slides_download', { count: result.deck?.slides?.length, style });
     const url = URL.createObjectURL(result.blob);
     const a = document.createElement('a');
     a.href = url;

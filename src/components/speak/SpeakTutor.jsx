@@ -16,6 +16,7 @@ import { getRecognition, startListening, stopSaying, watchVoice } from './speech
 import HelpPanel from './HelpPanel';
 import PhraseBook from './PhraseBook';
 import DailyReview from './DailyReview';
+import { track } from '../../utils/analytics';
 
 const TOPIC_ICONS = { Coffee, MessageCircle, UserRound, Briefcase, Plane, ShoppingBag, Stethoscope };
 const HISTORY_KEY = 'speak-history';
@@ -142,6 +143,7 @@ export default function SpeakTutor() {
         signal: ac.signal,
       });
       const data = await res.json().catch(() => ({}));
+      track('speak_turn', { practice_language: langId, level, topic, explain, turn: history.length, ok: res.ok && !!data.reply });
       if (!res.ok || !data.reply) throw new Error(res.status === 429 ? 'rate' : 'reply');
 
       // 1) the correction appears on the learner's line (and a real fix is saved to My phrases)…

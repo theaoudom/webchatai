@@ -95,6 +95,7 @@ GEMINI_FALLBACK_MODELS        # optional, comma list tried on 404/429/503 (defau
 GEMINI_BOT_MODEL              # optional, default gemini-3.5-flash-lite
 NEXT_PUBLIC_ADSENSE_CLIENT    # optional, enables <AdSlot> units
 NEXT_PUBLIC_ADSENSE_SLOT      # optional, default ad slot id
+NEXT_PUBLIC_GA_ID             # optional, Google Analytics 4 id (G-…): loads gtag; events via utils/analytics.js#track (never send user text)
 NEXT_PUBLIC_CONTACT_EMAIL     # optional, the contact form opens a mailto to this
 NEXT_PUBLIC_TELEGRAM_BOT_URL  # optional, e.g. https://t.me/YourBot: shows "Open in Telegram" on /slides
 GEMINI_SPEAK_MODEL            # optional, model for /speak turns (default GEMINI_BOT_MODEL, then gemini-3.5-flash-lite)
